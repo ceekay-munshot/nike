@@ -1,0 +1,548 @@
+{
+ "version": 2,
+ "date": "2026-12-29",
+ "readAt": "2026-12-29T12:34:48.071Z",
+ "about": "What Google really answered in the trial, and why each price was accepted or refused. Prices only as Google shows them.",
+ "shoes": {
+  "CW2288-111": {
+   "asked": "Nike Air Force 1 '07 CW2288-111",
+   "products": [
+    {
+     "title": "Nike Shoes | Nike Air Force 1 Low White '07 Cw2288-111 Size 12 | Color: White | Size: 12 | Nicenewthings's Closet",
+     "seller": "Poshmark",
+     "price": 90,
+     "severalSellers": false
+    },
+    {
+     "title": "Men Air Force 1 `07 Low White/white CW2288 111 Sz 8.0 - 14.0 10.5 by Nike",
+     "seller": "FashDirect",
+     "price": 194,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Air Force 1 Low White '07 Cw2288-111 | Color: White | Size: 9 | Nicenewthings's Closet",
+     "seller": "Poshmark",
+     "price": 90,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Air Force 1 '07 Triple White Cw2288 111 Us_9 Uk_8 Eur_42.5",
+     "seller": "eBay - luxus-moda",
+     "price": 119.56,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Air Force 1 '07 MENS SZ 9.5 White CW2288-111",
+     "seller": "Vistafe",
+     "price": 41,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Air Force 1 07 White Cw2288-111 Men Size 8 Used | Color: White | Size: 8 | Pm-00349999's Closet",
+     "seller": "Poshmark",
+     "price": 27,
+     "severalSellers": false
+    },
+    {
+     "title": "Air Force 1 Low '07 \" Triple White CW2288-111 Men's Size 8 BRAND",
+     "seller": "eBay",
+     "price": 75,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Air Force 1 ‘07 Cw2288 111 White/White M 8.5 W 10 | Color: White | Size: 8.5 | Jackieboreland's Closet",
+     "seller": "Poshmark",
+     "price": 99,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Air Force 1 Low '07 Cw2288-111 White Men's Size 10.5",
+     "seller": "eBay",
+     "price": 66.69,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Air Force 1 Low '07 White Cw2288-111 Men’s Size 9 Women's 11 Unisex | Color: White | Size: 11 | Cdunton903's Closet",
+     "seller": "Poshmark",
+     "price": 39,
+     "severalSellers": false
+    }
+   ],
+   "opened": [
+    {
+     "title": "Nike Shoes | Nike Air Force 1 Low White '07 Cw2288-111 Size 12 | Color: White | Size: 12 | Nicenewthings's Closet",
+     "seller": "Poshmark",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "Poshmark",
+       "title": "Nike Shoes | Nike Air Force 1 Low White '07 Cw2288-111 Size 12 | Color: White | Size: 12 | Nicenewthings's Closet",
+       "link": "https://poshmark.com/listing/Nike-Air-Force-1-Low-White-07-CW2288111-Size-12-67f96dd6a5bb34f203e5ea66",
+       "price": 90,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    },
+    {
+     "title": "Men Air Force 1 `07 Low White/white CW2288 111 Sz 8.0 - 14.0 10.5 by Nike",
+     "seller": "FashDirect",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "FashDirect",
+       "title": "Men Air Force 1 `07 Low White/white CW2288 111 Sz 8.0 - 14.0 10.5 by Nike",
+       "link": "https://www.fashdirect.com/product.asp",
+       "price": 194,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    }
+   ],
+   "productsInAll": 40,
+   "result": {
+    "jdsports": {
+     "reason": "not in the list of sellers"
+    },
+    "finishline": {
+     "reason": "not in the list of sellers"
+    }
+   }
+  },
+  "DD1391-100": {
+   "asked": "Nike Dunk Low DD1391-100",
+   "products": [
+    {
+     "title": "Nike Shoes | Nike Dunk Low Retro Mens Shoes Size 12 Dd1391-100 | Color: Black/White | Size: 12 | Autienene's Closet",
+     "seller": "Poshmark",
+     "price": 122,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Dunk Low Men’s 'Black White Panda' Dd1391-100 | Color: Black/White | Size: 9 | Pm-28921192's Closet",
+     "seller": "Poshmark",
+     "price": 119,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Dunk Low Black/White Dd1391-100 Low Top Sneaker Men’s Us 12 Nike Dunk | Color: Black | Size: 12 | Samiammous's Closet",
+     "seller": "Poshmark",
+     "price": 39,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Dunk Low Men’s 'Black White Panda' Dd1391-100 | Color: Black/White | Size: 11 | Pm-28921192's Closet",
+     "seller": "Poshmark",
+     "price": 119,
+     "severalSellers": false
+    },
+    {
+     "title": "Size 10.5 - Nike Dunk Low Retro Black White Mens Dd1391-100 2021 | Color: Black/White | Size: 9.5 | Gearuptoday52's Closet",
+     "seller": "Poshmark",
+     "price": 83,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Dunk Low Men’s 'Black White Panda' Dd1391-100 | Color: Black/White | Size: 9.5 | Pm-28921192's Closet",
+     "seller": "Poshmark",
+     "price": 119,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Dunk Low Men’s 'Black White Panda' Dd1391-100 | Color: Black/White | Size: 13 | Pm-28921192's Closet",
+     "seller": "Poshmark",
+     "price": 119,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | Nike Dunk Low Men’s 'Black White Panda' Dd1391-100 | Color: Black/White | Size: 10.5 | Pm-28921192's Closet",
+     "seller": "Poshmark",
+     "price": 119,
+     "severalSellers": false
+    },
+    {
+     "title": "Size 9.5 - Nike Dunk Low Black White Dd1391-100",
+     "seller": "eBay - williamgr2005",
+     "price": 60,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Brand New In Box- Dunk Low Retro Panda DD1391-100 Men's 7.5 / Women's 9 - New Men | Color: White/Black | Size: 7.5",
+     "seller": "Mercari",
+     "price": 88.38,
+     "severalSellers": false
+    }
+   ],
+   "opened": [
+    {
+     "title": "Nike Shoes | Nike Dunk Low Retro Mens Shoes Size 12 Dd1391-100 | Color: Black/White | Size: 12 | Autienene's Closet",
+     "seller": "Poshmark",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "Poshmark",
+       "title": "Nike Shoes | Nike Dunk Low Retro Mens Shoes Size 12 Dd1391-100 | Color: Black/White | Size: 12 | Autienene's Closet",
+       "link": "https://poshmark.com/listing/Nike-Dunk-Low-Retro-Mens-Shoes-Size-12-DD1391100-6ae0b40c0ef14360f2dac5b8",
+       "price": 122,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    },
+    {
+     "title": "Nike Shoes | Nike Dunk Low Men’s 'Black White Panda' Dd1391-100 | Color: Black/White | Size: 9 | Pm-28921192's Closet",
+     "seller": "Poshmark",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "Poshmark",
+       "title": "Nike Shoes | Nike Dunk Low Men’s 'Black White Panda' Dd1391-100 | Color: Black/White | Size: 9 | Pm-28921192's Closet",
+       "link": "https://poshmark.com/listing/Nike-Dunk-Low-Mens-Black-White-Panda-DD1391100-647e6d7a308f07deb3f72491",
+       "price": 119,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    }
+   ],
+   "productsInAll": 40,
+   "result": {
+    "jdsports": {
+     "reason": "not in the list of sellers"
+    },
+    "finishline": {
+     "reason": "not in the list of sellers"
+    }
+   }
+  },
+  "553558-048": {
+   "asked": "Nike Air Jordan 1 Low 553558-048",
+   "products": [
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 11.5",
+     "seller": "Bad Sneakers",
+     "price": 153.43,
+     "severalSellers": false
+    },
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 8.5",
+     "seller": "Bad Sneakers",
+     "price": 152.81,
+     "severalSellers": false
+    },
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 8",
+     "seller": "Bad Sneakers",
+     "price": 152.81,
+     "severalSellers": false
+    },
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 10",
+     "seller": "Bad Sneakers",
+     "price": 153.43,
+     "severalSellers": false
+    },
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 11",
+     "seller": "Bad Sneakers",
+     "price": 150.96,
+     "severalSellers": false
+    },
+    {
+     "title": "Air Jordan 1 Low 553558-048 Sneaker",
+     "seller": "lumiere",
+     "price": 119,
+     "severalSellers": false
+    },
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 9",
+     "seller": "Bad Sneakers",
+     "price": 139.2,
+     "severalSellers": false
+    },
+    {
+     "title": "Air Jordan 1 Low 553558-048 Sneaker - EU36-M/US4-W/US5.5",
+     "seller": "lumiere",
+     "price": 109,
+     "severalSellers": false
+    },
+    {
+     "title": "Air Jordan 1 Low 'black Light Smoke Grey White' 553558-048",
+     "seller": "eBay - vibe-island",
+     "price": 133.45,
+     "severalSellers": false
+    },
+    {
+     "title": "Jordan Air Jordan 1 Low 553558-048 Black White Men's Size Us 7 - 13",
+     "seller": "eBay - manyos_78",
+     "price": 153.19,
+     "severalSellers": false
+    }
+   ],
+   "opened": [
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 11.5",
+     "seller": "Bad Sneakers",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "Bad Sneakers",
+       "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 11.5",
+       "link": "https://badsneakersjp.com/products/553558-048-nike-air-jordan-1-low-black-light-smoke-grey-white-mens",
+       "price": 153.43,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    },
+    {
+     "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 8.5",
+     "seller": "Bad Sneakers",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "Bad Sneakers",
+       "title": "553558-048 Nike Air Jordan 1 Low \"Black/Light Smoke Grey/White\" (Men's) - 8.5",
+       "link": "https://badsneakersjp.com/products/553558-048-nike-air-jordan-1-low-black-light-smoke-grey-white-mens",
+       "price": 152.81,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    }
+   ],
+   "productsInAll": 40,
+   "result": {
+    "jdsports": {
+     "reason": "not in the list of sellers"
+    },
+    "finishline": {
+     "reason": "not in the list of sellers"
+    }
+   }
+  },
+  "CD6404-107": {
+   "asked": "Nike P-6000 CD6404-107",
+   "products": [
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 9.5 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 10.5 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Men's P-6000",
+     "seller": "Runcolors.com",
+     "price": 132,
+     "severalSellers": true
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 8.5 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 10.5 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 8 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 8 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 7.5 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 7.5 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    },
+    {
+     "title": "Nike Shoes | New Nike P-6000 White Black Cd6404-107 Men's Sizes | Color: Silver/White | Size: 7.5 | Productjourney's Closet",
+     "seller": "Poshmark",
+     "price": 97,
+     "severalSellers": false
+    }
+   ],
+   "opened": [
+    {
+     "title": "Size 12.5 - Nike P-6000 White Metallic Silver Black CD6404-107 Men’s Shoes NEW",
+     "seller": "Whatnot",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "Whatnot",
+       "title": "Size 12.5 - Nike P-6000 White Metallic Silver Black CD6404-107 Men’s Shoes NEW",
+       "link": "https://www.whatnot.com/listing/TGlzdGluZ05vZGU6Mjc1OTMzMDE0Ng==",
+       "price": 95,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    },
+    {
+     "title": "Nike P-6000 ‘White Metallic Silver Black’ CD6404-107 - US(W) 10",
+     "seller": "Salute Sport",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "Salute Sport",
+       "title": "Nike P-6000 ‘White Metallic Silver Black’ CD6404-107 - US(W) 10",
+       "link": "https://salutesport.com/product/nike-p-6000-white-metallic-silver-black-cd6404-107/",
+       "price": 106.99,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    }
+   ],
+   "productsInAll": 40,
+   "result": {
+    "jdsports": {
+     "reason": "not in the list of sellers"
+    },
+    "finishline": {
+     "reason": "not in the list of sellers"
+    }
+   }
+  },
+  "B75806": {
+   "asked": "adidas Samba OG B75806",
+   "products": [
+    {
+     "title": "adidas Samba OG",
+     "seller": "eBay - globalnyckicks",
+     "price": 109,
+     "severalSellers": true
+    },
+    {
+     "title": "Adidas Samba OG WHT retro classic B75806 UK 7",
+     "seller": "VSB",
+     "price": 120,
+     "severalSellers": false
+    },
+    {
+     "title": "Adidas Samba OG WHT retro classic B75806 UK 9",
+     "seller": "VSB",
+     "price": 115,
+     "severalSellers": false
+    },
+    {
+     "title": "Adidas Samba OG WHT retro classic B75806 UK 9.5",
+     "seller": "VSB",
+     "price": 120,
+     "severalSellers": false
+    },
+    {
+     "title": "adidas Women's Samba OG Shoes",
+     "seller": "Nordstrom",
+     "price": 110,
+     "severalSellers": false
+    },
+    {
+     "title": "Mens adidas Samba OG Shoes",
+     "seller": "Nordstrom",
+     "price": 100,
+     "severalSellers": false
+    },
+    {
+     "title": "adidas Women's Samba OG",
+     "seller": "Eraldo",
+     "price": 129,
+     "severalSellers": false
+    },
+    {
+     "title": "adidas Samba OG",
+     "seller": "adidas",
+     "price": 120,
+     "severalSellers": false
+    },
+    {
+     "title": "Adidas Samba OG WHT retro classic B75806 UK 9.5",
+     "seller": "VSB",
+     "price": 115,
+     "severalSellers": false
+    },
+    {
+     "title": "Adidas Samba OG White and Black Men`s Sneakers B75806 9",
+     "seller": "SporTipTop",
+     "price": 165,
+     "severalSellers": false
+    }
+   ],
+   "opened": [
+    {
+     "title": "adidas Samba OG Cloud White Core Black Men's Lifestyle Sneakers B75806 - Lightweight Shock-Absorbing Comfort, Breathable Everyday Fit, Running/Gym to",
+     "seller": "TikTok Shop",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "TikTok Shop",
+       "title": "adidas Samba OG Cloud White Core Black Men's Lifestyle Sneakers B75806 - Lightweight Shock-Absorbing Comfort, Breathable Everyday Fit, Running/Gym to ",
+       "link": "https://shop.tiktok.com/us/pdp/adidas-samba-ogcloud-white-core-black-mens-sneakers-b75806/1732799696306606999",
+       "price": 105.5,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    },
+    {
+     "title": "adidas Samba OG Cloud White Core Black Men's Lifestyle Sneakers B75806 - Lightweight Shock-Absorbing Comfort, Breathable Everyday Fit, Running/Gym to",
+     "seller": "TikTok Shop",
+     "chosenBecause": "our style code is in the title",
+     "moreSellersOnNextPage": false,
+     "sellers": [
+      {
+       "seller": "TikTok Shop",
+       "title": "adidas Samba OG Cloud White Core Black Men's Lifestyle Sneakers B75806 - Lightweight Shock-Absorbing Comfort, Breathable Everyday Fit, Running/Gym to ",
+       "link": "https://shop.tiktok.com/us/pdp/adidas-samba-ogcloud-white-core-black-mens-sneakers-b75806/1732799696306606999",
+       "price": 105.5,
+       "accepted": false,
+       "why": "another seller"
+      }
+     ]
+    }
+   ],
+   "productsInAll": 40,
+   "result": {
+    "jdsports": {
+     "reason": "not in the list of sellers"
+    },
+    "finishline": {
+     "reason": "not in the list of sellers"
+    }
+   }
+  }
+ }
+}
