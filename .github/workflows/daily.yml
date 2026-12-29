@@ -1,9 +1,16 @@
 name: Daily shelf check
+# Only a name for the list of runs. Nothing below looks at which timer it was.
+run-name: ${{ github.event_name == 'schedule' && format('Daily shelf check - timer {0} (minute hour, UTC)', github.event.schedule) || github.event_name == 'push' && 'Daily shelf check - push' || format('Daily shelf check - button {0}', inputs.mode) }}
 
 on:
+  # GitHub can start a timed run many hours late. So there are five starts, and each one decides by itself what is left to do
+  # (scripts/plan.mjs): before 10:00 UTC nothing, then the full reading, then only what is missing, then nothing.
   schedule:
-    - cron: '17 11 * * *' # main run
-    - cron: '43 15 * * *' # catch-up run: only retries what failed (Dick's failed pages get one more try here)
+    - cron: '17 5 * * *'
+    - cron: '17 8 * * *'
+    - cron: '17 11 * * *'
+    - cron: '17 14 * * *'
+    - cron: '17 17 * * *'
   workflow_dispatch:
     inputs:
       mode:
@@ -26,7 +33,7 @@ on:
       - '!scripts/report.mjs'
       - '!scripts/lib/report-*.mjs'
 
-# Never two runs at the same time, and never stop one half way.
+# Never two runs at the same time, and never stop one half way. A run that had to wait decides after the wait, on the newest data.
 concurrency:
   group: shelf-data
   cancel-in-progress: false
@@ -44,44 +51,52 @@ jobs:
           ref: main
       - uses: actions/setup-node@v5
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      # The steps below visit stores and save data. "Report only" leaves them out.
+          node-version: 22 # no package cache: a run that installs nothing would fail when it tries to save it
+      - name: Decide what to do
+        id: plan
+        env:
+          BUTTON: ${{ inputs.mode }}
+          TIMER: ${{ github.event.schedule }} # only to write in the log how late it was
+          HAS_FIRECRAWL: ${{ secrets.FIRECRAWL_API_KEY != '' }}
+          HAS_SERPAPI: ${{ secrets.SERPAPI_KEY != '' }}
+        run: node scripts/plan.mjs
+      - name: Install the packages
+        if: steps.plan.outputs.mode != 'none' || github.event_name == 'push'
+        run: npm ci
+      # The steps below visit stores and save data. They are left out when there is nothing to read.
       - name: Install the browser
-        if: inputs.mode != 'report'
+        if: steps.plan.outputs.visit == 'true'
         run: npx playwright install --with-deps chromium
       - name: Run the tests
-        if: github.event_name != 'schedule' # a test problem must not cost us a day of data
+        if: github.event_name == 'push' || (github.event_name != 'schedule' && steps.plan.outputs.mode != 'none') # never on a timer: a test problem must not cost us a day of data
         run: npm test
       - name: Visit the five stores
-        if: inputs.mode != 'report'
-        # The morning run and the "full" button read everything. A push and the later run only fill what is missing today.
-        run: node scripts/collect.mjs --mode=${{ (github.event.schedule == '17 11 * * *' || inputs.mode == 'full') && 'full' || 'failed' }}
+        if: steps.plan.outputs.visit == 'true'
+        run: node scripts/collect.mjs --mode=${{ steps.plan.outputs.mode }}
       - name: Save the data to main
-        if: inputs.mode != 'report'
+        if: steps.plan.outputs.visit == 'true'
         run: bash scripts/commit-data.sh "node scripts/save.mjs" "Shelf data"
       # From here on the five stores are safe on main. Everything below is an extra and never costs us the day.
       - name: Read Dick's (at most 14 pages and 15 credits a day)
-        if: inputs.mode != 'report'
+        if: steps.plan.outputs.visit == 'true'
         continue-on-error: true
         timeout-minutes: 8
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: node scripts/dicks.mjs
       - name: Read shopper labels, offers, official results and Google
-        if: inputs.mode != 'report'
+        if: steps.plan.outputs.visit == 'true'
         continue-on-error: true
         timeout-minutes: 12
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/outside.mjs
       - name: Save the extra sources to main
-        if: inputs.mode != 'report'
+        if: steps.plan.outputs.visit == 'true'
         continue-on-error: true
         run: bash scripts/commit-data.sh "node scripts/save.mjs" "Extra sources"
       - name: Keep the proof for 90 days
-        if: always() && inputs.mode != 'report'
+        if: always() && steps.plan.outputs.visit == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: proof-${{ github.run_id }}-${{ github.run_attempt }}
@@ -90,7 +105,7 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
       - name: Keep Dick's pages for 14 days
-        if: always() && inputs.mode != 'report'
+        if: always() && steps.plan.outputs.visit == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: dicks-pages-${{ github.run_id }}-${{ github.run_attempt }}
@@ -98,7 +113,8 @@ jobs:
           retention-days: 14
           include-hidden-files: true
           if-no-files-found: ignore
-      - name: Write the short report (visits no store, at most 2 AI calls a day)
+      - name: Write the short report (after the day's full reading, visits no store, at most 2 AI calls a day)
+        if: steps.plan.outputs.mode != 'none'
         continue-on-error: true # The data is saved already. A problem here never costs us data and never fails the run.
         timeout-minutes: 8
         env:
@@ -107,5 +123,5 @@ jobs:
           BEDROCK_MODEL_IDS: ${{ vars.BEDROCK_MODEL_IDS }}
         run: bash scripts/commit-data.sh "node scripts/report.mjs" "Report"
       - name: Fail loudly if a store gave under 80%
-        if: inputs.mode != 'report'
+        if: steps.plan.outputs.visit == 'true'
         run: node scripts/check-health.mjs

@@ -8,6 +8,10 @@ export const easternTime = (iso: string | null | undefined) => {
   const p = Object.fromEntries(clock.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
   return `${p.day} ${p.month} ${p.year}, ${p.hour}:${p.minute} ${String(p.dayPeriod).toLowerCase()}`;
 };
+const india = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+const indiaDay = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' });
+/** "4:12 PM India time". Late in the US day it is already the next day in India: then the Indian date is added. */
+export const indiaTime = (iso: string, usDay: string) => { const at = new Date(iso), d = indiaDay.format(at); return `${india.format(at).replace(/\s/g, ' ')} India time${d === usDay ? '' : ` on ${shortDate(d)}`}`; };
 const eastern = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
 export const todayEastern = () => eastern.format(new Date());
 export const money = (n: number | null | undefined) => (n === null || n === undefined ? '–' : `$${Number.isInteger(n) ? n : n.toFixed(2)}`);

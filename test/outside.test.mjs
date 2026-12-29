@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { codeIn, offerOf, percentForCode, readOffers } from '../scripts/lib/offers-page.mjs';
 import { readRelease, resultsReleases, visitResults } from '../scripts/lib/nike-results.mjs';
-import { askSerpApi, budgetFor, joinTrends, matchOf, mergeGoogle, priceFrom, readTrends, visitGoogle } from '../scripts/lib/google.mjs';
+import { TRIAL_VERSION, askSerpApi, budgetFor, choose, cleanLink, codeInAddress, googleDue, joinTrends, matchOf, mergeGoogle, priceFrom, readShoe, readTrends, visitGoogle } from '../scripts/lib/google.mjs';
 import { buildOutside, mergeOutside } from '../scripts/lib/outside-build.mjs';
 import { CONFIG } from '../scripts/lib/sizes.mjs';
 import { fixture, shoe } from './helpers.mjs';
@@ -51,16 +51,16 @@ test('Results that do not agree with the printed percentage are not saved: the o
   assert.equal(await visitResults(visitor, { ...known, checkedAt: '2026-12-27T12:00:00.000Z' }, '2026-12-29T12:00:00.000Z'), null, 'once a week only');
 });
 
-// Google: SerpApi has not been asked yet (no key). These small answers follow its public description.
+// Google: small answers in the shape that SerpApi describes in public.
 const jd = { id: 'jdsports', name: 'JD Sports', host: 'jdsports.com' };
 const config = JSON.parse(fs.readFileSync(new URL('../config/google.json', import.meta.url), 'utf8'));
 test('Google prices: the exact seller, the right website and the right shoe, else "not sure"', () => {
   const panda = shoe('DD1391-100'), colour = 'White/White/Black';
   const offer = { name: 'JD Sports', link: 'https://www.jdsports.com/pdp/nike-dunk/DD1391-100', title: 'Nike Dunk Low', extracted_price: 99.5 };
-  assert.deepEqual(priceFrom([offer], jd, panda, colour), { price: 99.5, matchedBy: 'style code' });
+  assert.deepEqual(priceFrom([offer], jd, panda, colour), { price: 99.5, matchedBy: 'style code in the page address', link: offer.link });
   assert.equal(priceFrom([{ ...offer, name: 'JD Sports Outlet' }], jd, panda, colour).price, undefined);
   assert.equal(priceFrom([{ ...offer, link: 'https://jdsports.com.example.test/DD1391-100' }], jd, panda, colour).price, undefined);
-  assert.equal(priceFrom([{ ...offer, link: 'https://www.jdsports.com/x' }], jd, panda, colour).reason, 'not sure it is the same shoe');
+  assert.equal(priceFrom([{ ...offer, link: 'https://www.jdsports.com/x' }], jd, panda, colour).reason.slice(0, 8), 'not sure');
   assert.equal(matchOf({ title: 'Nike Dunk Low White Black' }, panda, colour), 'model and colour');
   assert.equal(matchOf({ title: "Kids' Nike Dunk Low White Black" }, panda, colour), null);
 });
@@ -76,7 +76,7 @@ test('Without a key nothing is asked. With a key the limits hold, and the key is
   assert.equal(out.prices, undefined, 'no store passed the trial, so the other shoes are not read');
   assert.equal(out.searches, seen.length);
   assert.equal(budgetFor([{ date: '2026-12-28', google: { searches: 49 } }], '2026-12-29', config.plans.small).left, 1);
-  assert.deepEqual([config.plans.small.mostPerWeek, config.plans.small.mostPerMonth, config.trial.mostSearches], [50, 220, 12]);
+  assert.deepEqual([config.plans.small.mostPerWeek, config.plans.small.mostPerMonth, config.trial.mostSearches], [50, 220, 20]);
   assert.equal(mergeGoogle({ connected: true, readAt: 'a', searches: 3 }, { connected: true, readAt: 'a', searches: 3 }).searches, 3, 'saving twice counts once');
 });
 test('Google searches: two answers on one scale, and names with too few searches are named', () => {
@@ -86,6 +86,83 @@ test('Google searches: two answers on one scale, and names with too few searches
   const all = joinTrends(one, two);
   assert.deepEqual(all.weeks[1], { from: '2026-12-20', values: { af1: 100, v5rnr: 0, samba: 60 } });
   assert.deepEqual(all.tooFew, ['v5rnr']);
+});
+
+const fl = { id: 'finishline', name: 'Finish Line', host: 'finishline.com' };
+const V5 = 'White/Vast Grey/College Grey/Black';
+test('Google: a usual shop title is fine when our code is in the page address, and another code is refused whatever the title says', () => {
+  const v5 = shoe('HJ5228-001'), samba = shoe('B75806');
+  const offer = (link, more) => ({ name: 'JD Sports', title: "Men's Nike V5 RNR Casual Shoes", link, extracted_price: 70, ...more });
+  const at = (link, more, s = v5) => priceFrom([offer(link, more)], jd, s, 'Black/Anthracite/Black');
+  assert.equal(at('https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2873459/HJ5228/001?srsltid=abc').price, 70);
+  assert.equal(at('https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2873459/HJ5228/001?srsltid=abc').link, 'https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2873459/HJ5228/001');
+  assert.match(at('https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2873459/HJ5228/104').reason, /another code: HJ5228-104/);
+  assert.match(at('https://www.jdsports.com/pdp/x/prod1/HJ5228/104', { title: 'Nike V5 RNR HJ5228-001 Black Anthracite' }).reason, /another code/, 'the address wins over the title');
+  assert.match(at('https://www.jdsports.com/pdp/kids-nike-v5-rnr/prod1/HJ5228/001', { title: "Big Kids' Nike V5 RNR" }).reason, /kids/);
+  assert.match(at('https://www.example.test/HJ5228/001').reason, /link goes to example.test/);
+  assert.match(at('https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2873459').reason, /^not sure/);
+  assert.equal(at('https://www.jdsports.com/pdp/x/prod2873459', { title: 'Nike V5 RNR Black Anthracite' }).matchedBy, 'model and colour');
+  assert.equal(at('https://www.jdsports.com/pdp/x/prod9/B75806/100', { title: 'adidas Samba' }, samba).price, 70, 'a code without a colour part needs only the style');
+  assert.match(at('https://www.jdsports.com/pdp/x/prod9/HJ5228', { title: 'Nike V5 RNR' }).reason, /only HJ5228, without the colour/);
+  assert.equal(at('https://www.jdsports.com/pdp/x/prod9/HJ5228/001', { extracted_price: undefined }).reason, 'no price');
+  assert.equal(priceFrom([{ name: 'Finish Line', title: 'x', link: 'https://www.finishline.com/store/product/a/prod795?styleId=HJ5228&colorId=001&utm=1', extracted_price: 80 }], fl, v5, '').link, 'https://www.finishline.com/store/product/a/prod795?styleId=HJ5228&colorId=001');
+  assert.equal(priceFrom([offer('https://www.jdsports.com/x')], fl, v5, '').reason, 'not in the list of sellers');
+  assert.deepEqual([codeInAddress('https://www.jdsports.com/pdp/mens-nike-air-force-1/prod2873459'), codeInAddress('https://www.jdsports.com/p/CW2288-111')], [null, { style: 'CW2288', colour: '111' }]);
+  assert.equal(cleanLink('https://serpapi.com/search.json?api_key=SECRET'), null);
+});
+test('Google: which product is opened first, and a second one only when the first gave no sure price', async () => {
+  const v5 = shoe('HJ5228-104');
+  const r = (title, source, more) => ({ title, source, immersive_product_page_token: title, extracted_price: 95, ...more });
+  const list = [r('Nike Pegasus 41', 'JD Sports'), r("Women's Nike V5 RNR", 'JD Sports'), r('Nike V5 RNR Toddler', 'JD Sports'), r('Nike V5 RNR', 'Shop X'), r('Nike V5 RNR Shoes', 'Shop Y', { multiple_sources: true }), r("Men's Nike V5 RNR Casual", 'Finish Line'), r('Nike V5 RNR HJ5228-104', 'Shop Z')];
+  assert.deepEqual(choose(list, [jd, fl], v5, V5).map((x) => x.r.source), ['Shop Z', 'Finish Line', 'Shop Y', 'Shop X']);
+  const go = async (sellersOf) => { const asked = []; const out = await readShoe(v5, V5, [jd, fl], async (p) => { asked.push(p.page_token || p.q); return { json: p.q ? { shopping_results: list } : { product_results: { stores: sellersOf(p.page_token) } } }; }); return { asked, ...out }; };
+  const sold = (code, price = 66) => [{ name: 'JD Sports', title: "Men's Nike V5 RNR Casual Shoes", link: `https://www.jdsports.com/pdp/v5/prod1/${code}`, extracted_price: price }, { name: 'Shop X', title: 'Nike V5 RNR', link: 'https://shop.example.test/', extracted_price: 50 }];
+  const one = await go(() => sold('HJ5228/104'));
+  assert.deepEqual([one.asked.length, one.prices.jdsports.price, one.prices.finishline.reason], [2, 66, 'not in the list of sellers']);
+  assert.deepEqual(one.answer.opened[0].sellers.map((s) => [s.seller, s.accepted, s.why]), [['JD Sports', true, 'style code in the page address'], ['Shop X', false, 'another seller']]);
+  const two = await go((t) => (t.includes('HJ5228-104') ? sold('HJ5228/001') : [{ name: 'Finish Line', title: 'V5', link: 'https://www.finishline.com/pdp/a/prod1/HJ5228/104', extracted_price: 71 }]));
+  assert.deepEqual([two.asked.length, two.asked[2], two.prices.finishline.price], [3, "Men's Nike V5 RNR Casual", 71]);
+  assert.match(two.prices.jdsports.reason, /another code: HJ5228-001/, 'the clear reason of the first product stays');
+  const never = await go(() => [{ name: 'Shop X', title: 'Nike V5 RNR', link: 'https://shop.example.test/', extracted_price: 50 }]);
+  assert.deepEqual([never.asked.length, never.prices.jdsports.reason], [3, 'not in the list of sellers']);
+});
+test('Google trial: final only when readable, once for each version, inside 20 searches, and the key is never saved', async () => {
+  const today = '2026-12-29', codes = config.trial.codes;
+  const title = (code) => shoe(code).name, code = (q) => codes.find((c) => q.includes(c)) ?? q.split(' ').at(-1);
+  const world = (sells) => async (p) => {
+    if (p.engine === 'google_trends') return { json: { interest_over_time: { timeline_data: [{ timestamp: '1766275200', values: p.q.split(',').map((query) => ({ query, extracted_value: 50 })) }] } } };
+    if (p.engine === 'google_shopping') return { json: { shopping_results: [{ title: title(CONFIG.shoes.find((s) => s.code === code(p.q)).code), source: 'Shop X', multiple_sources: true, immersive_product_page_token: code(p.q), serpapi_immersive_product_api: 'https://serpapi.com/x?api_key=SECRET-KEY' }] } };
+    return sells(p.page_token);
+  };
+  const list = (c, ok) => ({ json: { product_results: { stores: [{ name: 'Shop X', title: 'x', link: 'https://shop.example.test/', extracted_price: 1 }, ...(ok ? [{ name: 'JD Sports', title: 'x', link: `https://www.jdsports.com/pdp/a/prod1/${c.replace('-', '/')}`, extracted_price: 60 }] : [])] } } });
+  const go = (sells, days = []) => visitGoogle({ days, date: today, shoes: CONFIG.shoes, colours: {}, config, key: 'SECRET-KEY', ask: world(sells) });
+
+  const good = await go((c) => list(c, true));
+  assert.deepEqual([good.trial.done, good.trial.version, good.trial.sure], [true, TRIAL_VERSION, { jdsports: 5, finishline: 0 }]);
+  assert.ok(good.trial.searches <= 20 && good.searches <= 50);
+  assert.equal(good.prices['CW2288-111'].jdsports.price, 60);
+  assert.equal(good.prices['CW2288-111'].finishline, undefined, 'a store that did not pass is not read');
+  assert.equal(Object.keys(good.prices).length, 20);
+  assert.ok(!JSON.stringify(good).includes('SECRET-KEY') && !JSON.stringify(good).includes('serpapi.com'));
+  assert.deepEqual(Object.keys(good.answers.shoes), codes);
+
+  const none = await go((c) => list(c, false));
+  assert.deepEqual([none.trial.done, none.trial.sure, none.prices], [true, { jdsports: 0, finishline: 0 }, undefined], 'no JD Sports in any list: not available, from readable answers');
+
+  const broken = await go((c) => (c === codes[2] ? { json: { other: 1 } } : list(c, true)));
+  assert.deepEqual([broken.trial.done, Object.keys(broken.trial.shoes).length, broken.prices], [false, 4, undefined], 'an answer that looks different is no result');
+  const later = await go((c) => list(c, true), [{ date: '2026-12-28', google: { ...broken } }]);
+  assert.deepEqual([later.trial.done, Object.keys(later.answers.shoes)], [true, [codes[2]]], 'only the missing shoe is asked again');
+
+  const due = (google, date = today) => googleDue({ days: [{ date: '2026-12-28', google }, ...(date === today ? [{ date, google: { connected: true, searches: 0 } }] : [])], date, shoes: CONFIG.shoes, config });
+  const { answers, ...saved } = none;
+  assert.equal(due(saved), false);
+  assert.equal(due({ ...saved, trial: { ...saved.trial, version: undefined } }), true, 'a trial by the first rules runs once more');
+  assert.equal(due({ ...saved, searches: 49, trial: undefined }), false, 'one search left is not enough for a shoe');
+  assert.equal(mergeGoogle({ connected: true, readAt: 'a', reason: 'old problem' }, { connected: true, readAt: 'b' }).reason, undefined);
+});
+test('Google searches: a name that is missing in the answer makes it unreadable, never a zero', () => {
+  assert.equal(readTrends({ interest_over_time: { timeline_data: [{ timestamp: '1766275200', values: [{ query: 'air force 1', extracted_value: 5 }] }] } }, { af1: 'air force 1', dunk: 'nike dunk' }), null);
 });
 
 const stores = [{ id: 'nike' }, { id: 'footlocker' }, { id: 'champs' }, { id: 'shoepalace' }, { id: 'dtlr' }];

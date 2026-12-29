@@ -5,7 +5,7 @@
     "small": { "everyDays": 7, "mostPerDay": 50, "mostPerWeek": 50, "mostPerMonth": 220 },
     "big": { "everyDays": 1, "mostPerDay": 32, "mostPerWeek": 230, "mostPerMonth": 1000 }
   },
-  "trial": { "codes": ["CW2288-111", "DD1391-100", "553558-048", "CD6404-107", "B75806"], "mostSearches": 12, "needSure": 3 },
+  "trial": { "codes": ["CW2288-111", "DD1391-100", "553558-048", "CD6404-107", "B75806"], "mostSearches": 20, "needSure": 3 },
   "stores": [
     { "id": "jdsports", "name": "JD Sports", "host": "jdsports.com" },
     { "id": "finishline", "name": "Finish Line", "host": "finishline.com" }

@@ -45,7 +45,7 @@ const packColour = (c) => [c.code, c.price, c.original, c.inStock, c.justIn];
 export function mergeRun(day, run, knownCodes = new Set()) {
   day ||= { date: run.date, runs: [], readings: {}, earlierToday: {}, families: {}, rankings: {}, titles: {} };
   if (!day.runs.some((r) => r.startedAt === run.startedAt)) {
-    day.runs.push({ startedAt: run.startedAt, finishedAt: run.finishedAt, mode: run.mode, trigger: run.trigger });
+    day.runs.push({ startedAt: run.startedAt, finishedAt: run.finishedAt, mode: run.mode, trigger: run.trigger, good: run.stores.reduce((n, s) => n + s.readings.filter(isGood).length, 0) });
     day.runs.sort((a, b) => (a.startedAt < b.startedAt ? -1 : 1));
   }
   for (const s of run.stores) {

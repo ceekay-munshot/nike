@@ -5,13 +5,16 @@ import path from 'node:path';
 import { firstDay } from '../shared/measure.mjs';
 import { bedrockConfigured, converse, usageLine } from './lib/bedrock.mjs';
 import { easternDate } from './lib/dates.mjs';
-import { DATA, readJson, writeData } from './lib/files.mjs';
+import { fullReadingOf } from './lib/day-plan.mjs';
+import { DATA, readDay, readJson, writeData } from './lib/files.mjs';
 import { RUN_DIR } from './lib/proof.mjs';
 import { writeReport } from './lib/report-writer.mjs';
 
 const data = (name) => readJson(path.join(DATA, `${name}.json`));
 const [products, latest, families, history, rankings, events, labels] = ['products', 'latest', 'families', 'history', 'rankings', 'events', 'labels'].map(data);
 if (!products || !latest) { console.log('There is no data yet, so there is no report.'); process.exit(0); }
+// The texts wait for the day's full reading, so a push early in the day cannot use up the two AI answers. Until then the page shows the fixed sentences.
+if (!fullReadingOf(readDay(latest.date))) { console.log(`There is no full reading of ${latest.date} yet. The texts are written after it.`); process.exit(0); }
 
 const folder = path.join(DATA, 'reports');
 const have = (kind) => (fs.existsSync(folder) ? fs.readdirSync(folder) : []).map((f) => f.match(new RegExp(`^${kind}-(\\d+)\\.json$`))?.[1]).filter(Boolean).map(Number);

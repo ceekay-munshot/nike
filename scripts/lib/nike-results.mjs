@@ -1,5 +1,7 @@
 // Nike's official quarterly results, read from the press releases on investors.nike.com. Nike publishes no sales per shoe.
 // A number is saved only when it agrees with the percentage that Nike prints beside it.
+import { daysBetween, easternDate } from './dates.mjs';
+
 export const RESULTS_SITE = { id: 'investors', name: 'investors.nike.com', origin: 'https://investors.nike.com' };
 export const LIST_PATH = '/news-events/press-releases';
 
@@ -64,12 +66,14 @@ export function readRelease(html) {
 }
 
 const CHECK_EVERY = 7; // days
+/** The list is looked at once a week, and again when the last look failed. Whole US days, so the first run of the day does it. */
+export const resultsDue = (known, now = new Date()) => known?.status !== 'ok' || daysBetween(easternDate(known.checkedAt), easternDate(now)) >= CHECK_EVERY;
 /**
  * known: { checkedAt, quarters: [...] } from the last check, or null. Reads the list once a week and only new releases.
  * If something looks different, the old numbers stay and a warning is given.
  */
 export async function visitResults(visitor, known, now = new Date().toISOString()) {
-  if (known?.status === 'ok' && Date.parse(now) - Date.parse(known.checkedAt) < CHECK_EVERY * 86400000 - 3600000 * 6) return null;
+  if (!resultsDue(known, now)) return null;
   const old = known?.quarters || [];
   const fail = (reason) => ({ status: 'error', checkedAt: now, reason, quarters: old });
   const open = async (path) => {

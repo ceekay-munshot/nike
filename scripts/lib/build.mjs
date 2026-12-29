@@ -3,6 +3,7 @@
 import { SIZES } from './sizes.mjs';
 import { isGood } from './reading.mjs';
 import { daysBetween } from './dates.mjs';
+import { fullReadingOf } from './day-plan.mjs';
 import { FAMILIES } from '../../config/families.mjs';
 import { STORES } from '../../config/stores.mjs';
 
@@ -172,7 +173,7 @@ export function buildAll({ days, shoes, extra = [], now = new Date().toISOString
   }
 
   // --- health ---
-  const health = { updatedAt: now, date: today?.date || null, lastRun: today?.runs.at(-1) || null, stores: {}, otherStores };
+  const health = { updatedAt: now, date: today?.date || null, lastRun: today?.runs.at(-1) || null, fullReading: fullReadingOf(today), stores: {}, otherStores };
   for (const store of STORES) {
     const mine = shoes.filter((s) => store.id !== 'nike' || s.checkNikeCom);
     const got = mine.filter((s) => isGood(today?.readings[`${s.code}|${store.id}`]));

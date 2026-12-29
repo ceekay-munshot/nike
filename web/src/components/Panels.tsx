@@ -1,12 +1,12 @@
-import { Activity, CheckCircle2, CircleSlash, ExternalLink, Search, TriangleAlert } from 'lucide-react';
+import { Activity, CheckCircle2, CircleSlash, Clock, ExternalLink, Search, TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { familyRows, numberFor, placeOn, storeShare } from '@shared/measure.mjs';
-import type { Shoe } from '../types';
+import type { Health, Shoe } from '../types';
 import { useFiles } from '../lib/data';
 import { GROUP, STORE } from '../lib/brand';
 import { allShoes, familyOf, familyPhoto, useApp } from '../lib/app';
 import { calcFor } from '../lib/calc';
-import { easternTime, longDate, money, pct } from '../lib/format';
+import { easternTime, indiaTime, longDate, money, pct, shortDate, todayEastern } from '../lib/format';
 import { CalcButton } from './CalcSheet';
 import { Marks } from './charts/Hover';
 import { CellBar } from './charts/Bars';
@@ -80,6 +80,16 @@ export function FamilyPanel({ id, onClose }: { id: string; onClose: () => void }
   );
 }
 
+const BY: Record<string, string> = { schedule: 'the timer', workflow_dispatch: 'the button', push: 'a push' };
+/** When today's full reading was made, and what started it. A push never counts as the full reading. */
+function FullReading({ health: { date, fullReading: full, lastRun: last } }: { health: Health }) {
+  const today = date === todayEastern(); const by = (t: string) => BY[t] ?? 'hand';
+  const head = !today ? 'No reading yet today' : full ? `Today's full reading: ${indiaTime(full.finishedAt, date)}` : "Today's full reading: not yet";
+  const words = !today ? (full ? `Last full reading: ${shortDate(date)}, ${indiaTime(full.finishedAt, date)}. Started by ${by(full.trigger)}.` : `The last day we read is ${shortDate(date)}.`)
+    : full ? `Started by ${by(full.trigger)}.` : last ? `Read so far at ${indiaTime(last.finishedAt, date)}, started by ${by(last.trigger)}.` : '';
+  return <div className="mb-1 flex items-start gap-3 border-b border-line pb-3"><Clock size={20} className="mt-0.5 shrink-0 text-brand" /><div className="min-w-0 flex-1"><div className="tnum font-semibold">{head}</div>{words && <p className="tnum text-label text-slate">{words}</p>}</div></div>;
+}
+
 export function HealthPanel({ onClose }: { onClose: () => void }) {
   const { health, products, day, start } = useApp();
   const { data } = useFiles('past', 'report');
@@ -93,7 +103,7 @@ export function HealthPanel({ onClose }: { onClose: () => void }) {
   );
   return (
     <Panel title="Data health" sub="We track prices and sizes, not sales." color="#0b2a5b" photo={<span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15"><Activity size={20} /></span>} onClose={onClose}>
-      <Box title="Our five stores">{health ? <ul className="divide-y divide-line">{products.stores.map((s) => { const h = health.stores[s.id]; return h ? row(h.name, STORE[s.id].color, h.ok, `${h.received} of ${h.expected} shoes${h.extraExpected ? ` (+ ${h.extraReceived ?? 0} of ${h.extraExpected} extra)` : ''} and ${h.familiesReceived} of ${h.familiesExpected} families read today.`, h.lastGoodAt, s.id) : null; })}</ul> : <p className="text-text text-slate">The health file could not be opened. Please try again later.</p>}</Box>
+      <Box title="Our five stores">{health && <FullReading health={health} />}{health ? <ul className="divide-y divide-line">{products.stores.map((s) => { const h = health.stores[s.id]; return h ? row(h.name, STORE[s.id].color, h.ok, `${h.received} of ${h.expected} shoes${h.extraExpected ? ` (+ ${h.extraReceived ?? 0} of ${h.extraExpected} extra)` : ''} and ${h.familiesReceived} of ${h.familiesExpected} families read today.`, h.lastGoodAt, s.id) : null; })}</ul> : <p className="text-text text-slate">The health file could not be opened. Please try again later.</p>}</Box>
       {d && <Box title="Dick's, shown apart"><ul>{row(d.name, STORE.dicks.color, d.ok && d.familiesReceived === d.familiesExpected, `${d.familiesReceived} of ${d.familiesExpected} family pages read today. ${d.shoesConfirmed} of our 20 shoes confirmed.`, d.lastGoodAt, 'dicks', d.readToday && d.familiesReceived * 2 > d.familiesExpected)}</ul><p className="mt-1 text-label text-grey">We started reading Dick's later, so it is in no average and no trend.</p></Box>}
       {health?.outside && <Box title="Extra sources, shown apart"><ul className="divide-y divide-line">{Object.entries(health.outside).map(([k, s]) => s.ok === null
         ? <li key={k} className="flex items-start gap-3 py-2.5"><CircleSlash size={20} className="mt-0.5 shrink-0 text-grey" /><div className="min-w-0 flex-1"><div className="flex items-center gap-2 font-semibold">{s.name}<Badge>Not connected</Badge></div><p className="text-label text-grey">JD Sports and Finish Line prices, and Google searches.</p></div></li>
