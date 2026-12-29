@@ -1,6 +1,9 @@
 {
  "label":"old saved copy",
- "status":"not_tried",
- "message":"The one-time look at old saved copies has not run yet.",
+ "status":"failed",
+ "triedAt":"2026-12-29T07:54:07.721Z",
+ "requests":16,
+ "message":"No usable old copies with 16 requests. 3 copies could not be used and 55 were left out to stay under 60 requests.",
+ "note":"Copies kept by the Internet Archive, not our own readings. First page of each list only. Prices and positions only: old copies say nothing reliable about sizes. Do not join them to our daily series.",
  "copies":[]
 }
