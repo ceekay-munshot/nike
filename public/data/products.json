@@ -1,5 +1,5 @@
 {
- "updatedAt":"2026-12-29T10:30:23.700Z",
+ "updatedAt":"2026-12-29T11:58:36.063Z",
  "sizes":[
   "8",
   "8.5",
@@ -59,7 +59,7 @@
   {"code":"M1906RER","name":"New Balance 1906R","brand":"New Balance","family":"nb1906r","group":"Rivals","colour":"White/Silver/Black","originalPrice":155,"image":"https://images.footlocker.com/is/image/EBFL2/M1906RER","listedByNike":null,"stores":{"nike":{"firstListed":null},"footlocker":{"firstListed":"2026-12-29"},"champs":{"firstListed":"2026-12-29"},"shoepalace":{"firstListed":null},"dtlr":{"firstListed":"2026-12-29"}}}
  ],
  "extra":[
-  {"code":"IQ5495-005","name":"Air Jordan 1 High 'Royal'","brand":"Nike","family":"aj1high","group":"Established","colour":null,"originalPrice":185,"image":null,"listedByNike":null,"extra":true,"stores":{"nike":{"firstListed":null},"footlocker":{"firstListed":null},"champs":{"firstListed":null},"shoepalace":{"firstListed":null},"dtlr":{"firstListed":null}}},
-  {"code":"IH4363-100","name":"Air Jordan 1 High 'Sail'","brand":"Nike","family":"aj1high","group":"Established","colour":null,"originalPrice":185,"image":null,"listedByNike":null,"note":"Not found on Nike.com when it was added.","extra":true,"stores":{"nike":{"firstListed":null},"footlocker":{"firstListed":null},"champs":{"firstListed":null},"shoepalace":{"firstListed":null},"dtlr":{"firstListed":null}}}
+  {"code":"IQ5495-005","name":"Air Jordan 1 High 'Royal'","brand":"Nike","family":"aj1high","group":"Established","colour":"Black/White/Game Royal","originalPrice":185,"image":"https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3638c536-f339-41db-9533-f1b016df027e/AIR+JORDAN+1+HIGH+OG.png","listedByNike":"2026-10-10","extra":true,"stores":{"nike":{"firstListed":"2026-12-29"},"footlocker":{"firstListed":"2026-12-29"},"champs":{"firstListed":"2026-12-29"},"shoepalace":{"firstListed":"2026-12-29"},"dtlr":{"firstListed":"2026-12-29"}}},
+  {"code":"IH4363-100","name":"Air Jordan 1 High 'Sail'","brand":"Nike","family":"aj1high","group":"Established","colour":"Sail/University Red/Pale Ivory","originalPrice":185,"image":"https://images.footlocker.com/is/image/EBFL2/H4363100","listedByNike":null,"note":"Not found on Nike.com when it was added.","extra":true,"stores":{"nike":{"firstListed":null},"footlocker":{"firstListed":"2026-12-29"},"champs":{"firstListed":"2026-12-29"},"shoepalace":{"firstListed":"2026-12-29"},"dtlr":{"firstListed":"2026-12-29"}}}
  ]
 }
