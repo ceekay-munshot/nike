@@ -1,11 +1,11 @@
 import { ExternalLink, LineChart, Ruler, Search, Tag } from 'lucide-react';
 import { useFiles } from '../lib/data';
 import { GROUP, STORE } from '../lib/brand';
-import { growing, shoeOf, useApp } from '../lib/app';
+import { allShoes, growing, shoeOf, useApp } from '../lib/app';
 import { longDate, money, offText } from '../lib/format';
 import { useChoice } from '../lib/state';
 import { ShoeFacts } from '../components/Panels';
-import { PricesByStore, SizesByStore } from '../components/Shoe';
+import { CodesByStore, PricesByStore, SizesByStore } from '../components/Shoe';
 import { Legend } from '../components/charts/ChartBase';
 import { Lines } from '../components/charts/Lines';
 import { Card, CardHeader, Loading } from '../components/ui/Card';
@@ -14,8 +14,8 @@ import { Photo } from '../components/ui/Photo';
 
 export default function ShoeFinder({ route }: { route: string[] }) {
   const { products, latest, days, day, go } = useApp();
-  const { data, loading } = useFiles('history', 'dicks');
-  const codes = products.shoes.map((s) => s.code);
+  const { data, loading } = useFiles('history', 'dicks', 'coupons');
+  const codes = allShoes(products).map((s) => s.code);
   const [last, setLast] = useChoice('finder-shoe', codes);
   const shoe = shoeOf(products, codes.includes(route[0]) ? route[0] : last)!;
   const pick = (code: string) => { setLast(code); go(['shoe-finder', code]); };
@@ -31,7 +31,7 @@ export default function ShoeFinder({ route }: { route: string[] }) {
   const ticks = Array.from({ length: Math.ceil((high + step / 2 - from) / step) + 1 }, (_, i) => from + i * step);
   return (
     <>
-      <FilterRow><Dropdown label="Find a shoe" width={340} searchable value={shoe.code} onChange={pick} options={(['Established', 'Newer', 'Rivals'] as const).flatMap((gr) => products.shoes.filter((s) => s.group === gr).map((s) => ({ value: s.code, label: s.name, hint: `${s.colour || ''} ${s.code}`.trim(), photo: s.image, group: GROUP[gr].name, find: `${s.brand} ${s.family}` })))} /></FilterRow>
+      <FilterRow><Dropdown label="Find a shoe" width={340} searchable value={shoe.code} onChange={pick} options={(['Established', 'Newer', 'Rivals'] as const).flatMap((gr) => products.shoes.filter((s) => s.group === gr).map((s) => ({ value: s.code, label: s.name, hint: `${s.colour || ''} ${s.code}`.trim(), photo: s.image, group: GROUP[gr].name, find: `${s.brand} ${s.family}` }))).concat((products.extra ?? []).map((s) => ({ value: s.code, label: s.name, hint: `${s.colour || ''} ${s.code}`.trim(), photo: s.image, group: 'Extra shoes, in no average', find: `${s.brand} ${s.family}` })))} /></FilterRow>
       {loading ? <Loading /> : (
         <div className="grid gap-4 lg:grid-cols-2">
           <Card>
@@ -40,7 +40,8 @@ export default function ShoeFinder({ route }: { route: string[] }) {
               <Photo src={shoe.image} name={shoe.name} size={210} className="!rounded-2xl" />
               <div className="w-full min-w-0 flex-1"><ShoeFacts shoe={shoe} />{shoe.note && <p className="mt-3 text-label text-grey">{shoe.note}</p>}</div>
             </div>
-            <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-3"><span className="text-label text-grey">Open the store page:</span>{stores.map((s) => <a key={s.id} href={latest?.readings[`${shoe.code}|${s.id}`]?.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-label font-medium transition hover:border-brand/40 hover:text-brand"><span className="h-2 w-2 rounded-sm" style={{ background: STORE[s.id].color }} />{STORE[s.id].name}<ExternalLink size={12} /></a>)}</div>
+            <div className="mt-4 border-t border-line pt-3"><h4 className="mb-1 text-text font-semibold text-ink">Can you use a code?</h4><CodesByStore shoe={shoe} coupons={data.coupons} /></div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-line pt-3"><span className="text-label text-grey">Open the store page:</span>{stores.map((s) => <a key={s.id} href={latest?.readings[`${shoe.code}|${s.id}`]?.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-label font-medium transition hover:border-brand/40 hover:text-brand"><span className="h-2 w-2 rounded-sm" style={{ background: STORE[s.id].color }} />{STORE[s.id].name}<ExternalLink size={12} /></a>)}</div>
           </Card>
           <Card><CardHeader icon={Tag} title="What does it cost today?" line="Price at each store" /><PricesByStore shoe={shoe} dicks={data.dicks} /></Card>
           <Card><CardHeader icon={Ruler} title="Which sizes are in stock?" line="✓ in stock, ✕ sold out, – not offered" /><SizesByStore shoe={shoe} dicks={data.dicks} roomy /></Card>

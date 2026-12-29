@@ -65,3 +65,12 @@ test('Best-seller page: custom shoes are skipped, positions kept, absent is null
   assert.equal(ranks.aj1high.position, null);
   assert.equal(parseWall([{ products: [{ productCode: '2163524019', copy: { title: 'Nike Dunk Low Unlocked By You' }, featuredAttributes: ['CUSTOMIZED'] }] }])[0].length, 0);
 });
+
+test('Nike says for each exact colour whether codes are left out', () => {
+  const product = fixture('nike-extra-royal-product.json');
+  const stock = new Map([['IQ5495-005', [{ size: '10', inStock: true }]]]);
+  const extra = { ...shoe('553558-047'), code: 'IQ5495-005', originalPrice: 185 };
+  assert.equal(parseShoe(extra, product, stock, { url: 'u' }).noCouponsAllowed, false);
+  assert.equal(parseShoe(extra, { ...product, isPromoExclusion: true }, stock, { url: 'u' }).noCouponsAllowed, true);
+  assert.equal(parseShoe(extra, { ...product, isPromoExclusion: undefined }, stock, { url: 'u' }).noCouponsAllowed, undefined, 'nothing on the page = not shown by the store');
+});

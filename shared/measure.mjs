@@ -203,9 +203,9 @@ export function shopsPerSize(reading, sizes) {
   if (!reading || !isShelf(reading.status) || !reading.shopsHolding) return null;
   return mean(sizes.map((s) => reading.shopsHolding[s] ?? 0));
 }
-/** Sizes that sold out and sizes that came back, per day. */
+/** Sizes that sold out and sizes that came back, per day. The extra shoes are not counted. */
 export function sizeEventsPerDay(events, days) {
-  const sum = (day, type) => events.filter((e) => e.date === day && e.type === type).reduce((n, e) => n + (e.sizes?.length || 0), 0);
+  const sum = (day, type) => events.filter((e) => !e.extra && e.date === day && e.type === type).reduce((n, e) => n + (e.sizes?.length || 0), 0);
   return days.map((day) => ({ day, soldOut: sum(day, 'sold_out'), back: sum(day, 'restock') }));
 }
 /** Colours seen for the first time after day one, newest first. */
@@ -260,18 +260,18 @@ export const isWomens = (who) => /women/i.test(who || '');
  * than half of the days we read the page; the average is over the days it was there. With counted = true, days on which the
  * place came from a women's listing are left out.
  */
-export function placeOver(rankings, family, [from, to], need = LEAST_GOOD_DAYS, counted = false) {
-  const read = (rankings?.stores?.nike?.days || []).filter((d) => d.status === 'ok' && inside(d.date, [from, to]) && family in d.positions).map((d) => d.positions[family]).filter((p) => !(counted && p.position !== null && isWomens(p.who)));
+export function placeOver(rankings, family, [from, to], need = LEAST_GOOD_DAYS, counted = false, store = 'nike') {
+  const read = (rankings?.stores?.[store]?.days || []).filter((d) => d.status === 'ok' && inside(d.date, [from, to]) && family in d.positions).map((d) => d.positions[family]).filter((p) => !(counted && p.position !== null && isWomens(p.who)));
   const on = read.filter((p) => p.position !== null);
   if (read.length < need) return { days: read.length, daysOn: on.length, onPage: null, place: null, womens: false };
   const onPage = on.length * 2 > read.length;
   return { days: read.length, daysOn: on.length, onPage, place: onPage ? mean(on.map((p) => p.position)) : null, womens: onPage && on.filter((p) => isWomens(p.who)).length * 2 > on.length };
 }
 /** Did the family move on the page? Up = 2 places better or more, or it entered the page. null = we cannot tell. */
-export function placeChange(rankings, family, periods) {
+export function placeChange(rankings, family, periods, store = 'nike') {
   if (!periods) return null;
   const { earlier, later, need, label } = periods;
-  const a = placeOver(rankings, family, earlier, need, true), b = placeOver(rankings, family, later, need, true);
+  const a = placeOver(rankings, family, earlier, need, true, store), b = placeOver(rankings, family, later, need, true, store);
   if (a.onPage === null || b.onPage === null) return null;
   const both = { before: a.place, after: b.place, earlier, later, label };
   if (!a.onPage && !b.onPage) return { ...both, places: null, direction: 'steady', off: true };
@@ -386,7 +386,7 @@ export const firstDay = (products, latest) => (products?.shoes || []).flatMap((s
  * A value is the week's average, or today's number while the week has fewer than 4 good days.
  * A change is against the week before; without two weeks it is the same comparison as the arrows on the other tabs.
  */
-export function reportFacts({ products, families, history, rankings, events, start, date }) {
+export function reportFacts({ products, families, history, rankings, events, labels, start, date }) {
   const week = weeksTo(start, date).at(-1);
   const base = { products, families, history };
   const facts = [];
@@ -422,5 +422,91 @@ export function reportFacts({ products, families, history, rankings, events, sta
   const back = counted.map((f) => sizesBack({ products, history, events, family: f.id }, week).value).filter((v) => v !== null);
   if (back.length) put({ kind: 'back', value: back.reduce((a, b) => a + b, 0), weekly: true, change: null, tone: 'none' });
   for (const g of ['Established', 'Newer']) { const n = number('sizes', { group: g }); if (n.value !== null) put({ kind: 'sizes', group: g, ...n, tone: 'none' }); }
+  const label = topLabel({ labels, products, store: 'footlocker', week });
+  if (label) put({ kind: 'label', family: label.shoe.family, code: label.shoe.code, colour: label.shoe.colour || label.shoe.code, value: label.count, weekly: label.days >= LEAST_GOOD_DAYS, change: null, tone: 'none' });
   return { week, day: dayNumber(start, date), facts };
+}
+
+// --- the stores' own shopper labels -------------------------------------------------------------
+// "1,988 purchased in the last 7 days" is the store's own label. It is not a count of sales. Labels are never added up,
+// and "bought in 7 days" is never mixed with "added to cart in 24 hours". No label = the store shows none, never 0.
+
+export const LABEL_KINDS = { bought: 'Bought in 7 days', cart: 'Added to cart in 24 hours' };
+export const labelRows = (labels) => (labels?.rows || []).map((r) => Object.fromEntries(labels.columns.map((c, i) => [c, r[i]])));
+/** One label of one shoe on one day: { state: 'shown' | 'not_shown' | 'not_listed' | 'not_read', count, doubtful }. */
+export function labelOn(row, kind) {
+  if (!row || ['error', 'blocked'].includes(row.status)) return { state: 'not_read', count: null, doubtful: false };
+  if (row.status === 'not_listed') return { state: 'not_listed', count: null, doubtful: false };
+  const count = row[kind];
+  return { state: count === null ? 'not_shown' : 'shown', count, doubtful: !!(row.doubtful & (kind === 'bought' ? 1 : 2)) };
+}
+/** The shoe with the highest "bought in 7 days" on the last day of the week that has one. Extra and doubtful ones are left out. */
+function topLabel({ labels, products, store, week }) {
+  const mine = labelRows(labels).filter((r) => r.store === store && inside(r.date, weekSpan(week)) && labelOn(r, 'bought').state === 'shown' && !labelOn(r, 'bought').doubtful);
+  const last = mine.map((r) => r.date).sort().at(-1);
+  const top = mine.filter((r) => r.date === last).map((r) => ({ shoe: products.shoes.find((s) => s.code === r.code), count: r.bought })).filter((r) => r.shoe).sort((a, b) => b.count - a.count)[0];
+  return top ? { ...top, date: last, days: new Set(mine.map((r) => r.date)).size } : null;
+}
+
+export const LABEL_STEP = 10; // per cent: under this a label is "about the same" as the week before
+export const LABEL_WEEKS = 8;
+export const LEAST_COMPARED = 20;
+const labelDirection = (before, after) => { const p = tidy(((after - before) / before) * 100); return p >= LABEL_STEP ? 'up' : p <= -LABEL_STEP ? 'down' : 'steady'; };
+
+/**
+ * Do our signs move like the stores' own labels? One shoe at one store in one finished week is one comparison with the week before:
+ * the last "bought in 7 days" number of each week. A sign moved together when it points the same way: fewer discounts, a better
+ * place, or fewer sizes left when the label went up; the other way round when it went down; steady when it stayed about the same.
+ * The extra shoes are left out. No conclusion before 8 finished weeks and 20 comparisons.
+ */
+export function labelCheck({ labels, products, history, rankings, start, date }) {
+  const rows = labelRows(labels);
+  const weeks = weeksTo(start, date), finished = weeks.filter((w) => w.finished);
+  const signs = { discount: { together: 0, of: 0 }, place: { together: 0, of: 0 }, sizes: { together: 0, of: 0 } };
+  let compared = 0;
+  const lastIn = (code, store, w) => rows.filter((r) => r.code === code && r.store === store && inside(r.date, [w.from, w.to]) && r.bought !== null && !labelOn(r, 'bought').doubtful).sort((a, b) => (a.date < b.date ? 1 : -1))[0]?.bought ?? null;
+  const average = (list, w, valueOf) => { const v = list.filter((r) => inside(r[0], [w.from, w.to])).map(valueOf).filter((x) => x !== null && x !== undefined); return v.length >= LEAST_GOOD_DAYS ? mean(v) : null; };
+  for (let i = 1; i < finished.length; i++) for (const shoe of products.shoes) for (const store of new Set(rows.map((r) => r.store))) {
+    const [a, b] = [finished[i - 1], finished[i]];
+    const before = lastIn(shoe.code, store, a), after = lastIn(shoe.code, store, b);
+    if (!before || after === null) continue;
+    compared++;
+    const label = labelDirection(before, after);
+    const line = history?.series?.[`${shoe.code}|${store}`] || [];
+    const turned = (d) => (d === 'up' ? 'down' : d === 'down' ? 'up' : 'steady'); // less = the good way
+    const step = (valueOf) => { const x = average(line, a, valueOf), y = average(line, b, valueOf); return x === null || y === null ? null : turned(directionOf(tidy((y - x) * 100), STEADY_POINTS)); };
+    const place = rankings?.stores?.[store] ? placeChange(rankings, shoe.family, { earlier: [a.from, a.to], later: [b.from, b.to], need: LEAST_GOOD_DAYS, label: '' }, store) : null;
+    const found = { discount: step((r) => r[3]), place: place && !place.off ? place.direction : null, sizes: step((r) => sizeShare(r[4], r[1])) };
+    for (const [k, d] of Object.entries(found)) if (d) { signs[k].of++; if (d === label) signs[k].together++; }
+  }
+  return { week: Math.min(finished.length + (weeks.at(-1)?.finished ? 0 : 1), LABEL_WEEKS), finished: finished.length, compared, ready: finished.length >= LABEL_WEEKS && compared >= LEAST_COMPARED, signs };
+}
+
+// --- coupons ------------------------------------------------------------------------------------
+
+export const CODE_WORDS = { yes: 'Codes allowed', no: 'No codes', unknown: 'Not shown by the store' };
+/** The coupon tag of a shoe in words: "60% Off, FLASH60". */
+export const couponWords = (r) => [...(r?.coupon?.offers || []), ...(r?.coupon?.codes || [])].join(', ');
+/** May a code be used on this shoe at this store? Only what the store itself says. null = the store does not list the shoe. */
+export function codeStatus(r) {
+  if (!r || !isShelf(r.status)) return null;
+  if (r.noCouponsAllowed === true) return 'no';
+  return r.noCouponsAllowed === false || r.coupon ? 'yes' : 'unknown';
+}
+/**
+ * The price with today's code, or null. Only when the store states an exact percent, the shoe is not excluded and it meets the
+ * condition the store states: "sale items" = the store itself shows a higher old price; "select styles" = the shoe carries the
+ * store's own tag for this code. The shelf price, the discount and "full price" never change because of it.
+ */
+export function priceWithCode(r, offer) {
+  if (r?.status !== 'in_stock' || !(r.price > 0) || offer?.status !== 'ok' || codeStatus(r) !== 'yes') return null;
+  const tag = r.coupon; // Shoe Palace: { offers: ['60% Off'], codes: ['FLASH60'] }
+  const fits = (o) => {
+    if (!o.code || !o.percent) return false;
+    if (tag) return tag.codes?.length ? tag.codes.some((c) => c.toUpperCase() === o.code) : !!tag.offers?.some((t) => parseInt(t, 10) === o.percent);
+    if (o.worksOn === 'sale items') return r.storeListPrice > r.price;
+    return !o.worksOn;
+  };
+  const best = (offer.offers || []).filter(fits).sort((a, b) => b.percent - a.percent)[0];
+  return best ? { price: r.price * (1 - best.percent / 100), code: best.code, percent: best.percent } : null;
 }

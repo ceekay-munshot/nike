@@ -3,6 +3,7 @@ import { plainSize, mensSizeFromLabel } from './sizes.mjs';
 import { plainReading, shelfReading } from './reading.mjs';
 import { pickFamily, familyResult } from './family-list.mjs';
 import { saveProof } from './proof.mjs';
+import { easternDate } from './dates.mjs';
 import { FAMILY_SOURCES } from '../../config/families.mjs';
 
 const KIDS = /grade[- ]school|pre-?school|toddler|infant|kids|\/GS\b|\/PS\b|\/TD\b/i;
@@ -29,6 +30,9 @@ export function couponOf(tags) {
   return offers.length || codes.length ? { offers, codes } : undefined;
 }
 
+/** DTLR writes the release moment in seconds: "releasedatetime_1791630000". */
+export const releaseDateOf = (tags) => { const s = Number(tags.map((t) => t.match(/^releasedatetime_(\d{9,10})$/)?.[1]).find(Boolean)); return s ? easternDate(s * 1000) : undefined; };
+
 export function parseShopProduct(product, shoe, store, url) {
   if (!hasExactCode(product, shoe.code)) return plainReading(shoe, store, 'error', { url, reason: `Wrong shoe: ${shoe.code} is not on this page any more.` });
   const tags = tagsOf(product);
@@ -46,6 +50,7 @@ export function parseShopProduct(product, shoe, store, url) {
       storeListPrice: live?.compare_at_price ? live.compare_at_price / 100 : undefined,
       coupon: couponOf(tags),
       noCouponsAllowed: tags.includes('promoexclude_true') ? true : tags.includes('promoexclude_false') ? false : undefined,
+      storeReleaseDate: releaseDateOf(tags),
       storeTags: tags.filter((t) => /^(sale_true|clearance_true|Attribute_Sale|Attribute_Clearance)$/i.test(t)),
       uploadedByStore: product.published_at ? String(product.published_at).slice(0, 10) : undefined,
       image: product.featured_image ? String(product.featured_image).replace(/^\/\//, 'https://') : undefined,

@@ -119,6 +119,16 @@
   "M1906RER|footlocker":[["2026-12-29","in_stock",155,0,"001000111"]],
   "M1906RER|champs":[["2026-12-29","in_stock",119.99,0.2259,"000000110"]],
   "M1906RER|shoepalace":[["2026-12-29","not_listed",null,null,null]],
-  "M1906RER|dtlr":[["2026-12-29","sold_out",null,null,"000000000"]]
+  "M1906RER|dtlr":[["2026-12-29","sold_out",null,null,"000000000"]],
+  "IQ5495-005|nike":[],
+  "IQ5495-005|footlocker":[],
+  "IQ5495-005|champs":[],
+  "IQ5495-005|shoepalace":[],
+  "IQ5495-005|dtlr":[],
+  "IH4363-100|nike":[],
+  "IH4363-100|footlocker":[],
+  "IH4363-100|champs":[],
+  "IH4363-100|shoepalace":[],
+  "IH4363-100|dtlr":[]
  }
 }

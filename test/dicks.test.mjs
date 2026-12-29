@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { readDicksPage, confirmShoe, countDicks } from '../scripts/lib/dicks-page.mjs';
+import { readDicksPage, confirmShoe, countDicks, readTopSellers } from '../scripts/lib/dicks-page.mjs';
+import { mergeDicks, planDicks } from '../scripts/lib/dicks-plan.mjs';
 import { readDicks } from '../scripts/dicks.mjs';
 import { buildDicks } from '../scripts/lib/dicks-build.mjs';
 import { CONFIG } from '../scripts/lib/sizes.mjs';
@@ -81,4 +82,42 @@ test("Dick's: has its own file, and a day without it says so", async () => {
   assert.equal(next.health.ok, false);
   assert.equal(next.file.readings['HJ5228-004'].stale, true);
   assert.equal(next.file.readings['HJ5228-004'].lastGood.date, '2026-12-29');
+});
+
+const config = JSON.parse(fs.readFileSync(new URL('../config/dicks.json', import.meta.url), 'utf8'));
+test("Dick's: the Top Seller badge is read from the real list page, and no place is saved when the page is not sorted by Top Sellers", () => {
+  const top = readTopSellers(html('casual-list'), config.pages);
+  assert.deepEqual([top.status, top.sortedBy, top.shown, top.total], ['ok', 'Most Relevant', 48, 646]);
+  assert.deepEqual(top.badges, [{ family: 'aj1low', name: 'Air Jordan 1 Low Shoes', page: '20nikmrjrdn1lwwhtnke' }]);
+  const sorted = html('casual-list').replace('value="0" selected="true"', 'value="0"').replace('value="1"', 'value="1" selected="true"');
+  assert.equal(typeof readTopSellers(sorted, config.pages).badges[0].position, 'number');
+  assert.equal(readTopSellers('<html>nothing</html>', config.pages).status, 'error');
+});
+const names = (plan) => plan.pages.map((p) => (p.badges ? 'badges' : p.family));
+const state = (failed) => Object.fromEntries(config.pages.map((p) => [p.family, { status: failed.includes(p.family) ? 'blocked' : 'ok' }]));
+test("Dick's: one of yesterday's failed families comes first and the others last, so two refusals cannot cost the pages that work", () => {
+  const first = planDicks({ config, today: undefined, before: { families: state(['af1', 'nb1906r']) }, date: '2026-12-30' });
+  assert.equal(first.pages.length, config.pages.length + 1);
+  assert.deepEqual([names(first)[0], names(first).at(-1)].sort(), ['af1', 'nb1906r']);
+  assert.equal(names(first).at(-2), 'badges');
+  const next = planDicks({ config, today: undefined, before: { families: state(['af1', 'nb1906r']) }, date: '2026-12-31' });
+  assert.notEqual(names(next)[0], names(first)[0], 'they take turns');
+});
+test("Dick's: a failed family gets one more try the same day, inside 14 pages and 15 credits", () => {
+  assert.deepEqual([config.mostPages, config.mostCredits, config.mostRefusals], [14, 15, 2]);
+  const run1 = { startedAt: 'a', readAt: 'a', pages: 10, credits: 10, refusals: 1, families: state(['af1']), shoes: { X: { confirmed: true, readAt: 'a' } }, topSellers: { status: 'ok' } };
+  const day = mergeDicks(null, run1);
+  const plan = planDicks({ config, today: day, before: null, date: '2026-12-30' });
+  assert.deepEqual([names(plan), plan.limits.mostPages, plan.limits.mostCredits], [['af1'], 4, 5]);
+  const after = mergeDicks(day, { startedAt: 'b', readAt: 'b', pages: 1, credits: 1, refusals: 1, families: { af1: { status: 'blocked' } }, shoes: {} });
+  assert.deepEqual([after.pages, after.credits, after.families.af1.tries, after.shoes.X.confirmed], [11, 11, 2, true]);
+  assert.equal(planDicks({ config, today: after, before: null, date: '2026-12-30' }), null, 'no third try');
+  assert.deepEqual(mergeDicks(after, { startedAt: 'b', pages: 1, credits: 1, refusals: 1, families: {}, shoes: {} }), after, 'saving twice changes nothing');
+  assert.equal(mergeDicks(day, { startedAt: 'c', readAt: 'c', pages: 1, credits: 1, refusals: 0, families: { dunk: { status: 'blocked' } }, shoes: {} }).families.dunk.status, 'ok', 'a good page is never replaced');
+});
+test("Dick's: the badge gets its own part in the file, by day", () => {
+  const topSellers = { status: 'ok', readAt: 'r', url: 'u', sortedBy: 'Most Relevant', shown: 48, total: 646, badges: [{ family: 'v5rnr', name: 'V5', page: 'v5' }, { family: null, name: 'Other', page: 'x' }] };
+  const dicks = { readAt: 'r', pages: 1, credits: 1, refusals: 0, families: {}, shoes: { 'HJ5228-004': { code: 'HJ5228-004', confirmed: true, status: 'in_stock', readAt: 'r', url: 'https://example.test/p/v5-shoe/v5' } }, topSellers };
+  const { file } = buildDicks({ days: [{ date: '2026-12-29', dicks }], shoes: CONFIG.shoes, now: 'x' });
+  assert.deepEqual([file.topSellers.families, file.topSellers.shoes, file.topSellers.days], [['v5rnr'], ['HJ5228-004'], [{ date: '2026-12-29', status: 'ok', families: ['v5rnr'] }]]);
 });

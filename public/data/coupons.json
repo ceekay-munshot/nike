@@ -1,0 +1,12 @@
+{
+ "updatedAt":"2026-12-29T10:30:23.700Z",
+ "date":"2026-12-29",
+ "note":"Today's general offer in the store's own words. Offers that need an email, a text sign-up or a personal account are left out. Shelf prices and discounts never change because of a code.",
+ "offers":{
+  "nike":{"status":"not_read"},
+  "footlocker":{"status":"not_read"},
+  "champs":{"status":"not_read"},
+  "shoepalace":{"status":"not_read"},
+  "dtlr":{"status":"not_read"}
+ }
+}

@@ -1,4 +1,4 @@
-import type { Families, History, Products, Rankings, Reading, ShelfEvent, Styles } from '../web/src/types';
+import type { Families, History, Labels, Products, Rankings, Reading, ShelfEvent, Styles } from '../web/src/types';
 export type Measure = 'sale' | 'discount' | 'sizes';
 export type Scope = { group: string } | { family: string } | { shoe: string };
 export interface Item { key: string; path: string[]; family: string; store: string; shoe: string | null; values: Map<string, number>; read: Set<string> }
@@ -41,7 +41,7 @@ export interface DicksRow { date: string; family: string; status: string; listed
 export function dicksShare(row?: DicksRow): { value: number | null; known?: number; reason?: string };
 export function fullPriceChange(c: Change | null): Change | null;
 export function priceAt(history: History | null | undefined, code: string, store: string, date: string): { date: string; price: number; discount: number | null } | null;
-import type { Events, Latest } from '../web/src/types';
+import type { Events, Latest, StoreOffer } from '../web/src/types';
 export const WEEK_DAYS: number;
 export const MONTH_DAYS: number;
 export const LEAST_GOOD_DAYS: number;
@@ -54,7 +54,7 @@ export interface PlaceOver { days: number; daysOn: number; onPage: boolean | nul
 export interface PlaceChange { before: number | null; after: number | null; earlier: [string, string]; later: [string, string]; label: string; places: number | null; direction: 'up' | 'down' | 'steady'; entered?: boolean; left?: boolean; off?: boolean }
 export interface BackChange { before: number; after: number; sizes: number; direction: 'up' | 'down' | 'steady'; label: string }
 export interface WeekRow { family: string; sale: WeekNumber; discount: WeekNumber; sizes: WeekNumber | null; back: { value: number | null; change: BackChange | null } | null; place: (PlaceOver & { change: PlaceChange | null }) | null }
-export interface ReportFiles { products: Products; families?: Families | null; history?: History | null; events?: Events | null; rankings?: Rankings | null }
+export interface ReportFiles { products: Products; families?: Families | null; history?: History | null; events?: Events | null; rankings?: Rankings | null; labels?: Labels | null }
 export type Tone = 'good' | 'bad' | 'steady';
 export interface Signs {
   sale: { tone: Tone | null; points: number | null; change: Change | null };
@@ -82,5 +82,19 @@ export function familySigns(input: ReportFiles & { family: string; start: string
 export function readingShares(input: { products: Products; history?: History | null; days: string[]; stores?: string[] }): { store: string; expected: number; days: { date: string; good: number; share: number }[] }[];
 export function shareTone(share: number): 'good' | 'part' | 'bad';
 export function firstDay(products?: Products | null, latest?: Latest | null): string;
-export interface Fact { id: string; kind: 'sale' | 'page' | 'rivals' | 'back' | 'sizes'; group?: 'Established' | 'Newer' | 'Rivals'; family?: string; value: number | null; weekly: boolean; change: (Partial<Change> & Partial<PlaceChange> & { direction: 'up' | 'down' | 'steady'; label: string }) | null; tone: Tone | 'none' }
+export interface Fact { id: string; kind: 'sale' | 'page' | 'rivals' | 'back' | 'sizes' | 'label'; code?: string; colour?: string; group?: 'Established' | 'Newer' | 'Rivals'; family?: string; value: number | null; weekly: boolean; change: (Partial<Change> & Partial<PlaceChange> & { direction: 'up' | 'down' | 'steady'; label: string }) | null; tone: Tone | 'none' }
 export function reportFacts(input: ReportFiles & { start: string; date: string }): { week: Block; day: number; facts: Fact[] };
+export type LabelKind = 'bought' | 'cart';
+export interface LabelRow { date: string; code: string; store: string; status: string; bought: number | null; cart: number | null; doubtful: number }
+export const LABEL_KINDS: Record<LabelKind, string>;
+export const LABEL_STEP: number;
+export const LABEL_WEEKS: number;
+export const LEAST_COMPARED: number;
+export function labelRows(labels?: Labels | null): LabelRow[];
+export function labelOn(row: LabelRow | undefined, kind: LabelKind): { state: 'shown' | 'not_shown' | 'not_listed' | 'not_read'; count: number | null; doubtful: boolean };
+export function labelCheck(input: ReportFiles & { start: string; date: string }): { week: number; finished: number; compared: number; ready: boolean; signs: Record<'discount' | 'place' | 'sizes', { together: number; of: number }> };
+export type CodeStatus = 'yes' | 'no' | 'unknown';
+export const CODE_WORDS: Record<CodeStatus, string>;
+export function couponWords(r?: Reading): string;
+export function codeStatus(r?: Reading): CodeStatus | null;
+export function priceWithCode(r: Reading | undefined, offer?: StoreOffer): { price: number; code: string; percent: number } | null;

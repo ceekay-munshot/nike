@@ -53,6 +53,7 @@ export function parseShoe(shoe, product, stock, { url, buttonCheck = 'not_checke
     extra: {
       storeListPrice: initialPrice, colour: product.colorDescription,
       nikeTags: product.featuredAttributes || [], nikeSaleState: product.statusModifier,
+      noCouponsAllowed: typeof product.isPromoExclusion === 'boolean' ? product.isPromoExclusion : undefined,
       listedByNike: product.availabilityDate ? product.availabilityDate.slice(0, 10) : undefined,
       image: product.contentImages?.find((c) => c.cardType === 'image')?.properties?.squarish?.url,
       buttonCheck, flags: buttonCheck.startsWith('differs') ? ['size_buttons_differ'] : [],
@@ -76,7 +77,7 @@ export function parseWall(groupings) {
 }
 export const readWall = (html) => { const p = nextData(html)?.props?.pageProps; return p?.initialState?.Wall || p?.Wall || null; };
 
-const trim = (p) => ({ styleColor: p.styleColor, genders: p.genders, colorDescription: p.colorDescription, prices: p.prices, availabilityDate: p.availabilityDate, featuredAttributes: p.featuredAttributes, statusModifier: p.statusModifier, title: p.productInfo?.title });
+const trim = (p) => ({ styleColor: p.styleColor, genders: p.genders, colorDescription: p.colorDescription, prices: p.prices, availabilityDate: p.availabilityDate, featuredAttributes: p.featuredAttributes, statusModifier: p.statusModifier, isPromoExclusion: p.isPromoExclusion, title: p.productInfo?.title });
 
 export async function read(store, visitor, job) {
   const out = { readings: [], families: [], rankings: null };

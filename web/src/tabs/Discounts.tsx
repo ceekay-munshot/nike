@@ -1,16 +1,16 @@
 import { useMemo } from 'react';
-import { CalendarDays, Grid3x3, LineChart, Store, Tags } from 'lucide-react';
-import { BANDS, bandOf, buildItems, dicksShare, familyRows, lineOf, numberFor, type DicksRow, type FamilyRow } from '@shared/measure.mjs';
-import type { Family, Shoe } from '../types';
+import { CalendarDays, CircleSlash, ExternalLink, Grid3x3, LineChart, Search, Store, Tags, TicketPercent } from 'lucide-react';
+import { BANDS, CODE_WORDS, bandOf, buildItems, codeStatus, dicksShare, familyRows, lineOf, numberFor, type DicksRow, type FamilyRow } from '@shared/measure.mjs';
+import type { Family, Shoe, StoreOffer } from '../types';
 import { useFiles } from '../lib/data';
 import { BAND, GROUP, STORE } from '../lib/brand';
-import { familyPhoto, growing, useApp } from '../lib/app';
+import { allShoes, familyPhoto, growing, shoesTitle, useApp } from '../lib/app';
 import { calcFor } from '../lib/calc';
-import { longDate, pct, shortDate } from '../lib/format';
+import { longDate, money, pct, shortDate } from '../lib/format';
 import { useChoice, usePhone, useSub } from '../lib/state';
 import { CalcButton } from '../components/CalcSheet';
 import { GroupFilter, groupLegend, inGroup, useGroup } from '../components/Filters';
-import { FamilyLabel, PriceCell, ShoeLabel } from '../components/Shoe';
+import { CODE_LOOK, CodeCell, FamilyLabel, PriceCell, ShoeLabel } from '../components/Shoe';
 import { CellBar } from '../components/charts/Bars';
 import { Legend } from '../components/charts/ChartBase';
 import { Marks, useMark } from '../components/charts/Hover';
@@ -23,15 +23,15 @@ import { Table, type Column } from '../components/ui/Table';
 import { SubTabs } from '../components/ui/Tabs';
 
 const bandLegend = BANDS.map((b) => ({ label: b.label, color: BAND[b.id].bg }));
-const SUBS = ['today', 'over-time'] as const;
+const SUBS = ['today', 'over-time', 'coupons'] as const;
 
 export default function Discounts({ route }: { route: string[] }) {
   const { go } = useApp();
   const [sub, setSub] = useSub('discounts', route, SUBS, go);
   return (
     <>
-      <SubTabs active={sub} onChange={setSub} tabs={[{ key: 'today', label: 'Today', icon: Grid3x3 }, { key: 'over-time', label: 'Over time', icon: LineChart }]} />
-      {sub === 'today' ? <Today /> : <OverTime />}
+      <SubTabs active={sub} onChange={setSub} tabs={[{ key: 'today', label: 'Today', icon: Grid3x3 }, { key: 'over-time', label: 'Over time', icon: LineChart }, { key: 'coupons', label: 'Coupons', icon: TicketPercent }]} />
+      {sub === 'today' ? <Today /> : sub === 'over-time' ? <OverTime /> : <CouponsView />}
     </>
   );
 }
@@ -40,21 +40,21 @@ function Today() {
   const { products, latest } = useApp();
   const [level, setLevel] = useChoice('discount-level', ['shoes', 'families'] as const);
   const [group] = useGroup();
-  const shoes = products.shoes.filter((s) => inGroup(group, s.group));
+  const shoes = allShoes(products).filter((s) => inGroup(group, s.group));
   const columns: Column<Shoe>[] = [
     { key: 'shoe', header: 'Shoe', sort: (s) => `${s.name} ${s.code}`, render: (s) => <ShoeLabel shoe={s} compact /> },
     ...products.stores.map((st): Column<Shoe> => ({ key: st.id, header: STORE[st.id].name, align: 'center', plain: true, sort: (s) => { const r = latest?.readings[`${s.code}|${st.id}`]; return r?.status === 'in_stock' ? r.discount ?? null : null; }, render: (s) => <div className="p-0.5"><PriceCell shoe={s} store={st.id} r={latest?.readings[`${s.code}|${st.id}`]} /></div> })),
   ];
   return (
     <>
-      <FilterRow><GroupFilter /><Segmented label="Show" value={level} onChange={setLevel} options={[{ value: 'shoes', label: 'Our 20 shoes' }, { value: 'families', label: 'Whole families' }]} /></FilterRow>
+      <FilterRow><GroupFilter /><Segmented label="Show" value={level} onChange={setLevel} options={[{ value: 'shoes', label: shoesTitle(products) }, { value: 'families', label: 'Whole families' }]} /></FilterRow>
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
         <Card>
           <CardHeader icon={Tags} title={level === 'shoes' ? 'Which shoes are cheaper today?' : 'Which families are cheaper today?'} line={level === 'shoes' ? 'Price today and how much is taken off' : 'Average discount over all colours, and how many are on sale'} />
           <Legend className="mb-3" items={bandLegend} />
           {level === 'shoes' ? <Marks label="Price by shoe and store" className="min-h-0"><Table label="Price by shoe and store" columns={columns} rows={shoes} getKey={(s) => s.code} maxHeight={690} minWidth={620} /></Marks> : <FamilyGrid />}
         </Card>
-        <DicksCard />
+        <div className="flex min-w-0 flex-col gap-4 [&>:first-child]:flex-1"><DicksCard /><GoogleCard /></div>
       </div>
     </>
   );
@@ -119,6 +119,27 @@ function DicksCard() {
   );
 }
 
+/** Prices of two more stores, as Google shows them. Only a price and its date: no sizes, no stock, in no average. */
+function GoogleCard() {
+  const { products, openShoe } = useApp();
+  const { data } = useFiles('google');
+  const [group] = useGroup();
+  const mark = useMark();
+  const g = data.google;
+  const stores = g?.connected ? g.stores.filter((s) => s.status === 'ok') : [];
+  const state = !g?.connected ? 'Not connected' : g.stores.some((s) => s.status === 'trial') ? 'Being tested' : stores.length ? null : 'Not available';
+  const rows = allShoes(products).filter((s) => inGroup(group, s.group) && stores.some((x) => g!.prices[`${s.code}|${x.id}`]?.price));
+  return (
+    <Card>
+      <CardHeader icon={Search} accent="#5b667a" title="JD Sports and Finish Line?" line="Price shown on Google, in no average" />
+      {state ? <p className="inline-flex items-center gap-1.5 text-text text-grey"><CircleSlash size={15} />{state}</p> : <Marks label="Prices shown on Google" className="max-h-[300px] space-y-1.5 overflow-y-auto">
+        {rows.map((s) => <div key={s.code} className="flex items-center gap-2"><Photo src={s.image} name={s.name} size={32} /><span className="min-w-0 flex-1 text-label"><span className="block truncate font-medium text-ink">{s.name}</span>{stores.map((x) => { const p = g!.prices[`${s.code}|${x.id}`]; return p?.price ? <span key={x.id} {...mark({ title: s.name, color: '#4a566b', photo: s.image, store: `${x.name}, price shown on Google`, value: money(p.price), date: longDate(p.date), meaning: `Matched by ${p.matchedBy}. We see no sizes and no stock there.` }, () => openShoe(s.code))} className="tnum mr-2 inline-block rounded text-slate">{x.name} <b className="text-ink">{money(p.price)}</b>, {shortDate(p.date)}</span> : null; })}</span></div>)}
+        {!rows.length && <p className="text-text text-grey">No sure price with these choices.</p>}
+      </Marks>}
+    </Card>
+  );
+}
+
 function OverTime() {
   const app = useApp();
   const { products, latest, days, date, start, day, openCalc, openFamily } = app;
@@ -174,6 +195,47 @@ function OverTime() {
         )}
       </Card>
     </>
+  );
+}
+const UNKNOWN = '1px dashed #8b97ab';
+/** Codes and coupons: today's offer per store in its own words, then which of our shoes a code may work on. */
+function CouponsView() {
+  const { products, latest } = useApp();
+  const { data, loading } = useFiles('coupons');
+  const [group] = useGroup();
+  if (loading) return <Loading />;
+  const offers = data.coupons?.offers ?? {};
+  const shoes = allShoes(products).filter((s) => inGroup(group, s.group));
+  const rank = { yes: 0, unknown: 1, no: 2 };
+  const columns: Column<Shoe>[] = [
+    { key: 'shoe', header: 'Shoe', sort: (s) => `${s.name} ${s.code}`, render: (s) => <ShoeLabel shoe={s} compact /> },
+    ...products.stores.map((st): Column<Shoe> => { const at = (s: Shoe) => latest?.readings[`${s.code}|${st.id}`]; return { key: st.id, header: STORE[st.id].name, align: 'center', plain: true, sort: (s) => { const c = codeStatus(at(s)); return c ? rank[c] : null; }, render: (s) => <div className="p-0.5"><CodeCell shoe={s} store={st.id} r={at(s)} offer={offers[st.id]} /></div> }; }),
+  ];
+  return (
+    <>
+      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">{products.stores.map((s) => <OfferCard key={s.id} store={s.id} offer={offers[s.id]} />)}</div>
+      <FilterRow><GroupFilter /></FilterRow>
+      <Card>
+        <CardHeader icon={TicketPercent} title="Can a code make it cheaper?" line="What each store says about codes. Shelf prices stay as they are" right={<div className="flex flex-wrap gap-x-4 gap-y-1">{(['yes', 'no', 'unknown'] as const).map((k) => { const I = CODE_LOOK[k].icon; return <span key={k} className="inline-flex items-center gap-1.5 text-label text-slate"><span className="grid h-5 w-5 place-items-center rounded" style={{ background: CODE_LOOK[k].bg, color: CODE_LOOK[k].ink, border: k === 'unknown' ? UNKNOWN : undefined }}><I size={13} strokeWidth={2.4} /></span>{CODE_WORDS[k]}</span>; })}</div>} />
+        <Marks label="Codes by shoe and store" className="min-h-0"><Table label="Codes by shoe and store" columns={columns} rows={shoes} getKey={(s) => s.code} maxHeight={600} minWidth={760} /></Marks>
+      </Card>
+    </>
+  );
+}
+function OfferCard({ store, offer }: { store: string; offer?: StoreOffer }) {
+  const c = STORE[store]; const first = offer?.offers?.[0]; const codes = (offer?.offers ?? []).filter((o) => o.code).sort((a, b) => (b.percent ?? 0) - (a.percent ?? 0));
+  const read = offer?.status === 'ok';
+  return (
+    <Card className="!p-4">
+      <div className="mb-2 flex items-center justify-between gap-2"><span className="flex items-center gap-1.5 text-text font-bold text-ink"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: c.color }} />{c.name}</span>{offer?.url && <a href={offer.url} target="_blank" rel="noopener noreferrer" aria-label={`Open the offer page of ${c.name}`} className="text-grey hover:text-brand"><ExternalLink size={14} /></a>}</div>
+      {!read ? <p className="text-text text-grey">Not read today.{offer?.lastGood?.words ? ` On ${shortDate(offer.lastGood.date)}: "${offer.lastGood.words}"` : ''}</p>
+        : !first ? <p className="text-text text-slate">No offer for everybody today.{offer.personalOffers && <span className="block text-label text-grey">Only personal ones, for example for students.</span>}</p>
+          : <>
+            <p className="break-words text-text text-slate">"{first.words}"</p>
+            {codes.length > 0 && <div className="mt-2 flex flex-wrap gap-1">{codes.map((o) => <span key={o.code} className="tnum inline-flex items-center gap-1 rounded-md border border-dashed border-brand/50 bg-[#eef4fd] px-1.5 py-0.5 text-label font-semibold text-[#134a90]">{o.code}{o.percent && !o.code!.endsWith(String(o.percent)) ? `, ${o.percent}%` : ''}</span>)}</div>}
+            <p className="mt-auto pt-2 text-label text-grey">{codes.length ? '' : 'No code. '}{first.worksOn ? `For ${first.worksOn}. ` : ''}{first.conditions.filter((x) => !/select styles/i.test(x)).join(', ') || (first.worksOn ? '' : 'No conditions shown.')}</p>
+          </>}
+    </Card>
   );
 }
 /** Mixes a colour with white. */

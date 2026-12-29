@@ -6,6 +6,9 @@ import { CONFIG } from './lib/sizes.mjs';
 import { mergeRun } from './lib/merge.mjs';
 import { buildAll } from './lib/build.mjs';
 import { buildDicks } from './lib/dicks-build.mjs';
+import { mergeDicks } from './lib/dicks-plan.mjs';
+import { buildOutside, mergeOutside } from './lib/outside-build.mjs';
+import { STORES } from '../config/stores.mjs';
 import { ROOT, DATA, readAllDays, readJson, writeData } from './lib/files.mjs';
 import { RUN_DIR } from './lib/proof.mjs';
 import { familiesAt } from './lib/families-at.mjs';
@@ -33,21 +36,31 @@ if (run) {
   for (const s of run.stores) if (s.handles && Object.keys(s.handles).length) handles[s.store] = { ...handles[s.store], ...s.handles };
   fs.writeFileSync(file, `${JSON.stringify(handles, null, 2)}\n`);
 }
-// Dick's is read once a day and kept apart. The first try of the day stays.
-const dicks = job || process.argv.includes('--rebuild') ? null : readJson(path.join(RUN_DIR, 'dicks.json'));
+// Dick's and the extra sources are kept apart from the five stores. What was read well stays, a later run only fills gaps.
+const apart = (name) => (job || process.argv.includes('--rebuild') ? null : readJson(path.join(RUN_DIR, name)));
+const dicks = apart('dicks.json');
 if (dicks) {
   const { date, ...result } = dicks;
   const day = days.find((d) => d.date === date);
-  if (day) day.dicks ||= result;
+  if (day) day.dicks = mergeDicks(day.dicks, result);
+}
+const outside = apart('outside.json');
+if (outside) {
+  const day = days.find((d) => d.date === outside.date);
+  if (day) mergeOutside(day, outside);
 }
 const now = run?.finishedAt || days.at(-1)?.runs.at(-1)?.finishedAt || new Date().toISOString();
 const { today, ...files } = buildAll({
-  days, now, shoes: CONFIG.shoes, familiesAt,
+  days, now, shoes: CONFIG.shoes, extra: CONFIG.extra, familiesAt,
   past: readJson(path.join(ROOT, 'data/past-prices.json')), otherStores: shortNote(readJson(path.join(ROOT, 'data/difficult-stores.json'))) || { status: 'not_tested', message: "Dick's, JD Sports, Finish Line and Hibbett refused simple visits. The one-time Firecrawl test has not run yet." },
 });
 const sixth = buildDicks({ days, shoes: CONFIG.shoes, now });
 files['dicks.json'] = sixth.file;
 files['health.json'].dicks = sixth.health; // kept apart from the five stores: it never makes the daily run fail
+const google = readJson(path.join(ROOT, 'config/google.json'));
+const more = buildOutside({ days, stores: STORES, now, googleStores: google.stores, plan: google.plans[google.plan] });
+Object.assign(files, more.files);
+files['health.json'].outside = more.health; // an alarm only after 3 bad days in a row
 for (const [name, data] of Object.entries(files)) writeData(name, data);
 if (today) writeData(`days/${today.date}.json`, today);
 console.log(`Saved ${Object.keys(files).length} files and ${days.length} day(s) to ${path.relative(ROOT, DATA) || DATA}.`);

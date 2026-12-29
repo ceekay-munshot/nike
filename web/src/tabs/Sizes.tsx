@@ -4,7 +4,7 @@ import { priceAt, shelfWords, shopsPerSize, sizeEventsPerDay } from '@shared/mea
 import type { Shoe, ShelfEvent } from '../types';
 import { useFiles } from '../lib/data';
 import { SIZE_IN, SIZE_OUT, STORE } from '../lib/brand';
-import { STATUS, familyOf, familyPhoto, shoeOf, useApp } from '../lib/app';
+import { STATUS, allShoes, familyOf, familyPhoto, shoeOf, useApp } from '../lib/app';
 import { longDate, money, offText, plural, shortDate } from '../lib/format';
 import { useChoice, useSub } from '../lib/state';
 import { GroupFilter, inGroup, useGroup } from '../components/Filters';
@@ -42,8 +42,9 @@ function SizeGrid() {
     const d = dicks?.readings[s.code];
     return { r: undefined, status: d?.confirmed ? d.status : 'not_listed', sizes: d?.confirmed ? d.sizes : undefined, price: d?.price, discount: d?.discount, when: dicks?.date ?? date };
   };
-  const shown = products.shoes.filter((s) => inGroup(group, s.group) && read(s).status !== 'not_listed');
-  const hidden = products.shoes.filter((s) => inGroup(group, s.group)).length - shown.length;
+  const wanted = (store === 'dicks' ? products.shoes : allShoes(products)).filter((s) => inGroup(group, s.group));
+  const shown = wanted.filter((s) => read(s).status !== 'not_listed');
+  const hidden = wanted.length - shown.length;
   const st = STORE[store];
   const count = (p?: string) => (p ? [...p].filter((c) => c === '1').length : 0);
   const columns: Column<Shoe>[] = [
@@ -67,12 +68,12 @@ function SizeGrid() {
 function Shops() {
   const { products, latest, date, openShoe } = useApp();
   const [group] = useGroup();
-  const list = products.shoes.filter((s) => inGroup(group, s.group));
-  const [picked, setPicked] = useChoice('shops-shoe', products.shoes.map((s) => s.code), list[0].code);
+  const list = allShoes(products).filter((s) => inGroup(group, s.group));
+  const [picked, setPicked] = useChoice('shops-shoe', allShoes(products).map((s) => s.code), list[0].code);
   const shoe = shoeOf(products, list.some((s) => s.code === picked) ? picked : list[0].code)!;
   const at = (s: Shoe, store: string) => latest?.readings[`${s.code}|${store}`];
   const n = (s: Shoe, store: string) => shopsPerSize(at(s, store), products.sizes);
-  const max = Math.max(1, ...products.shoes.flatMap((s) => ['footlocker', 'champs'].map((st) => n(s, st) ?? 0)));
+  const max = Math.max(1, ...allShoes(products).flatMap((s) => ['footlocker', 'champs'].map((st) => n(s, st) ?? 0)));
   const words = (v: number | null) => (v === null ? 'Not listed' : v === 0 ? 'No shops shown' : v < 1 ? 'Under 1' : Math.round(v).toLocaleString('en-US'));
   const bar = (s: Shoe, store: string) => { const v = n(s, store); return <CellBar value={v} max={max} color={STORE[store].color} text={v === null || v === 0 ? '–' : v < 1 ? '<1' : words(v)} open={() => openShoe(s.code)} tip={{ title: s.name, color: STORE[store].dark, photo: s.image, store: `${STORE[store].name} · ${s.colour || s.code}`, value: v ? `${words(v)} ${v < 1 ? 'shop' : 'shops'}` : words(v), date: longDate(date), meaning: v ? 'Average number of shops holding one of our 9 sizes.' : v === 0 ? 'No shops shown. That is not the same as sold out.' : 'The store does not list this shoe.' }} />; };
   const columns: Column<Shoe>[] = [
@@ -136,7 +137,7 @@ function SoldOut() {
             : <Empty icon={ArchiveRestore}>{day === 1 ? 'Today is day 1. From tomorrow we can see which sizes sell out and which come back.' : 'No size sold out or came back with these choices.'}</Empty>}
         </Card>
         {(rows.length > 0 || day > 1) && <Card>
-          <CardHeader icon={Ruler} title="What happened, one by one?" line={`${plural(rows.length, 'line')}, newest first`} />
+          <CardHeader icon={Ruler} title="What happened, one by one?" line={`${plural(rows.length, 'line')}, newest first${rows.some((e) => e.extra) ? '. The extra shoes are only in this list' : ''}`} />
           {rows.length ? <Table label="Events" columns={columns} rows={rows} getKey={(e) => e.id} maxHeight={520} minWidth={860} /> : <Empty icon={Store}>Nothing here with these choices. Try "Everything".</Empty>}
         </Card>}
       </div>

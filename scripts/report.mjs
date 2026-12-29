@@ -10,7 +10,7 @@ import { RUN_DIR } from './lib/proof.mjs';
 import { writeReport } from './lib/report-writer.mjs';
 
 const data = (name) => readJson(path.join(DATA, `${name}.json`));
-const [products, latest, families, history, rankings, events] = ['products', 'latest', 'families', 'history', 'rankings', 'events'].map(data);
+const [products, latest, families, history, rankings, events, labels] = ['products', 'latest', 'families', 'history', 'rankings', 'events', 'labels'].map(data);
 if (!products || !latest) { console.log('There is no data yet, so there is no report.'); process.exit(0); }
 
 const folder = path.join(DATA, 'reports');
@@ -29,7 +29,7 @@ const ask = !bedrockConfigured() ? null : async (question) => {
 };
 
 const { report, copies } = await writeReport({
-  files: { products, families, history, rankings, events, start: firstDay(products, latest), date: latest.date },
+  files: { products, families, history, rankings, events, labels, start: firstDay(products, latest), date: latest.date },
   previous: data('report'), have: { weeks: have('week'), months: have('month') }, ask, today: easternDate(), remembered: [...remembered], onAnswer, log: (t) => console.log(t),
 });
 for (const c of copies) { writeData(c.name, c.data); console.log(`Saved ${c.name}. It will not change again.`); }

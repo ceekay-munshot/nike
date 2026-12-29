@@ -74,6 +74,18 @@ test('bad answers are refused, each for its own reason', () => {
   assert.match(checkAnswer(GOOD.replace('{c1.name}: it {c1.move}.', '{n1.name}: it {n1.move}.'), report).problem, /line "classics" has an unknown placeholder/);
   assert.match(checkText('', new Map()).problem, /empty/);
 });
+test("a store's label is always called Foot Locker's own label, and never sales", () => {
+  const w = world(1);
+  w.products = { ...products, shoes: [{ code: 'A', family: 'af1', colour: 'White/White' }] };
+  w.labels = { columns: ['date', 'code', 'store', 'status', 'bought', 'cart', 'doubtful'], rows: [[START, 'A', 'footlocker', 'ok', 1987, 98, 0], [START, 'A', 'champs', 'ok', 5000, null, 0]] };
+  const r = reportAt(w), f = r.facts.at(-1);
+  assert.deepEqual([f.kind, f.words.name, f.words.value], ['label', 'Air Force 1 White/White', "1,987 bought in 7 days, Foot Locker's own label"]);
+  const known = new Map([[f.id, { ...f.words, weekly: f.weekly }]]);
+  assert.equal(checkText(`{${f.id}.name}: {${f.id}} today.`, known).text, "Air Force 1 White/White: 1,987 bought in 7 days, Foot Locker's own label today.");
+  for (const claim of ['pairs sold', 'sales', 'shoppers buy it', 'bought', 'in demand', 'popular', 'the label']) assert.ok(checkText(`{${f.id}.name}: {${f.id}} today, ${claim}.`, known).problem, claim);
+  w.labels.rows[0][6] = 1;
+  assert.ok(!reportAt(w).facts.some((x) => x.kind === 'label'), 'a doubtful label is never a fact');
+});
 test('the question holds facts only: no store text, no digits that are not ours', () => {
   const q = questionFor(report);
   assert.match(q.user, /\{f1\} = 40% of colours on sale \| \{f1.move\} = fell by 10 points/);

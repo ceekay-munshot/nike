@@ -13,9 +13,9 @@ export const blockName = (b: Block, what = 'Week') => `${what} ${b.number}${b.fi
 /** The data files the Report tab works with, all in one place. */
 export function useReportFiles() {
   const { products, start, date, day, latest } = useApp();
-  const { data, loading } = useFiles('families', 'history', 'rankings', 'events', 'report');
-  const { families, history, rankings, events, report } = data;
-  const files = useMemo(() => ({ products, families, history, rankings, events, start }), [products, families, history, rankings, events, start]);
+  const { data, loading } = useFiles('families', 'history', 'rankings', 'events', 'labels', 'report');
+  const { families, history, rankings, events, labels, report } = data;
+  const files = useMemo(() => ({ products, families, history, rankings, events, labels, start }), [products, families, history, rankings, events, labels, start]);
   return { files, report, loading, products, start, date, day, latest };
 }
 

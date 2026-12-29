@@ -92,3 +92,22 @@ export function countDicks(colours) {
     stockNotShown: colours.filter((c) => !c.inStock && !c.backOrder && !c.storeOnly && c.notShown > 0).length,
   };
 }
+
+const pageId = (url) => String(url || '').split('?')[0].split('/').filter(Boolean).at(-1)?.toLowerCase() || '';
+/**
+ * The "Top Seller" badges on a list page. Dick's gives the badge to a whole shoe page with all its colours, not to one colour.
+ * `pages` are our own family pages: only a badge on one of them counts as ours. A position is saved only when the page itself
+ * says that it is sorted by Top Sellers.
+ */
+export function readTopSellers(html, pages) {
+  const state = block(html, 'dcsg-ngx-plp-server-state');
+  const list = Object.entries(state || {}).find(([k]) => k.startsWith('PRODUCT_LIST_API_RESPONSE'))?.[1];
+  if (!list?.productVOs?.length) return { status: 'error', reason: 'The page opened, but the list of shoes was not in it.' };
+  const sorts = [...(html.match(/<select[^>]*>(?:(?!<\/select>)[\s\S])*?Top Sellers[\s\S]*?<\/select>/i)?.[0] || '').matchAll(/<option([^>]*)>\s*([^<]+?)\s*<\/option>/g)];
+  const sortedBy = sorts.find((m) => /\bselected\b/.test(m[1]))?.[2] || null;
+  const byTopSellers = /^top sellers$/i.test(sortedBy || '');
+  const badges = list.productVOs.map((p, i) => ({ p, i })).filter(({ p }) => p.badge === 'TopSeller').map(({ p, i }) => ({
+    family: pages.find((x) => pageId(x.url) === pageId(p.dsgSeoUrl || p.assetSeoUrl))?.family ?? null, name: p.name, page: pageId(p.dsgSeoUrl || p.assetSeoUrl), ...(byTopSellers && { position: i + 1 }),
+  }));
+  return { status: 'ok', sortedBy, shown: list.productVOs.length, total: list.totalCount ?? null, badges };
+}

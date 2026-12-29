@@ -24,6 +24,7 @@ export function factWords(fact, families) {
   if (fact.kind === 'sale') return { name: who, value: `${Math.round(fact.value * 100)}% of colours on sale`, move: moveWords(fact.change), when };
   if (fact.kind === 'page') return { name: who, value: fact.value === null ? "not on Nike.com's best-seller page" : `place ${oneDecimal(fact.value)} on Nike.com's best-seller page`, move: placeWords(fact.change), when };
   if (fact.kind === 'rivals') return { name: `${who} on sale`, value: gapWords(fact.value, fact.tone), move: null, when: null };
+  if (fact.kind === 'label') return { name: `${who} ${fact.colour}`.trim(), value: `${fact.value.toLocaleString('en-US')} bought in 7 days, Foot Locker's own label`, move: null, when: null };
   if (fact.kind === 'back') return { name: 'Nike sizes', value: `${fact.value || 'none'} came back in stock`, move: null, when: null };
   return { name: who, value: `${Math.round(fact.value * 100)}% of sizes in stock`, move: moveWords(fact.change), when };
 }
@@ -53,7 +54,7 @@ export function fixedLine(signs, start, day) {
 
 const POINTS = 4;
 // Raise this by one when the wording rules for the AI change. The texts are then written again.
-const TEXT_RULES = 2;
+const TEXT_RULES = 3;
 /** A short fingerprint of a text, the same in the browser and in the daily job. */
 function fingerprint(text) { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); }
 
@@ -61,8 +62,8 @@ function fingerprint(text) { let h = 0x811c9dc5; for (let i = 0; i < text.length
  * Everything the written part needs for one day: facts in words, the signs, the answers and the fixed sentences.
  * `key` changes only when something that can be read on the screen changes, so no new AI call is made for the same facts.
  */
-export function reportAt({ products, families, history, rankings, events, start, date }) {
-  const files = { products, families, history, rankings, events, start, date };
+export function reportAt({ products, families, history, rankings, events, labels, start, date }) {
+  const files = { products, families, history, rankings, events, labels, start, date };
   const { week, day, facts } = reportFacts(files);
   const said = facts.map((f) => ({ ...f, words: factWords(f, products.families) }));
   const month = monthsTo(start, date).at(-1);

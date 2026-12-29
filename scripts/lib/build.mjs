@@ -86,15 +86,17 @@ export function countFamily(result, reference) {
   return { listed: result.colours.length, available, onDiscount: discounted.length, averageDiscount: discounted.length ? round(sum / discounted.length) : null, averageDiscountAllColours: available ? round(sum / available) : null, over70 };
 }
 
-export function buildAll({ days, shoes, now = new Date().toISOString(), familiesAt, past = null, otherStores = null }) {
+export function buildAll({ days, shoes, extra = [], now = new Date().toISOString(), familiesAt, past = null, otherStores = null }) {
   days = [...days].sort((a, b) => (a.date < b.date ? -1 : 1));
   const today = days.at(-1);
   const events = [];
   const followed = new Map();
-  for (const shoe of shoes) for (const store of STORES) {
+  // The extra shoes are followed and shown like the others, but they stay in their own list: no count and no average uses them.
+  const everyShoe = [...shoes, ...extra];
+  for (const shoe of everyShoe) for (const store of STORES) {
     const f = followShoe(shoe, store.id, days);
     followed.set(`${shoe.code}|${store.id}`, f);
-    events.push(...f.events);
+    events.push(...(shoe.extra ? f.events.map((e) => ({ ...e, extra: true })) : f.events));
   }
 
   // --- families, new colours ---
@@ -126,7 +128,7 @@ export function buildAll({ days, shoes, now = new Date().toISOString(), families
   // --- latest and history ---
   const latest = {};
   const series = {};
-  for (const shoe of shoes) for (const store of STORES) {
+  for (const shoe of everyShoe) for (const store of STORES) {
     const key = `${shoe.code}|${store.id}`;
     const f = followed.get(key);
     const r = today?.readings[key];
@@ -160,12 +162,14 @@ export function buildAll({ days, shoes, now = new Date().toISOString(), families
   const products = {
     updatedAt: now, sizes: SIZES, stores: STORES, groups: ['Established', 'Newer', 'Rivals'],
     families: FAMILIES.map(({ id, name, group, brand, counts, familyLevelOnly }) => ({ id, name, group, brand, counts, familyLevelOnly })),
-    shoes: shoes.map((s) => {
+    shoes: shoes.map((s) => describe(s)),
+    extra: extra.map((s) => describe(s)),
+  };
+  function describe(s) {
       const at = Object.fromEntries(STORES.map((st) => { const f = followed.get(`${s.code}|${st.id}`); return [st.id, { firstListed: f.firstListed, disappearedOn: f.disappearedOn || undefined }]; }));
       const find = (k) => STORES.map((st) => followed.get(`${s.code}|${st.id}`).lastShelf?.reading[k]).find(Boolean) || null;
-      return { code: s.code, name: s.name, brand: s.brand, family: s.family, group: s.group, colour: find('colour'), originalPrice: s.originalPrice, image: find('image'), listedByNike: find('listedByNike'), note: s.note, stores: at };
-    }),
-  };
+      return { code: s.code, name: s.name, brand: s.brand, family: s.family, group: s.group, colour: find('colour'), originalPrice: s.originalPrice, image: find('image'), listedByNike: find('listedByNike'), note: s.note, ...(s.extra && { extra: true }), stores: at };
+  }
 
   // --- health ---
   const health = { updatedAt: now, date: today?.date || null, lastRun: today?.runs.at(-1) || null, stores: {}, otherStores };
@@ -183,7 +187,7 @@ export function buildAll({ days, shoes, now = new Date().toISOString(), families
     const message = got.length === mine.length && famGot.length === fams.length
       ? `All good. ${store.name} answered for all ${mine.length} shoes. It lists ${listed} of them.`
       : `${store.name} answered for ${got.length} of ${mine.length} shoes and ${famGot.length} of ${fams.length} families. ${problems.slice(0, 2).join(' ')}${ok ? ' The rest is fine.' : ' Please check this store.'}`.trim();
-    health.stores[store.id] = { name: store.name, ok, lastGoodAt, expected: mine.length, received: got.length, familiesExpected: fams.length, familiesReceived: famGot.length, rankings: today?.rankings[store.id]?.status, message };
+    health.stores[store.id] = { name: store.name, ok, lastGoodAt, expected: mine.length, received: got.length, familiesExpected: fams.length, familiesReceived: famGot.length, ...(extra.length && { extraExpected: extra.filter((s) => store.id !== 'nike' || s.checkNikeCom).length, extraReceived: extra.filter((s) => isGood(today?.readings[`${s.code}|${store.id}`])).length }), rankings: today?.rankings[store.id]?.status, message };
   }
 
   return {

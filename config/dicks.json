@@ -1,11 +1,17 @@
 {
-  "about": "Dick's Sporting Goods, read once a day through Firecrawl (approved by the owner). One page per family, opened on one of our own shoes where we know its colour name. Dick's is shown separately and is never part of an average or a trend. The two addresses we are least sure of come last, so that a refusal there does not cost us the others.",
+  "about": "Dick's Sporting Goods, read once a day through Firecrawl (approved by the owner). One page per family, opened on one of our own shoes where we know its colour name, and one list page for the Top Seller badge. Dick's is shown separately and is never part of an average or a trend. A page that failed gets one more try in the later run of the same day.",
   "neverByStyleNumber": {
     "HJ5228-104": "Dick's calls this colour Black/Metallic Silver/White. Ours is White/Vast Grey/College Grey/Black."
   },
-  "mostPages": 12,
+  "mostPages": 14,
   "mostCredits": 15,
   "mostRefusals": 2,
+  "badges": { "url": "https://www.dickssportinggoods.com/f/mens-casual-athletic-sneakers-4285-202104" },
+  "tested": [
+    { "on": "2026-12-29", "url": "https://www.dickssportinggoods.com/f/mens-nike-lifestyle-sneakers-x-brand-202112", "result": "Opened. 48 shoes, no Top Seller badge, sorted by Most Relevant. Not used." },
+    { "on": "2026-12-29", "url": "https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-26nikmcasurfrc107lwfc/26nikmcasurfrc107lwfc", "result": "Opened. One colour only (IQ0407-100), none of our shoes. Not used." },
+    { "on": "2026-12-29", "url": "https://www.dickssportinggoods.com/p/nike-mens-dunk-low-retro-shoes-26nikmcasuwx5pruvz6rs/26nikmcasuwx5pruvz6rs", "result": "Opened. One colour only (JF8004-741), none of our shoes. Not used." }
+  ],
   "pages": [
     { "family": "af1", "opensOn": "CW2288-111", "url": "https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs?color=White%2FWhite" },
     { "family": "p6000", "opensOn": "CD6404-107", "url": "https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns?color=White%2FBlack%2FSilver" },

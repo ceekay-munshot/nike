@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { mergeRun } from '../scripts/lib/merge.mjs';
 import { countFamily } from '../scripts/lib/build.mjs';
 import { easternDate } from '../scripts/lib/dates.mjs';
+import { buildAll } from '../scripts/lib/build.mjs';
+import { familiesAt } from '../scripts/lib/families-at.mjs';
+import { CONFIG } from '../scripts/lib/sizes.mjs';
 import { shoe, build, reading, run, copy } from './helpers.mjs';
 
 const C = 'CW2288-111';
@@ -120,4 +123,28 @@ test('Readings made under different rules are never compared, and newer rules re
   assert.equal(same.readings[`${C}|dtlr`].status, 'sold_out');
   assert.deepEqual(same.earlierToday, {});
   assert.deepEqual(types([same]), []);
+});
+
+test('Extra shoes are read and followed, but never in the 20, the reference or the counts of readings', () => {
+  assert.deepEqual([CONFIG.shoes.length, CONFIG.extra.map((s) => s.code)], [20, ['IQ5495-005', 'IH4363-100']]);
+  const X = 'IQ5495-005';
+  const at = (n, price) => mergeRun(null, run(D(n), [reading(C, 'dtlr', 'in_stock', D(n), both), reading(X, 'dtlr', 'in_stock', D(n), { ...both, price })]));
+  const files = buildAll({ days: [at(1, 185), at(2, 150)], shoes: one, extra: CONFIG.extra, familiesAt, now: 'n' });
+  assert.deepEqual([files['products.json'].shoes.map((s) => s.code), files['products.json'].extra.map((s) => [s.code, s.extra])], [[C], [[X, true], ['IH4363-100', true]]]);
+  assert.equal(files['history.json'].series[`${X}|dtlr`].length, 2);
+  assert.deepEqual(files['events.json'].events.map((e) => [e.code, e.type, e.extra]), [[X, 'price_change', true]]);
+  const without = buildAll({ days: [at(1, 185), at(2, 150)], shoes: one, familiesAt, now: 'n' });
+  assert.deepEqual(files['families.json'], without['families.json']);
+  const h = files['health.json'].stores.dtlr ?? Object.values(files['health.json'].stores).find((s) => (s.id ?? s.store) === 'dtlr');
+  const h0 = without['health.json'].stores.dtlr ?? Object.values(without['health.json'].stores).find((s) => (s.id ?? s.store) === 'dtlr');
+  assert.deepEqual([h.expected, h.received, h.extraReceived], [h0.expected, h0.received, 1]);
+});
+test('A catch-up run adds new facts to a good reading, but never touches its price, sizes or time', () => {
+  const first = mergeRun(null, run(D(1), [{ ...reading(C, 'footlocker', 'in_stock', D(1), both), rules: 2 }]));
+  const later = { ...run(D(1), [{ ...reading(C, 'footlocker', 'in_stock', D(1), { price: 80, sizesIn: ['8'], sizesOut: ['9'], hour: 16 }), rules: 2, facts: 2, storeReleaseDate: '2020-01-01', noCouponsAllowed: true }]), mode: 'failed', startedAt: `${D(1)}T16:00:00.000Z` };
+  const r = mergeRun(copy(first), later).readings[`${C}|footlocker`];
+  const before = first.readings[`${C}|footlocker`];
+  assert.deepEqual([r.price, r.sizesIn, r.readAt], [before.price, before.sizesIn, before.readAt]);
+  assert.deepEqual([r.storeReleaseDate, r.noCouponsAllowed, r.facts], ['2020-01-01', true, 2]);
+  assert.deepEqual(types([mergeRun(copy(first), later)]), []);
 });
