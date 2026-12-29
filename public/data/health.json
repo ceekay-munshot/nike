@@ -1,11 +1,12 @@
 {
- "updatedAt":"2026-12-29T11:58:36.063Z",
+ "updatedAt":"2026-12-29T12:34:14.156Z",
  "date":"2026-12-29",
  "lastRun":{
-  "startedAt":"2026-12-29T11:57:58.630Z",
-  "finishedAt":"2026-12-29T11:58:36.063Z",
+  "startedAt":"2026-12-29T12:34:14.151Z",
+  "finishedAt":"2026-12-29T12:34:14.156Z",
   "mode":"failed",
-  "trigger":"push"
+  "trigger":"push",
+  "good":0
  },
  "fullReading":{
   "startedAt":"2026-12-29T07:53:42.126Z",
