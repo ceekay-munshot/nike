@@ -1,16 +1,16 @@
 {
- "updatedAt":"2026-12-29T10:30:27.216Z",
+ "updatedAt":"2026-12-29T10:34:11.241Z",
  "date":"2026-12-29",
  "day":1,
- "key":"356a0ad4",
+ "key":"4a7d9572",
  "by":"ai",
  "model":"global.anthropic.claude-sonnet-4-6",
- "writtenAt":"2026-12-29T10:30:27.216Z",
+ "writtenAt":"2026-12-29T10:34:11.241Z",
  "points":[
-  {"fact":"f1","text":"Nike classics has 43% of colours on sale now."},
-  {"fact":"f2","text":"Nike newer stands at 31% of colours on sale."},
-  {"fact":"f3","text":"Rivals stands at 27% of colours on sale."},
-  {"fact":"f5","text":"Nike classics now has 87% of sizes in stock."}
+  {"fact":"f1","text":"Nike classics: 43% of colours on sale today."},
+  {"fact":"f2","text":"Nike newer: 31% of colours on sale today."},
+  {"fact":"f4","text":"Air Jordan 1 Mid: place 5 on Nike.com's best-seller page today."},
+  {"fact":"f5","text":"Nike classics: 87% of sizes in stock today."}
  ],
  "lines":{
   "Established":"First signs on 3 Jan, first answer on 11 Jan.",
@@ -43,7 +43,7 @@
  },
  "calls":{
   "date":"2026-12-29",
-  "made":1
+  "made":2
  },
  "copies":{
   "weeks":[],
