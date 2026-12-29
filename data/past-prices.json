@@ -1,9 +1,9 @@
 {
  "label": "old saved copy",
  "status": "failed",
- "triedAt": "2026-12-29T07:54:07.721Z",
- "requests": 16,
- "message": "No usable old copies with 16 requests. The Internet Archive has 58 monthly copies of these pages, but it answered \"too many requests\" (code 429) for the first 3 we opened, so we stopped. The other 55 were not opened.",
+ "triedAt": "2026-12-29T08:26:37.727Z",
+ "requests": 27,
+ "message": "Second and last try: no usable old copies with 11 requests. 1 could not be used. 41 were not opened. We stopped because the archive refused (code 429). Problems: nike Air Force 1: no answer (UND_ERR_CONNECT_TIMEOUT); footlocker Dunk: no answer (UND_ERR_CONNECT_TIMEOUT). This topic is closed.",
  "note": "Copies kept by the Internet Archive, not our own readings. First page of each list only. Prices and positions only: old copies say nothing reliable about sizes. Do not join them to our daily series.",
  "copies": []
 }
