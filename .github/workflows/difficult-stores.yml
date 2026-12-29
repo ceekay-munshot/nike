@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: shelf-data
+  group: one-time-jobs # its own queue, so it can never push a daily run out of the line
   cancel-in-progress: false
 
 permissions:
