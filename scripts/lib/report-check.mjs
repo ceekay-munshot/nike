@@ -12,6 +12,9 @@ const NOT_ALLOWED = [
   ['a "no" or a judgement', words("not no never without nor neither hardly barely nearly almost only just even already good great bad poor strong weak healthy unhealthy impressive disappointing success successful failure worrying concerning positive negative encouraging excellent solid sharply slightly significantly notably dramatically likely probably expected expect will should could may might must suggests suggest signals signal shows proves means don't doesn't didn't isn't aren't wasn't hasn't haven't can't won't")],
   ['a name outside a placeholder', words('nike adidas balance jordan air force dunk samba gazelle classic classics newer rival rivals champs footlocker foot locker palace dtlr dick dicks')],
 ];
+// The lists above give a clear reason in the log. This short list is the real gate: any word that is not on it is refused.
+const ALLOWED = words('now at with and this it is has stands today week so far here the a an in on of its for currently while we see');
+const START = /^\{[a-z]\d+\.name\}: /;
 const TOKEN = /\{([a-z]\d+)(?:\.(name|move|when))?\}/g;
 
 /** Checks and fills one text. `known` maps an id to { name, value, move, when }. Returns { text, used } or { problem }. */
@@ -23,7 +26,9 @@ export function checkText(raw, known) {
   for (const t of tokens) if (!known.get(t.id)?.[t.part]) return { problem: `an unknown placeholder ${t.at}` };
   if (/\d/.test(bare)) return { problem: 'a digit' };
   for (const w of bare.toLowerCase().replace(/[’`]/g, "'").match(/[a-z']+/g) || []) for (const [what, list] of NOT_ALLOWED) if (list.has(w)) return { problem: `${what} ("${w}")` };
+  for (const w of bare.toLowerCase().match(/[a-z'’]+/g) || []) if (!ALLOWED.has(w)) return { problem: `a word that is not allowed ("${w}")` };
   if (/[^A-Za-z .,:;'’()-]/.test(bare.replace(/[–—\n]/g, '-'))) return { problem: 'a sign that is not allowed' };
+  if (!START.test(raw.trim())) return { problem: 'another start than "{name}: "' };
   // every number and movement must follow the name it belongs to
   let subject = null;
   for (const t of tokens) { if (t.part === 'name') subject = t.id; else if (t.id !== subject) return { problem: `${t.at} does not follow its own name` }; }
@@ -52,6 +57,8 @@ export function checkAnswer(answer, report) {
     const r = checkText(raw, known);
     if (r.problem) return { problem: `a point has ${r.problem}` };
     if (r.used.length !== 1) return { problem: 'a point mixes two facts' };
+    const time = report.facts.find((f) => f.id === r.used[0]).weekly ? 'today' : 'week';
+    if (new RegExp(`\\b${time}\\b`, 'i').test(raw)) return { problem: `a point has the wrong time word ("${time}")` };
     if (seen.has(r.used[0])) return { problem: 'the same fact twice' };
     seen.add(r.used[0]);
     points.push({ fact: r.used[0], text: r.text });
@@ -61,12 +68,13 @@ export function checkAnswer(answer, report) {
   for (const [group, field] of [['Established', 'classics'], ['Newer', 'newer']]) {
     const r = checkText(data[field], new Map(report.groups[group].facts.map((f) => [f.id, f.words])));
     if (r.problem) return { problem: `the line "${field}" has ${r.problem}` };
+    if (/\b(today|week)\b/i.test(data[field])) return { problem: `the line "${field}" has a wrong time word` };
     lines[group] = r.text;
   }
   return { points, lines };
 }
 
-const list = (facts) => facts.map(({ id, words: w }) => [`{${id}.name} = ${w.name}`, w.value && `{${id}} = ${w.value}`, w.move && `{${id}.move} = ${w.move}`, w.when && `{${id}.when} = ${w.when}`].filter(Boolean).join(' | ')).join('\n');
+const list = (facts) => facts.map(({ id, words: w, weekly }) => [`{${id}.name} = ${w.name}`, w.value && `{${id}} = ${w.value}`, w.move && `{${id}.move} = ${w.move}`, w.when && `{${id}.when} = ${w.when}`, weekly !== undefined && `time word: ${weekly ? 'this week' : 'today'}`].filter(Boolean).join(' | ')).join('\n');
 /** What the AI gets: rules and a list of facts. No text from a store page is ever in it. */
 export function questionFor(report) {
   const lines = report.linesFromAi;
@@ -74,13 +82,14 @@ export function questionFor(report) {
     system: `You put facts into very short, plain English sentences for a dashboard about shoe prices.
 You never write a name, a number or a movement yourself. You write placeholders, and a program fills them in.
 Rules for every sentence:
-- Write only placeholders from the list and small connecting words such as "now", "at", "with", "and", "this", "it", "stands", "has", "is".
-- Start with the {..name} placeholder. A {..} or {..move} placeholder must follow the name with the same letter and number.
+- Write only placeholders from the list and small connecting words. Allowed words: ${[...ALLOWED].join(', ')}. Any other word is refused.
+- Start with the {..name} placeholder and a colon, for example "{f1.name}: ". A {..} or {..move} placeholder must follow the name with the same letter and number.
 - If a fact has a .move placeholder, you must use it. {..move} is a verb with its number, for example "fell by 5 points". Write "it {f1.move}", never "has {f1.move}".
+- If you say when, use only the time word given for that fact.
 - At most ${MOST_WORDS} words after the placeholders are filled in, so keep your own words to about four.
 - No digits, no numbers in words, no words for up, down, more, less, better or the same, no reasons, no judgement, no "not".
 - Nothing about units, buyers, demand, revenue or popularity. We only see prices and sizes on store pages.
-Good: "{f1.name}: {f1}, and it {f1.move} {f1.when}."  Good without a move: "{f2.name} now stands at {f2}."
+Good: "{f1.name}: {f1}, and it {f1.move} {f1.when}."  Good without a move: "{f2.name}: {f2} today." or "{f2.name}: {f2} this week."
 Answer with JSON only.`,
     user: `Facts for the points, most important first:\n${list(report.facts)}\n\nWrite 3 or 4 points, each about one different fact. Choose the facts an investor in Nike needs first.${lines ? `\n\nFacts for the line about Nike classics:\n${list(report.groups.Established.facts)}\n\nFacts for the line about Nike newer shoes:\n${list(report.groups.Newer.facts)}\n\nWrite one line for each of the two, with one or two of its own facts.` : ''}\n\nAnswer: {"points": ["...", "...", "..."]${lines ? ', "classics": "...", "newer": "..."' : ''}}`,
   };

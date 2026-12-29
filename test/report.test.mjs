@@ -33,7 +33,7 @@ test('facts in words, and fixed sentences without any AI', () => {
   assert.equal(report.points[2].text, 'Rivals: 30% of colours on sale. It was steady since we started.');
   assert.deepEqual(report.facts.slice(0, 3).map((f) => f.tone), ['good', 'bad', 'none']);
   assert.equal(report.groups.Established.answer, 'early');
-  assert.equal(report.groups.Established.line, 'So far: colours on sale fell by 10 points, 10 points better than rivals.');
+  assert.equal(report.groups.Established.line, 'So far: share on sale fell by 10 points, 10 points better than rivals.');
   const one = reportAt(world(1));
   assert.equal(one.points[0].text, 'Nike classics: 50% of colours on sale today.');
   assert.equal(one.groups.Newer.line, 'First signs on 3 Jan, first answer on 11 Jan.');
@@ -42,7 +42,7 @@ test('a good answer is filled in by our code', () => {
   const r = checkAnswer(GOOD, report);
   assert.equal(r.problem, undefined);
   assert.equal(r.points[0].text, 'Nike classics: 40% of colours on sale, and it fell by 10 points.');
-  assert.equal(r.lines.Newer, 'Colours on sale: it rose by 6 points.');
+  assert.equal(r.lines.Newer, 'Share on sale: it rose by 6 points.');
 });
 test('bad answers are refused, each for its own reason', () => {
   const bad = {
@@ -50,6 +50,10 @@ test('bad answers are refused, each for its own reason', () => {
     'a number in words': ['{f1.name}: {f1}, and it {f1.move}, half of it.', /number in words/],
     'a wrong direction': ['{f1.name}: {f1}, and it rose.', /movement word/],
     'a turned direction': ['{f1.name}: {f1}, and it never {f1.move}.', /"no"/],
+    'a movement word on no list': ['{f1.name}: {f1}, and it {f1.move} and plunged.', /word that is not allowed \("plunged"\)/],
+    'a store text': ['{f1.name}: {f1}, and it {f1.move}, members save here.', /word that is not allowed/],
+    'the wrong time word': ['{f1.name}: {f1} this week, and it {f1.move}.', /wrong time word/],
+    'another start': ['Now {f1.name}: {f1}, and it {f1.move}.', /another start/],
     'a movement left out': ['{f1.name}: {f1} now.', /leaves out the movement/],
     'a cause': ['{f1.name}: {f1}, and it {f1.move} because of it.', /reason/],
     'another cause': ['{f1.name}: {f1}, and it {f1.move} due to it.', /reason/],
@@ -59,9 +63,9 @@ test('bad answers are refused, each for its own reason', () => {
     'an unknown part': ['{f1.name}: {f1.reason}.', /unknown placeholder/],
     'the number of another fact': ['{f1.name}: {f2}, and it {f2.move}.', /does not follow its own name/],
     'a name written by the AI': ['Dunk: {f1}, and it {f1.move}.', /name outside/],
-    'too many words': ['{f1.name}: here on this page it has {f1}, and with that it {f1.move} {f1.when} in the week.', /more than 16 words/],
+    'too many words': ['{f1.name}: here this week it has {f1}, and with this it {f1.move} {f1.when} in the week.', /more than 16 words/],
     'a judgement': ['{f1.name}: {f1}, and it {f1.move}, a strong week.', /judgement/],
-    'a link': ['{f1.name}: {f1}, and it {f1.move} (http://x/y).', /sign that is not allowed/],
+    'a link': ['{f1.name}: {f1}, and it {f1.move} (http://x/y).', /not allowed/],
   };
   for (const [what, [point, why]] of Object.entries(bad)) assert.match(checkAnswer(answer(point), report).problem ?? 'accepted', why, what);
   assert.match(checkAnswer(GOOD.slice(0, 90), report).problem, /not complete/);

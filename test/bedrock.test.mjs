@@ -46,3 +46,9 @@ test('Bedrock: an answer that came but was cut off is marked, a connection probl
   await assert.rejects(converse({ user: 'hi' }, { env, fetchImpl: fake([[200, cut], [200, cut]]) }), (e) => e.answered === true);
   await assert.rejects(converse({ user: 'hi' }, { env, fetchImpl: fake([[400, ''], [403, '']]) }), (e) => e.answered === false);
 });
+test('Bedrock: with "oneAnswer" a cut-off answer is not followed by another model, a refusal is', async () => {
+  const cut = good('half', { stopReason: 'max_tokens' });
+  const stop = fake([[200, cut], [200, good('second')]]);
+  await assert.rejects(converse({ user: 'hi', oneAnswer: true }, { env, fetchImpl: stop }), (e) => e.tried.length === 1 && e.answered);
+  assert.equal((await converse({ user: 'hi', oneAnswer: true }, { env, fetchImpl: fake([[400, ''], [200, good('second')]]) })).text, 'second');
+});

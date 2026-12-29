@@ -32,7 +32,7 @@ export function factWords(fact, families) {
 function signWords(signs) {
   const when = signs.label ? whenWords(signs.label) : null;
   return [
-    { kind: 'sale', name: 'Colours on sale', value: null, move: moveWords(signs.sale.change), when },
+    { kind: 'sale', name: 'Share on sale', value: null, move: moveWords(signs.sale.change), when },
     { kind: 'rivals', name: 'Against rivals', value: signs.rivals.tone ? gapWords(signs.rivals.points, signs.rivals.tone) : null, move: null, when },
     { kind: 'page', name: 'Best-seller page', value: pageWords(signs.page), move: null, when },
   ];
@@ -48,10 +48,12 @@ export function fixedLine(signs, start, day) {
   if (day < FIRST_ARROW_DAY) return `First signs on ${dayWords(dateOfDay(start, FIRST_ARROW_DAY))}, first answer on ${dayWords(dateOfDay(start, WEEKLY_ARROW_DAY))}.`;
   const [sale, rivals] = signs;
   if (!sale.move) return 'Not enough good days to compare colours on sale.';
-  return `${day < WEEKLY_ARROW_DAY ? 'So far: colours' : 'Colours'} on sale ${sale.move}${rivals.value ? `, ${rivals.value}` : ''}.`;
+  return `${day < WEEKLY_ARROW_DAY ? 'So far: share' : 'Share'} on sale ${sale.move}${rivals.value ? `, ${rivals.value}` : ''}.`;
 }
 
 const POINTS = 4;
+// Raise this by one when the wording rules for the AI change. The texts are then written again.
+const TEXT_RULES = 2;
 /** A short fingerprint of a text, the same in the browser and in the daily job. */
 function fingerprint(text) { let h = 0x811c9dc5; for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0; return h.toString(16).padStart(8, '0'); }
 
@@ -70,7 +72,7 @@ export function reportAt({ products, families, history, rankings, events, start,
     return [group, { signs, answer: answerOf(signs, day), facts: words.filter((w) => w.words.move || w.words.value), line: fixedLine(words.map((w) => w.words), start, day) }];
   }));
   const linesFromAi = day >= FIRST_ARROW_DAY && MONTH_GROUPS.every((g) => groups[g].facts.length > 0);
-  const key = fingerprint(JSON.stringify([said.map((f) => [f.id, f.kind, f.words, f.tone, f.weekly]), MONTH_GROUPS.map((g) => [groups[g].answer, groups[g].facts, groups[g].line])]));
+  const key = fingerprint(JSON.stringify([TEXT_RULES, said.map((f) => [f.id, f.kind, f.words, f.tone, f.weekly]), MONTH_GROUPS.map((g) => [groups[g].answer, groups[g].facts, groups[g].line])]));
   return { day: dayNumber(start, date), date, week, month, facts: said, groups, linesFromAi, key, points: said.slice(0, POINTS).map((f) => ({ fact: f.id, text: fixedPoint(f) })) };
 }
 /** What the page shows beside a point: its icon and its colour come from the fact, never from the text. */

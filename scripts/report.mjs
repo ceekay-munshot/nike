@@ -22,7 +22,7 @@ const remembered = readJson(memory, []);
 const onAnswer = (a) => { remembered.push(a); fs.mkdirSync(RUN_DIR, { recursive: true }); fs.writeFileSync(memory, JSON.stringify(remembered)); };
 
 const ask = !bedrockConfigured() ? null : async (question) => {
-  const r = await converse({ ...question, retries: 2, timeoutMs: 90000 });
+  const r = await converse({ ...question, retries: 2, timeoutMs: 90000, oneAnswer: true });
   for (const t of r.tried) console.log(`Not used: ${t.modelId} (${t.problem})`);
   console.log(`Model: ${r.modelId}. Tokens: ${usageLine(r.usage)}`);
   return r;

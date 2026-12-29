@@ -157,7 +157,8 @@ Cloudflare builds `/web` and serves `/dist` (`wrangler.jsonc`). `/public/data` i
 
 **The texts** (`shared/report.mjs` fixed sentences, `scripts/lib/report-check.mjs` the check, `scripts/lib/report-writer.mjs` the steps):
 - Fixed sentences are always made first. Then one AI call with only our list of facts: no store text. The AI writes placeholders such as `{f1}` and `{f1.move}`; our code puts in every name, number and movement word, and sets the colour.
-- Refused: a digit or number word, an unknown placeholder, a movement word of its own, more than 16 words, a reason, a claim about sales or demand, a judgement, a missing movement. One more try, then the fixed sentences. At most 2 calls a day, no call when the facts did not change.
+- Every sentence starts with "{name}: " and may use only a short list of small words (`ALLOWED`). Refused, with the reason in the log: a digit or number word, an unknown placeholder, a movement word of its own, more than 16 words, a reason, a claim about sales or demand, a judgement, a missing movement, a wrong time word. One more try, then the fixed sentences.
+- At most 2 answers a day, no call when the facts did not change. If you change the wording rules, raise `TEXT_RULES` in `shared/report.mjs` by one, so the texts are written again.
 - The page uses `report.json` only when its `key` fits the numbers on the page. Otherwise it shows the fixed sentences itself.
 
 **Save as PDF** (`components/report/Print.tsx`): builds the three Report views on hidden A4 landscape sheets, scales each to one page, then opens the print window.

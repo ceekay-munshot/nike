@@ -47,7 +47,7 @@ export function readAnswer(status, body, key) {
  * Asks the models in order until one gives a complete answer.
  * Returns { text, modelId, usage, tried } or throws an Error with `tried` ([{ modelId, problem }]) and `answered` (a model did answer, but not completely).
  */
-export async function converse({ system, user, maxTokens = LEAST_TOKENS, retries = 4, timeoutMs = 300000 }, { env = process.env, fetchImpl = fetch, wait = pause } = {}) {
+export async function converse({ system, user, maxTokens = LEAST_TOKENS, retries = 4, timeoutMs = 300000, oneAnswer = false }, { env = process.env, fetchImpl = fetch, wait = pause } = {}) {
   const { key, region, models } = bedrockConfig(env);
   if (!key) throw Object.assign(new Error('BEDROCK_API_KEY is not set.'), { tried: [] });
   const payload = JSON.stringify({
@@ -76,6 +76,7 @@ export async function converse({ system, user, maxTokens = LEAST_TOKENS, retries
       if (attempt < retries - 1) await wait(2000 * 2 ** attempt);
     }
     tried.push({ modelId, problem, answered });
+    if (answered && oneAnswer) break; // the report allows two answers a day, so an unusable one counts as one
   }
   throw Object.assign(new Error(`No model gave a complete answer. ${tried.map((t) => `${t.modelId}: ${t.problem}`).join('; ')}.`), { tried, answered: tried.some((t) => t.answered) });
 }
