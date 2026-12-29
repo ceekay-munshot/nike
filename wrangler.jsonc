@@ -1,6 +1,7 @@
 {
-  // Serves the static files in /public on Cloudflare Workers. There is no server code.
+  // Cloudflare builds the dashboard from /web and serves the finished pages from /dist.
   "name": "shoe-shelf-tracker",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./public" }
+  "build": { "command": "npm --prefix web ci && npm --prefix web run build" },
+  "assets": { "directory": "./dist" }
 }

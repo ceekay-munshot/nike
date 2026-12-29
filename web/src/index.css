@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Rubik';
+  src: url('./fonts/rubik-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root { color-scheme: light; }
+html { -webkit-text-size-adjust: 100%; overflow-y: scroll; }
+body {
+  margin: 0;
+  font-family: 'Rubik', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  color: #14213d;
+  background: linear-gradient(180deg, #eaf1fb 0, #f4f6fb 340px, #f6f7fb 100%) no-repeat #f6f7fb;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Numbers line up in columns */
+.tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+
+/* Thin scrollbars inside cards */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: #b9c4d6 transparent; }
+.no-bar { scrollbar-width: none; }
+.no-bar::-webkit-scrollbar { display: none; }
+
+/* Short grow-in movements for charts */
+@keyframes grow-w { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes grow-h { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes dash-in { from { stroke-dashoffset: var(--dash, 1200); } to { stroke-dashoffset: 0; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+.anim-bar-h { transform-box: fill-box; transform-origin: left center; animation: grow-w .7s cubic-bezier(.22,1,.36,1) both; }
+.anim-bar-v { transform-box: fill-box; transform-origin: center bottom; animation: grow-h .7s cubic-bezier(.22,1,.36,1) both; }
+.anim-line { stroke-dasharray: var(--dash, 1200); animation: dash-in 1s ease-out both; }
+.anim-pop { animation: pop-in .4s cubic-bezier(.22,1,.36,1) both; }
+.anim-fade { animation: show .14s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+*:focus-visible { outline: 2px solid #1b5fb5; outline-offset: 2px; border-radius: 6px; }
+[data-mark] { outline-offset: 1px; }
+[data-mark]:focus { outline: none; }
+[data-mark]:focus-visible { outline: 2px solid #14213d; }
+svg [data-mark]:focus-visible { outline-offset: 0; }
+[data-mark="open"] { cursor: pointer; }

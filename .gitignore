@@ -1,3 +1,5 @@
 node_modules/
 .run/
 .wrangler/
+dist/
+web/node_modules/
