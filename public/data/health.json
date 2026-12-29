@@ -1,11 +1,18 @@
 {
- "updatedAt":"2026-12-29T11:58:36.063Z",
+ "updatedAt":"2026-12-29T12:34:14.156Z",
  "date":"2026-12-29",
  "lastRun":{
-  "startedAt":"2026-12-29T11:57:58.630Z",
-  "finishedAt":"2026-12-29T11:58:36.063Z",
+  "startedAt":"2026-12-29T12:34:14.151Z",
+  "finishedAt":"2026-12-29T12:34:14.156Z",
   "mode":"failed",
-  "trigger":"push"
+  "trigger":"push",
+  "good":0
+ },
+ "fullReading":{
+  "startedAt":"2026-12-29T07:53:42.126Z",
+  "finishedAt":"2026-12-29T07:54:25.826Z",
+  "mode":"full",
+  "trigger":"workflow_dispatch"
  },
  "fullReading":{
   "startedAt":"2026-12-29T07:53:42.126Z",
@@ -46,6 +53,6 @@
   "labels":{"name":"Shopper labels","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-29T12:00:48.630Z","message":"44 of 44 shoe pages answered. 15 show a label today.","received":44,"expected":44},
   "offers":{"name":"Store offers","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-29T11:58:40.053Z","message":"5 of 5 offer pages answered.","received":5,"expected":5},
   "results":{"name":"Nike's official results","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-29T11:58:38.211Z","message":"Newest: 3 months to 30 Nov 2026. Looked at once a week."},
-  "google":{"name":"Google prices and searches","ok":null,"badDays":0,"alarm":false,"lastGoodAt":null,"message":"Not connected.","connected":false}
+  "google":{"name":"Google prices and searches","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-29T12:34:15.817Z","message":"17 searches in the last 7 days, 17 this month.","connected":true}
  }
 }
