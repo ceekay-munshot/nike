@@ -72,7 +72,7 @@ async function main() {
   const skipped = queue.length - copies.length - unreadable;
   const out = {
     label: 'old saved copy', status: copies.length ? 'done' : 'failed', triedAt: new Date().toISOString(), requests: visitor.visits,
-    message: `${copies.length ? `Found ${copies.length} usable old copies` : 'No usable old copies'} with ${visitor.visits} requests. ${unreadable} copies could not be used${skipped ? ` and ${skipped} were left out to stay under ${MOST} requests` : ''}.${problems.length ? ` Problems: ${problems.join('; ')}.` : ''}`,
+    message: `${copies.length ? `Found ${copies.length} usable old copies` : 'No usable old copies'} with ${visitor.visits} requests. ${unreadable} copies could not be used${skipped ? ` and ${skipped} were not opened because ${visitor.refusals >= 3 ? 'the archive said "too many requests" three times, so we stopped' : `of the limit of ${MOST} requests`}` : ''}.${problems.length ? ` Problems: ${problems.join('; ')}.` : ''}`,
     note: 'Copies kept by the Internet Archive, not our own readings. First page of each list only. Prices and positions only: old copies say nothing reliable about sizes. Do not join them to our daily series.',
     copies,
   };

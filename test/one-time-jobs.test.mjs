@@ -23,3 +23,9 @@ test('Difficult stores: the style code must be on the page, not only in its addr
   const ok = inspect(page('<p>Black - HJ5228 001</p><p>$76.00</p><button aria-label="Size 9.5" disabled>'), 'HJ5228-001');
   assert.deepEqual([ok.styleCodeReadable, ok.priceTextSeen, ok.sizesSeen, ok.sizesOff], [true, ['$76.00'], ['9.5'], ['9.5']]);
 });
+test('Difficult stores: sizes and colours come from the page\'s own product data', () => {
+  const ld = JSON.stringify({ hasVariant: [{ sku: '1', color: 'White/White', size: 'M8.0/W9.5', offers: { price: '114.99', priceCurrency: 'USD', availability: 'https://schema.org/InStock' } }] });
+  const r = inspect(`<script type="application/ld+json">${ld}</script>`, 'CW2288-111');
+  assert.deepEqual(r.variants[0], { sku: '1', mpn: undefined, colour: 'White/White', size: 'M8.0/W9.5', price: 114.99, availability: 'InStock' });
+  assert.equal(r.styleCodeReadable, false);
+});

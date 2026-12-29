@@ -5,8 +5,10 @@ import path from 'node:path';
 import { RUN_DIR, saveProof } from './lib/proof.mjs';
 
 const MOST_CREDITS = 15;
+const RESULT = 'data/difficult-stores.json';
 const TESTS = [
   { store: "Dick's Sporting Goods", code: 'HJ5228-001', url: 'https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns' },
+  { store: "Dick's Sporting Goods", code: 'CW2288-111', url: 'https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs?color=White%2FWhite' },
   { store: 'JD Sports', code: 'HJ5228-001', url: 'https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001' },
   { store: 'JD Sports', code: 'CW2288-111', url: 'https://www.jdsports.com/pdp/mens-nike-air-force-1-07-casual-shoes/prod2767626/CW2288/111' },
   { store: 'Finish Line', code: 'HJ5228-001', url: 'https://www.finishline.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001' },
@@ -20,24 +22,30 @@ export function inspect(html, code) {
   const [style, colour] = code.split('-');
   const blocks = [...html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].flatMap((m) => { try { return [JSON.parse(m[1])]; } catch { return []; } });
   const offers = [];
-  const walk = (o) => { if (!o || typeof o !== 'object') return; if (o.price !== undefined && (o.availability || o.priceCurrency)) offers.push({ price: Number(o.price), availability: String(o.availability || '').split('/').pop() || null }); for (const v of Object.values(o)) walk(v); };
+  const variants = [];
+  const walk = (o) => { if (!o || typeof o !== 'object') return; if (o.offers && (o.size || o.color || o.sku || o.mpn)) { const f = [o.offers].flat()[0] || {}; variants.push({ sku: o.sku, mpn: o.mpn, colour: o.color, size: typeof o.size === 'object' ? o.size?.name : o.size, price: Number(f.price ?? f.lowPrice) || null, availability: String(f.availability || '').split('/').pop() || null }); } if (o.price !== undefined && (o.availability || o.priceCurrency)) offers.push({ price: Number(o.price), availability: String(o.availability || '').split('/').pop() || null }); for (const v of Object.values(o)) walk(v); };
   blocks.forEach(walk);
+  const around = (re, n) => [...html.matchAll(re)].slice(0, n).map((m) => html.slice(Math.max(0, m.index - 60), m.index + 100).replace(/\s+/g, ' '));
   const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ');
   const sizeButtons = [...html.matchAll(/<(?:button|label|input|option)[^>]*?(?:aria-label|value|data-size)="(?:size[: ]*)?(\d{1,2}(?:\.[05])?)"[^>]*>/gi)].map((m) => ({ size: m[1], off: /disabled|sold|unavailable/i.test(m[0]) }));
   return {
     styleCodeReadable: new RegExp(`${style}[\\s-]*${colour}`, 'i').test(text) || JSON.stringify(blocks).toUpperCase().includes(code),
     pricesSeen: [...new Set(offers.map((o) => o.price).filter((n) => n > 0))].slice(0, 6),
     priceTextSeen: [...new Set(text.match(/\$\d{2,3}\.\d\d/g) || [])].slice(0, 6),
+    codeAnywhereInPage: around(new RegExp(`${style}[\\s_/-]*${colour}`, 'gi'), 3), styleLabels: around(/(manufacturer|style|model|vendor|mfr)[^<>{}]{0,12}(number|code|#|id)\b/gi, 6),
+    variantCount: variants.length, variants: variants.slice(0, 40), variantColours: [...new Set(variants.map((v) => v.colour).filter(Boolean))].slice(0, 40),
     sizesSeen: [...new Set(sizeButtons.map((s) => s.size))].slice(0, 30), sizesOff: [...new Set(sizeButtons.filter((s) => s.off).map((s) => s.size))].slice(0, 30),
   };
 }
 
-async function firecrawl(key) {
-  let credits = 0;
-  const results = [];
+/** A page that was already tried is never tried again. */
+async function firecrawl(key, before) {
+  let credits = before.credits || 0;
+  const results = [...(before.stores || [])];
   for (const t of TESTS) {
+    if (results.some((r) => r.url === t.url)) continue;
     if (credits >= MOST_CREDITS) { results.push({ ...t, result: 'not_available', reason: 'Not tried: the 15-credit limit was reached.' }); continue; }
-    if (results.some((r) => r.store === t.store && r.refused)) continue; // refused once: move on
+    if (results.some((r) => r.store === t.store && r.result === 'not_available')) continue; // refused once: move on
     let r;
     try {
       const res = await fetch('https://api.firecrawl.dev/v2/scrape', { method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' }, body: JSON.stringify({ url: t.url, formats: ['rawHtml'], proxy: 'basic', maxAge: 0, timeout: 60000 }), signal: AbortSignal.timeout(90000) });
@@ -48,7 +56,7 @@ async function firecrawl(key) {
       const refused = !json.success || code >= 400 || /access denied|captcha|are you (a )?(human|robot)|pardon our interruption/i.test(html.slice(0, 20000)) || html.length < 5000;
       const seen = refused ? null : inspect(html, t.code);
       const usable = seen && seen.styleCodeReadable && (seen.pricesSeen.length || seen.priceTextSeen.length) && seen.sizesSeen.length;
-      r = { ...t, result: refused ? 'not_available' : usable ? 'readable' : 'partly_readable', refused, answerCode: code, reason: refused ? `Refused or empty (code ${code}${json.error ? `, ${String(json.error).slice(0, 160)}` : ''}).` : usable ? 'Price, sizes and style code can be read.' : 'The page opened, but price, sizes or style code is missing.', seen };
+      r = { ...t, result: refused ? 'not_available' : usable ? 'readable' : 'partly_readable', refused, answerCode: code, reason: refused ? `Refused or empty (code ${code}${json.error ? `, ${String(json.error).slice(0, 90)}` : ''}).` : usable ? 'Price, sizes and style code can be read.' : 'The page opened, but price, sizes or style code is missing.', seen };
       if (!refused) saveProof('difficult', `${t.store}-${t.code}`, { url: t.url, seen, start: html.slice(0, 4000) });
     } catch (e) { credits += 1; r = { ...t, result: 'not_available', refused: true, reason: `No answer (${e.message}).` }; }
     results.push(r);
@@ -75,11 +83,12 @@ async function shopping(key) {
 
 async function main() {
   const { FIRECRAWL_API_KEY: fc, SERPAPI_KEY: serp } = process.env;
-  const tested = fc ? await firecrawl(fc) : null;
+  const before = fs.existsSync(RESULT) ? JSON.parse(fs.readFileSync(RESULT, 'utf8')) : {};
+  const tested = fc ? await firecrawl(fc, before.status === 'tested' ? { credits: 4, ...before } : {}) : null;
   const google = serp ? await shopping(serp) : null;
   const out = {
-    status: fc ? 'tested' : 'not_tested', testedAt: new Date().toISOString(),
-    message: fc ? `Tested once with the basic service, ${tested.credits} credits used.` : "Dick's, JD Sports, Finish Line and Hibbett refused simple visits. The one-time Firecrawl test could not run because the repository has no FIRECRAWL_API_KEY secret.",
+    status: fc ? 'tested' : 'not_tested', testedAt: new Date().toISOString(), credits: tested?.credits,
+    message: fc ? `Each page was tried once with the basic service. At most ${tested.credits} credits used.` : "Dick's, JD Sports, Finish Line and Hibbett refused simple visits. The one-time Firecrawl test could not run because the repository has no FIRECRAWL_API_KEY secret.",
     stores: tested?.results.map(({ refused, ...r }) => r) || [],
     googleShopping: google || 'Not tested: the repository has no SERPAPI_KEY secret.',
   };
