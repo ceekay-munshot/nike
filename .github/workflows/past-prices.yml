@@ -13,7 +13,7 @@ permissions:
 jobs:
   past:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +23,16 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Look for old copies (at most 60 slow requests)
+      - name: Look for old copies (at most 44 requests, a minute apart)
         run: node scripts/past-prices.mjs
       - name: Save the result to main
         run: bash scripts/commit-data.sh "node scripts/save.mjs --past" "Old saved copies"
+      - name: Keep the copies we opened for a short while
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: old-copies-${{ github.run_id }}
+          path: .run/past-raw/
+          retention-days: 14
+          include-hidden-files: true
+          if-no-files-found: ignore
