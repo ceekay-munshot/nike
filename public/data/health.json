@@ -15,7 +15,10 @@
   "dtlr":{"name":"DTLR","ok":true,"lastGoodAt":"2026-12-29T07:54:09.011Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"message":"All good. DTLR answered for all 20 shoes. It lists 14 of them."}
  },
  "otherStores":{
-  "status":"not_tested",
-  "message":"Dick's, JD Sports, Finish Line and Hibbett refused simple visits. The one-time Firecrawl test has not run yet."
+  "status":"tested",
+  "testedAt":"2026-12-29T07:54:31.731Z",
+  "message":"Tested once with the basic service, 4 credits used.",
+  "stores":[{"store":"Dick's Sporting Goods","code":"HJ5228-001","url":"https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns","result":"partly_readable","answerCode":200,"reason":"The page opened, but price, sizes or style code is missing.","seen":{"styleCodeReadable":false,"pricesSeen":[94.99,75.97,67.97,64.97,62.97],"priceTextSeen":["$57.97","$124.99","$96.87","$159.99","$75.97","$139.99"],"sizesSeen":["6.0","6.5","7.0","7.5","8.0","8.5","9.0","9.5","10.0","10.5","11.0","11.5","12.0","12.5","13.0","14.0","15.0","1"],"sizesOff":["6.0","6.5","7.0","7.5","8.0","8.5","9.0","9.5","10.0","10.5","11.0","11.5","12.0","12.5","13.0","14.0","15.0"]}},{"store":"JD Sports","code":"HJ5228-001","url":"https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001","result":"not_available","answerCode":500,"reason":"Refused or empty (code 500, All scraping engines failed to retrieve content from this URL. Engines tried: [fire-engine;chrome-cdp, fire-engine(retry);chrome-cdp]. This usually happens when).","seen":null},{"store":"Finish Line","code":"HJ5228-001","url":"https://www.finishline.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001","result":"not_available","answerCode":500,"reason":"Refused or empty (code 500, All scraping engines failed to retrieve content from this URL. Engines tried: [fire-engine;chrome-cdp, fire-engine(retry);chrome-cdp]. This usually happens when).","seen":null},{"store":"Hibbett","code":"HJ5228-001","url":"https://www.hibbett.com/nike-v5-rnr-black-anthracite-mens-shoe/A6310.html","result":"not_available","answerCode":500,"reason":"Refused or empty (code 500, All scraping engines failed to retrieve content from this URL. Engines tried: [fire-engine;chrome-cdp, fire-engine(retry);chrome-cdp]. This usually happens when).","seen":null}],
+  "googleShopping":"Not tested: the repository has no SERPAPI_KEY secret."
  }
 }
