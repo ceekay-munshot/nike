@@ -1,0 +1,15 @@
+{
+ "status": "@api/FAILED",
+ "params": {
+  "name": "~",
+  "code": "J5228104",
+  "pathname": "/product/~/J5228104.html"
+ },
+ "statusCode": 404,
+ "errors": [
+  {
+   "message": "Product details fetch failed",
+   "code": 404
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "shoepalace": {
+    "CW2288-111": "nike-cw2288-111-air-force-1-07-le-mens-lifestyle-shoes-white",
+    "CW2288-001": "nike-cw2288-001-air-force-1-07-le-mens-lifestyle-shoe-black",
+    "FJ4146-002": "nike-fj4146-002-air-force-1-low-bred-mens-basketball-shoes-black-university-red",
+    "DD1391-100": "nike-dd1391-100-dunk-low-retro-mens-lifestyle-shoes-white-black",
+    "IX7260-133": "nike-ix7260-133-dunk-low-yellow-ochre-mens-lifestyle-shoes-summit-white-yellow-ochre-cargo-khaki",
+    "IM4415-201": "nike-im4415-201-dunk-low-mens-lifestyle-shoes-shadow-brown-coconut-milk",
+    "553558-048": "jordan-553558-048-air-jordan-1-low-mens-lifestyle-shoes-black-white-light-smoke-grey",
+    "CD6404-026": "nike-cd6404-026-p-6000-mens-running-shoes-black-white-metallic-silver",
+    "CD6404-107": "nike-cd6404-107-p-6000-mens-lifestyle-shoes-white-silver-black",
+    "CN0149-100": "nike-cn0149-100-p-6000-mens-running-shoes-white-grey-fog-iron-grey-metallic-silver",
+    "HJ5228-001": "nike-hj5228-001-v5-rnr-mens-running-shoes-black-anthracite-black",
+    "HJ5228-004": "nike-hj5228-004-v5-rnr-mens-running-shoes-black-anthracite-smoke-grey-black",
+    "HJ5228-104": "nike-hj5228-104-v5-rnr-mens-running-shoes-white-black-vast-grey",
+    "B75806": "adidas-b75806-samba-og-mens-lifestyle-shoes-cloud-white-core-black-gum",
+    "B75807": "adidas-b75807-samba-og-mens-lifestyle-shoes-core-black-cloud-white-gum",
+    "JQ8385": "adidas-jq8385-gazelle-indoor-mens-lifestyle-shoes-core-black-cream-white-gold-metallic",
+    "MR530SG": "newbalance-mr530sg-530-mens-running-shoes-white"
+  },
+  "dtlr": {
+    "CW2288-111": "nike-af1-low-cw2288-111",
+    "CW2288-001": "nike-air-force-1-low-cw2288-001-black",
+    "FJ4146-002": "nike-air-force-1-low-07-fj4146-002-black-red",
+    "DD1391-100": "nike-dunk-low-dd1391-100-black-white",
+    "CD6404-026": "nike-p-6000-cd6404-026-black-silver",
+    "CD6404-107": "nike-p-6000-mf-white-cd6404-107",
+    "CN0149-100": "nike-p-6000-mf-white-cn0149-100",
+    "HJ5228-001": "nike-v5-rnr-hj5228-001-black",
+    "HJ5228-004": "nike-v5-rnr-mf-black-hj5228-004",
+    "HJ5228-104": "nike-v5-rnr-hj5228-104-white-black",
+    "B75806": "adidas-samba-og-b75806-white-black",
+    "B75807": "adidas-samba-og-b75807-black-white",
+    "MR530SG": "new-balance-530-mr530sg-white",
+    "M1906RER": "new-balance-1906r-m1906rer-silver"
+  }
+}

@@ -1,0 +1,464 @@
+{
+ "groupKey": "XVPIszaq",
+ "sizes": [
+  {
+   "localizedLabel": "M 6 / W 7.5",
+   "label": "6",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "LOW"
+   }
+  },
+  {
+   "localizedLabel": "M 6.5 / W 8",
+   "label": "6.5",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 7 / W 8.5",
+   "label": "7",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 7.5 / W 9",
+   "label": "7.5",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 8 / W 9.5",
+   "label": "8",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 8.5 / W 10",
+   "label": "8.5",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 9 / W 10.5",
+   "label": "9",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 9.5 / W 11",
+   "label": "9.5",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 10 / W 11.5",
+   "label": "10",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 10.5 / W 12",
+   "label": "10.5",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 11 / W 12.5",
+   "label": "11",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 11.5 / W 13",
+   "label": "11.5",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 12 / W 13.5",
+   "label": "12",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 12.5 / W 14",
+   "label": "12.5",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 13 / W 14.5",
+   "label": "13",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 14 / W 15.5",
+   "label": "14",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 15 / W 16.5",
+   "label": "15",
+   "productCode": "FJ4146-002",
+   "availability": {
+    "isAvailable": true,
+    "ship": "HIGH"
+   }
+  },
+  {
+   "localizedLabel": "M 6 / W 7.5",
+   "label": "6",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 6.5 / W 8",
+   "label": "6.5",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 7 / W 8.5",
+   "label": "7",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 7.5 / W 9",
+   "label": "7.5",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 8 / W 9.5",
+   "label": "8",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 8.5 / W 10",
+   "label": "8.5",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 9 / W 10.5",
+   "label": "9",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 9.5 / W 11",
+   "label": "9.5",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 10 / W 11.5",
+   "label": "10",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 10.5 / W 12",
+   "label": "10.5",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": true,
+    "ship": "LOW"
+   }
+  },
+  {
+   "localizedLabel": "M 11 / W 12.5",
+   "label": "11",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 11.5 / W 13",
+   "label": "11.5",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 12 / W 13.5",
+   "label": "12",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 12.5 / W 14",
+   "label": "12.5",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 13 / W 14.5",
+   "label": "13",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 14 / W 15.5",
+   "label": "14",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 15 / W 16.5",
+   "label": "15",
+   "productCode": "FJ4146-127",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 6 / W 7.5",
+   "label": "6",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 6.5 / W 8",
+   "label": "6.5",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 7 / W 8.5",
+   "label": "7",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 7.5 / W 9",
+   "label": "7.5",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 8 / W 9.5",
+   "label": "8",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 8.5 / W 10",
+   "label": "8.5",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 9 / W 10.5",
+   "label": "9",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 9.5 / W 11",
+   "label": "9.5",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 10 / W 11.5",
+   "label": "10",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 10.5 / W 12",
+   "label": "10.5",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 11 / W 12.5",
+   "label": "11",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 11.5 / W 13",
+   "label": "11.5",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 12 / W 13.5",
+   "label": "12",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 12.5 / W 14",
+   "label": "12.5",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 13 / W 14.5",
+   "label": "13",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 14 / W 15.5",
+   "label": "14",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  },
+  {
+   "localizedLabel": "M 15 / W 16.5",
+   "label": "15",
+   "productCode": "IM5750-100",
+   "availability": {
+    "isAvailable": false,
+    "ship": "OOS"
+   }
+  }
+ ]
+}

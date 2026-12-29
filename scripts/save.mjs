@@ -1,0 +1,33 @@
+// Puts .run/results.json into /public/data and works out all dashboard files again.
+// Safe to run twice, and safe to run again on top of newer data from GitHub.
+import fs from 'node:fs';
+import path from 'node:path';
+import { CONFIG } from './lib/sizes.mjs';
+import { mergeRun } from './lib/merge.mjs';
+import { buildAll } from './lib/build.mjs';
+import { ROOT, DATA, readAllDays, readJson, writeData } from './lib/files.mjs';
+import { RUN_DIR } from './lib/proof.mjs';
+import { familiesAt } from './lib/families-at.mjs';
+
+const run = process.argv.includes('--rebuild') ? null : readJson(path.join(RUN_DIR, 'results.json'));
+const days = readAllDays();
+if (run) {
+  const known = new Set(days.filter((d) => d.date < run.date).flatMap((d) => Object.keys(d.titles || {})));
+  const at = days.findIndex((d) => d.date === run.date);
+  const day = mergeRun(at >= 0 ? days[at] : null, run, known);
+  if (at >= 0) days[at] = day; else days.push(day);
+
+  // Remember where Shoe Palace and DTLR keep each shoe.
+  const file = path.join(ROOT, 'config/handles.json');
+  const handles = readJson(file, {});
+  for (const s of run.stores) if (s.handles && Object.keys(s.handles).length) handles[s.store] = { ...handles[s.store], ...s.handles };
+  fs.writeFileSync(file, `${JSON.stringify(handles, null, 2)}\n`);
+}
+const now = run?.finishedAt || days.at(-1)?.runs.at(-1)?.finishedAt || new Date().toISOString();
+const { today, ...files } = buildAll({
+  days, now, shoes: CONFIG.shoes, familiesAt,
+  past: readJson(path.join(ROOT, 'data/past-prices.json')), otherStores: readJson(path.join(ROOT, 'data/difficult-stores.json')),
+});
+for (const [name, data] of Object.entries(files)) writeData(name, data);
+if (today) writeData(`days/${today.date}.json`, today);
+console.log(`Saved ${Object.keys(files).length} files and ${days.length} day(s) to ${path.relative(ROOT, DATA) || DATA}.`);

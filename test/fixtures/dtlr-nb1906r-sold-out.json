@@ -1,0 +1,123 @@
+{
+ "handle": "new-balance-1906r-m1906rer-silver",
+ "title": "New Balance 1906R",
+ "tags": [
+  "#M1906RER",
+  "advertise_clearance_true",
+  "aptosstylecode_233518",
+  "brand_New Balance",
+  "clearance_true",
+  "color_Silver",
+  "colordescription_Silver",
+  "department_Footwear",
+  "dropship_false",
+  "dtlrexclusive_false",
+  "employeepromoexclude_false",
+  "freeshipping_eligible_No Free Shipping",
+  "gender_Men",
+  "instoreonly_false",
+  "lastsyncdatetime_1791813804",
+  "onlineonly_false",
+  "promoexclude_false",
+  "sale_true",
+  "show_clearance_collection",
+  "stock_sold-out",
+  "stylelimit_5",
+  "stylenumber_M1906RER",
+  "type_Running",
+  "unisexsizingeligible_false"
+ ],
+ "published_at": "2024-06-27T12:05:00-04:00",
+ "options": [
+  {
+   "name": "Size"
+  }
+ ],
+ "featured_image": "//cdn.shopify.com/s/files/1/0095/4420/4367/files/NB_M1906RER_M020.jpg?v=1726270950",
+ "variants": [
+  {
+   "option1": "7.5",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "8",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "8.5",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "9",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "9.5",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "10",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "10.5",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "11",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "11.5",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "12",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "13",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  },
+  {
+   "option1": "14",
+   "option2": null,
+   "available": false,
+   "price": 2998,
+   "compare_at_price": 15500
+  }
+ ]
+}

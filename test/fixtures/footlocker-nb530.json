@@ -1,0 +1,550 @@
+{
+ "model": {
+  "name": "New Balance 530 - Women's",
+  "genders": [
+   "Women's"
+  ]
+ },
+ "style": {
+  "sku": "MR530SG",
+  "color": "White/Natural Indigo",
+  "vendorAttributes": {
+   "supplierSkus": [
+    "MR530SG"
+   ]
+  },
+  "flagsAndRestrictions": {
+   "excludedFromDiscount": true
+  }
+ },
+ "reviews": {
+  "totalReviews": "1094",
+  "averageRating": "4.7121"
+ },
+ "sizes": [
+  {
+   "size": "05.0",
+   "dualSize": "W5.0",
+   "active": false,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "05.5",
+   "dualSize": "W5.5 / M4.0",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0308011",
+     "0307374",
+     "0307322"
+    ]
+   }
+  },
+  {
+   "size": "06.0",
+   "dualSize": "W6.0 / M4.5",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307660",
+     "0325024",
+     "0309419"
+    ]
+   }
+  },
+  {
+   "size": "06.5",
+   "dualSize": "W6.5 / M5.0",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307296",
+     "0308780",
+     "0308279"
+    ]
+   }
+  },
+  {
+   "size": "07.0",
+   "dualSize": "W7.0 / M5.5",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307221",
+     "0307407",
+     "0307013"
+    ]
+   }
+  },
+  {
+   "size": "07.5",
+   "dualSize": "W7.5 / M6.0",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307645",
+     "0306913",
+     "0307594"
+    ]
+   }
+  },
+  {
+   "size": "08.0",
+   "dualSize": "W8.0 / M6.5",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307288",
+     "0322061",
+     "0308769"
+    ]
+   }
+  },
+  {
+   "size": "08.5",
+   "dualSize": "W8.5 / M7.0",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307288",
+     "0322061",
+     "0308769"
+    ]
+   }
+  },
+  {
+   "size": "09.0",
+   "dualSize": "W9.0 / M7.5",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307321",
+     "0306947",
+     "0307928"
+    ]
+   }
+  },
+  {
+   "size": "09.5",
+   "dualSize": "W9.5 / M8.0",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0309390",
+     "0308781",
+     "0307137"
+    ]
+   }
+  },
+  {
+   "size": "10.0",
+   "dualSize": "W10.0 / M8.5",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0307197",
+     "0308421",
+     "0307965"
+    ]
+   }
+  },
+  {
+   "size": "10.5",
+   "dualSize": "W10.5 / M9.0",
+   "active": false,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "11.0",
+   "dualSize": "W11.0 / M9.5",
+   "active": true,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "0308857",
+     "0308832",
+     "0308343"
+    ]
+   }
+  },
+  {
+   "size": "11.5",
+   "dualSize": "W11.5 / M10.0",
+   "active": false,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "12.0",
+   "dualSize": "W12.0 / M10.5",
+   "active": false,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 84.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "12.5",
+   "dualSize": null,
+   "active": false,
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  }
+ ],
+ "styleVariants": [
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "05.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "05.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "06.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "06.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "07.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "07.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "08.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "08.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "09.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "09.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "10.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "10.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "11.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "11.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "12.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 84.99
+   }
+  },
+  {
+   "sku": "MR530SG",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "12.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 110
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "05.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "06.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "06.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "07.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "07.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "08.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "08.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "09.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": true,
+   "size": "09.5",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "10.0",
+   "price": {
+    "listPrice": 110,
+    "salePrice": 54.99
+   }
+  },
+  {
+   "sku": "MR530PK",
+   "style": "New Balance 530 - Women's",
+   "active": false,
+   "size": "11.0",
+   "price": {
+    "listPrice": 100,
+    "salePrice": 54.99
+   }
+  }
+ ]
+}

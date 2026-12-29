@@ -1,0 +1,341 @@
+{
+ "pagination": {
+  "currentPage": 0,
+  "pageSize": 48,
+  "sort": "relevance-descending",
+  "totalPages": 22,
+  "totalResults": 1018
+ },
+ "products": [
+  {
+   "sku": "HP4158XY",
+   "name": "adidas Anthony Edwards 3 Marvel Doctor Doom - Men's",
+   "price": {
+    "value": 150
+   },
+   "originalPrice": {
+    "value": 150
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "W2288111",
+   "name": "Nike Air Force 1 '07 - Men's",
+   "price": {
+    "value": 115
+   },
+   "originalPrice": {
+    "value": 115
+   },
+   "isNewProduct": false
+  },
+  {
+   "sku": "X8627010",
+   "name": "Nike Air More Uptempo '96 - Men's",
+   "price": {
+    "value": 180
+   },
+   "originalPrice": {
+    "value": 180
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "T8013105",
+   "name": "Jordan Retro 12 - Men's",
+   "price": {
+    "value": 215
+   },
+   "originalPrice": {
+    "value": 215
+   },
+   "isNewProduct": false
+  },
+  {
+   "sku": "T8529402",
+   "name": "Jordan Retro 6 - Men's",
+   "price": {
+    "value": 149.99
+   },
+   "originalPrice": {
+    "value": 215
+   },
+   "isNewProduct": false
+  },
+  {
+   "sku": "L4245471",
+   "name": "Salomon XT-6 - Men's",
+   "price": {
+    "value": 185
+   },
+   "originalPrice": {
+    "value": 185
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q5365001",
+   "name": "Nike Air Bakin High - Men's",
+   "price": {
+    "value": 170
+   },
+   "originalPrice": {
+    "value": 170
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "O2463102",
+   "name": "Jordan Air Jordan Retro 4 - Men's",
+   "price": {
+    "value": 149.99
+   },
+   "originalPrice": {
+    "value": 220
+   },
+   "isNewProduct": false
+  },
+  {
+   "sku": "H7423500",
+   "name": "Nike Caitlin 1 - Men's",
+   "price": {
+    "value": 140
+   },
+   "originalPrice": {
+    "value": 140
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "R2052200",
+   "name": "Jordan AJ 1 Low SE - Men's",
+   "price": {
+    "value": 130
+   },
+   "originalPrice": {
+    "value": 130
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "3B077102",
+   "name": "ASICS® GEL-1130 - Men's",
+   "price": {
+    "value": 110
+   },
+   "originalPrice": {
+    "value": 110
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q8426008",
+   "name": "Jordan AJ 1 Mid - Men's",
+   "price": {
+    "value": 69.99
+   },
+   "originalPrice": {
+    "value": 130
+   },
+   "isNewProduct": false
+  },
+  {
+   "sku": "HP4712",
+   "name": "adidas Anthony Edwards 3 Marvel Ant-Man - Men's",
+   "price": {
+    "value": 150
+   },
+   "originalPrice": {
+    "value": 150
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q8426011",
+   "name": "Jordan AJ 1 Mid - Men's",
+   "price": {
+    "value": 130
+   },
+   "originalPrice": {
+    "value": 130
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "R5799001",
+   "name": "Nike Shox R4 - Men's",
+   "price": {
+    "value": 155
+   },
+   "originalPrice": {
+    "value": 155
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q0225400",
+   "name": "Nike Air Max 90 - Men's",
+   "price": {
+    "value": 145
+   },
+   "originalPrice": {
+    "value": 145
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "X8481406",
+   "name": "Jordan Air Jordan 1 Mid SE - Men's",
+   "price": {
+    "value": 150
+   },
+   "originalPrice": {
+    "value": 150
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "80603500",
+   "name": "Jordan Son of Mars Low - Men's",
+   "price": {
+    "value": 165
+   },
+   "originalPrice": {
+    "value": 165
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "HQ2516",
+   "name": "adidas Originals Pro Model - Men's",
+   "price": {
+    "value": 110
+   },
+   "originalPrice": {
+    "value": 110
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "T8529105",
+   "name": "Jordan Retro 6 - Men's",
+   "price": {
+    "value": 189.99
+   },
+   "originalPrice": {
+    "value": 215
+   },
+   "isNewProduct": false
+  },
+  {
+   "sku": "R5799600",
+   "name": "Nike Shox R4 - Men's",
+   "price": {
+    "value": 155
+   },
+   "originalPrice": {
+    "value": 155
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q0225001",
+   "name": "Nike Air Max 90 - Men's",
+   "price": {
+    "value": 145
+   },
+   "originalPrice": {
+    "value": 145
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "A23976C",
+   "name": "Converse Shai 001 Ox - Men's",
+   "price": {
+    "value": 44.98
+   },
+   "originalPrice": {
+    "value": 140
+   },
+   "isNewProduct": false
+  },
+  {
+   "sku": "X7262325",
+   "name": "Nike Air Max 90 - Men's",
+   "price": {
+    "value": 145
+   },
+   "originalPrice": {
+    "value": 145
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "J4146007",
+   "name": "Nike Air Force 1 Low '07 - Men's",
+   "price": {
+    "value": 115
+   },
+   "originalPrice": {
+    "value": 115
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q1759200",
+   "name": "Jordan Spizike Low - Men's",
+   "price": {
+    "value": 165
+   },
+   "originalPrice": {
+    "value": 165
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "M906053G",
+   "name": "New Balance 9060 - Men's",
+   "price": {
+    "value": 160
+   },
+   "originalPrice": {
+    "value": 160
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q0356001",
+   "name": "Nike P-6000 - Men's",
+   "price": {
+    "value": 115
+   },
+   "originalPrice": {
+    "value": 115
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "Q8426110",
+   "name": "Jordan AJ 1 Mid - Men's",
+   "price": {
+    "value": 130
+   },
+   "originalPrice": {
+    "value": 130
+   },
+   "isNewProduct": true
+  },
+  {
+   "sku": "X8459094",
+   "name": "Jordan 6 Rings - Men's",
+   "price": {
+    "value": 185
+   },
+   "originalPrice": {
+    "value": 185
+   },
+   "isNewProduct": true
+  }
+ ]
+}

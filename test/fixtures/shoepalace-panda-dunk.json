@@ -1,0 +1,152 @@
+{
+ "handle": "nike-dd1391-100-dunk-low-retro-mens-lifestyle-shoes-white-black",
+ "title": "Dunk Low Retro Mens Lifestyle Shoes (White/Black)",
+ "tags": [
+  "Attribute_Sale",
+  "BASKETBALL LIFESTYLE",
+  "Category_Footwear",
+  "Color_Black",
+  "Color_White",
+  "DD1391-100",
+  "Department_Men",
+  "FOOTWEAR",
+  "LOW TOP",
+  "MEN",
+  "NIKE",
+  "Product_Shoes",
+  "SHOES",
+  "SKU_DD1391-100",
+  "Sport_Basketball",
+  "Sport_Lifestyle",
+  "STYLE_DD1391-100",
+  "Vendor_Nike"
+ ],
+ "published_at": "2020-06-30T04:11:43-07:00",
+ "options": [
+  {
+   "name": "Size"
+  }
+ ],
+ "featured_image": "//cdn.shopify.com/s/files/1/0852/3376/products/2ec06b3de1186e900c30a6d039663abc.jpg?v=1693332404",
+ "variants": [
+  {
+   "option1": "6",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "6.5",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "7",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "7.5",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "8",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "8.5",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "9",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "9.5",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "10",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "10.5",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "11",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "11.5",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "12",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "12.5",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "13",
+   "option2": null,
+   "available": true,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "14",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "15",
+   "option2": null,
+   "available": false,
+   "price": 9998,
+   "compare_at_price": 11500
+  }
+ ]
+}

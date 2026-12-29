@@ -1,0 +1,26 @@
+{
+  "about": "The 20 shoes we follow. This is the only place the list lives. Never swap a shoe: if one disappears, leave it here and the data will mark it.",
+  "sizes": ["8", "8.5", "9", "9.5", "10", "10.5", "11", "11.5", "12"],
+  "shoes": [
+    {"code":"CW2288-111","name":"Air Force 1 '07","brand":"Nike","family":"af1","group":"Established","originalPrice":115,"footLockerSku":"W2288111","checkNikeCom":true},
+    {"code":"CW2288-001","name":"Air Force 1 '07","brand":"Nike","family":"af1","group":"Established","originalPrice":115,"footLockerSku":"2288001M","checkNikeCom":true},
+    {"code":"FJ4146-002","name":"Air Force 1 '07","brand":"Nike","family":"af1","group":"Established","originalPrice":115,"footLockerSku":"F4146002","checkNikeCom":true},
+    {"code":"DD1391-100","name":"Dunk Low","brand":"Nike","family":"dunk","group":"Established","originalPrice":120,"footLockerSku":"D1391100","checkNikeCom":true,"note":"Not on Nike.com when the list was made."},
+    {"code":"IX7260-133","name":"Dunk Low","brand":"Nike","family":"dunk","group":"Established","originalPrice":120,"footLockerSku":"X7260133","checkNikeCom":true},
+    {"code":"IM4415-201","name":"Dunk Low","brand":"Nike","family":"dunk","group":"Established","originalPrice":120,"footLockerSku":"M4415201","checkNikeCom":true},
+    {"code":"553558-047","name":"Air Jordan 1 Low","brand":"Nike","family":"aj1low","group":"Established","originalPrice":120,"footLockerSku":"55558047","checkNikeCom":true},
+    {"code":"553558-303","name":"Air Jordan 1 Low","brand":"Nike","family":"aj1low","group":"Established","originalPrice":120,"footLockerSku":"53558303","checkNikeCom":true},
+    {"code":"553558-048","name":"Air Jordan 1 Low","brand":"Nike","family":"aj1low","group":"Established","originalPrice":120,"footLockerSku":"53558048","checkNikeCom":true,"note":"Not found on Nike.com when the list was made."},
+    {"code":"CD6404-026","name":"P-6000","brand":"Nike","family":"p6000","group":"Newer","originalPrice":115,"footLockerSku":"D6404026","checkNikeCom":true},
+    {"code":"CD6404-107","name":"P-6000","brand":"Nike","family":"p6000","group":"Newer","originalPrice":115,"footLockerSku":"D6404107","checkNikeCom":true},
+    {"code":"CN0149-100","name":"P-6000","brand":"Nike","family":"p6000","group":"Newer","originalPrice":125,"footLockerSku":"CN149100","checkNikeCom":true},
+    {"code":"HJ5228-001","name":"V5 RNR","brand":"Nike","family":"v5rnr","group":"Newer","originalPrice":95,"footLockerSku":"J5228001","checkNikeCom":true},
+    {"code":"HJ5228-004","name":"V5 RNR","brand":"Nike","family":"v5rnr","group":"Newer","originalPrice":95,"footLockerSku":"J5228004","checkNikeCom":true},
+    {"code":"HJ5228-104","name":"V5 RNR","brand":"Nike","family":"v5rnr","group":"Newer","originalPrice":95,"footLockerSku":"J5228104","checkNikeCom":true,"note":"Champs only when the list was made: Foot Locker did not carry it."},
+    {"code":"B75806","name":"adidas Samba OG","brand":"adidas","family":"samba","group":"Rivals","originalPrice":100,"footLockerSku":"B75806","checkNikeCom":false},
+    {"code":"B75807","name":"adidas Samba OG","brand":"adidas","family":"samba","group":"Rivals","originalPrice":100,"footLockerSku":"B75807","checkNikeCom":false},
+    {"code":"JQ8385","name":"adidas Gazelle Indoor","brand":"adidas","family":"gazelle","group":"Rivals","originalPrice":120,"footLockerSku":"JQ8385","checkNikeCom":false},
+    {"code":"MR530SG","name":"New Balance 530","brand":"New Balance","family":"nb530","group":"Rivals","originalPrice":110,"footLockerSku":"MR530SG","checkNikeCom":false,"note":"Foot Locker and Champs list this as a women's shoe. We convert to men's sizes."},
+    {"code":"M1906RER","name":"New Balance 1906R","brand":"New Balance","family":"nb1906r","group":"Rivals","originalPrice":155,"footLockerSku":"M1906RER","checkNikeCom":false}
+  ]
+}

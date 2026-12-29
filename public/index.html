@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shelf status</title>
+<style>body{font:14px system-ui,sans-serif;margin:16px}.scroll{overflow-x:auto}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:4px 8px;text-align:left;vertical-align:top}</style>
+</head>
+<body>
+<h1>Shelf status</h1>
+<p id="when">Loading…</p>
+<ul id="health"></ul>
+<div class="scroll"><table id="t"></table></div>
+<p>Prices and sizes in stock as shown on public store pages, US men's 8 to 12 (9 sizes). This is not sales data.</p>
+<script type="module">
+const get = (f) => fetch(`data/${f}.json`, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${f}.json is missing`); return r.json(); });
+const el = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+const words = { in_stock: 'in stock', sold_out: 'sold out', not_listed: 'not listed', blocked: 'blocked', error: 'error' };
+try {
+  const [products, latest, health] = await Promise.all(['products', 'latest', 'health'].map(get));
+  document.getElementById('when').textContent = `Data for ${latest.date} (US Eastern). Saved ${new Date(latest.updatedAt).toLocaleString()}.`;
+  for (const s of Object.values(health.stores)) document.getElementById('health').append(el('li', s.message));
+  const table = document.getElementById('t');
+  const head = table.insertRow();
+  for (const h of ['Shoe', 'Style code', 'Original', ...products.stores.map((s) => s.name)]) head.append(el('th', h));
+  for (const shoe of products.shoes) {
+    const row = table.insertRow();
+    for (const v of [shoe.name, shoe.code, `$${shoe.originalPrice}`]) row.append(el('td', v));
+    for (const store of products.stores) {
+      const r = latest.readings[`${shoe.code}|${store.id}`];
+      let text = r.status === 'in_stock' ? `$${r.price} · ${r.sizesIn.length} of 9 · in stock` : words[r.status];
+      if (r.stale && r.lastGood) text += ` (last good ${r.lastGood.date}: ${words[r.lastGood.status]}${r.lastGood.price ? ` $${r.lastGood.price}` : ''})`;
+      if (r.disappearedOn) text += ` (disappeared ${r.disappearedOn})`;
+      if (r.flags?.length) text += ' (check)';
+      const link = el('a', text);
+      if (/^https:\/\//.test(r.url || '')) link.href = r.url;
+      link.rel = 'noopener';
+      row.insertCell().append(link);
+    }
+  }
+} catch (e) { document.getElementById('when').textContent = `The data could not be loaded: ${e.message}`; }
+</script>
+</body>
+</html>

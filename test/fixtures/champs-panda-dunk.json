@@ -1,0 +1,561 @@
+{
+ "model": {
+  "name": "Nike Dunk Low Retro - Men's",
+  "genders": [
+   "Men's"
+  ]
+ },
+ "style": {
+  "sku": "D1391100",
+  "color": "White/White/Black",
+  "vendorAttributes": {
+   "supplierSkus": [
+    "DD1391-100"
+   ]
+  },
+  "flagsAndRestrictions": {
+   "excludedFromDiscount": false
+  }
+ },
+ "reviews": {
+  "totalReviews": "160",
+  "averageRating": "4.75"
+ },
+ "sizes": [
+  {
+   "size": "06.0",
+   "dualSize": "M6.0 / W7.5",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "06.5",
+   "dualSize": "M6.5 / W8.0",
+   "active": false,
+   "price": {
+    "listPrice": 115,
+    "salePrice": 80.5
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "07.0",
+   "dualSize": "M7.0 / W8.5",
+   "active": false,
+   "price": {
+    "listPrice": 115,
+    "salePrice": 115
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "07.5",
+   "dualSize": "M7.5 / W9.0",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "08.0",
+   "dualSize": "M8.0 / W9.5",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "08.5",
+   "dualSize": "M8.5 / W10.0",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "09.0",
+   "dualSize": "M9.0 / W10.5",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "09.5",
+   "dualSize": "M9.5 / W11.0",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 99.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "10.0",
+   "dualSize": "M10.0 / W11.5",
+   "active": true,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "1814938",
+     "1814159",
+     "1814069"
+    ]
+   }
+  },
+  {
+   "size": "10.5",
+   "dualSize": "M10.5 / W12.0",
+   "active": true,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "1814150",
+     "1814138",
+     "1814262"
+    ]
+   }
+  },
+  {
+   "size": "11.0",
+   "dualSize": "M11.0 / W12.5",
+   "active": true,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "1815085",
+     "1814166",
+     "1814607"
+    ]
+   }
+  },
+  {
+   "size": "11.5",
+   "dualSize": "M11.5 / W13.0",
+   "active": true,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "1814008"
+    ]
+   }
+  },
+  {
+   "size": "12.0",
+   "dualSize": "M12.0 / W13.5",
+   "active": true,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "1815087",
+     "1814060",
+     "1815276"
+    ]
+   }
+  },
+  {
+   "size": "12.5",
+   "dualSize": "M12.5 / W14.0",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 96
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "13.0",
+   "dualSize": "M13.0 / W14.5",
+   "active": true,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableLocations": [
+     "1813962",
+     "1814192",
+     "1813960"
+    ]
+   }
+  },
+  {
+   "size": "14.0",
+   "dualSize": "M14.0 / W15.5",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  },
+  {
+   "size": "15.0",
+   "dualSize": "M15.0",
+   "active": false,
+   "price": {
+    "listPrice": 120,
+    "salePrice": 96
+   },
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableLocations": []
+   }
+  }
+ ],
+ "styleVariants": [
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "06.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "06.5",
+   "price": {
+    "listPrice": 115,
+    "salePrice": 80.5
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "07.0",
+   "price": {
+    "listPrice": 115,
+    "salePrice": 115
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "07.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "08.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "08.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "09.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "09.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 99.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "10.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "10.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "11.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "11.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "12.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "12.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 96
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "13.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 109.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "14.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 89.99
+   }
+  },
+  {
+   "sku": "D1391100",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": false,
+   "size": "15.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 96
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "07.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "08.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "08.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "09.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "09.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "10.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "10.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "11.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "11.5",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "12.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "13.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  },
+  {
+   "sku": "M4415201",
+   "style": "Nike Dunk Low Retro - Men's",
+   "active": true,
+   "size": "14.0",
+   "price": {
+    "listPrice": 120,
+    "salePrice": 120
+   }
+  }
+ ]
+}

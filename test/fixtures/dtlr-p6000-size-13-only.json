@@ -1,0 +1,132 @@
+{
+ "handle": "nike-p-6000-cd6404-026-black-silver",
+ "title": "Nike P-6000",
+ "tags": [
+  "#CD6404-026",
+  "aptosstylecode_238865",
+  "brand_Nike",
+  "clearance_true",
+  "color_Black",
+  "colordescription_Black",
+  "department_Footwear",
+  "dropship_false",
+  "dtlrexclusive_false",
+  "employeepromoexclude_false",
+  "freeshipping_eligible_No Free Shipping",
+  "gender_Men",
+  "instoreonly_false",
+  "lastsyncdatetime_1795538872",
+  "map",
+  "onlineonly_false",
+  "promoexclude_true",
+  "sale_true",
+  "show_clearance_collection",
+  "size_13",
+  "stock_in-stock",
+  "stylelimit_5",
+  "stylenumber_CD6404-026",
+  "type_Running",
+  "unisexsizingeligible_false",
+  "vipbrand"
+ ],
+ "published_at": "2025-01-21T09:56:00-05:00",
+ "options": [
+  {
+   "name": "Size"
+  }
+ ],
+ "featured_image": "//cdn.shopify.com/s/files/1/0095/4420/4367/files/nike_CD6404_20026_M042.jpg?v=1737557231",
+ "variants": [
+  {
+   "option1": "7.5",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "8",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "8.5",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "9",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "9.5",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "10",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "10.5",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "11",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "11.5",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "12",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "13",
+   "option2": null,
+   "available": true,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "14",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  },
+  {
+   "option1": "15",
+   "option2": null,
+   "available": false,
+   "price": 6998,
+   "compare_at_price": 11500
+  }
+ ]
+}

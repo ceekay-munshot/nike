@@ -1,0 +1,136 @@
+{
+ "groupKey": "w9HO9jOz",
+ "productGroups": [
+  {
+   "products": {
+    "553558-047": {
+     "styleColor": "553558-047",
+     "genders": [
+      "WOMEN",
+      "MEN",
+      "UNISEX"
+     ],
+     "colorDescription": "Black/Gorge Green/Summit White",
+     "prices": {
+      "currency": "USD",
+      "currentPrice": 76.97,
+      "initialPrice": 120,
+      "employeePrice": 46.18,
+      "discountPercentage": 35,
+      "employeeDiscountPercentage": 61
+     },
+     "availabilityDate": "2026-06-20T14:00:00.000Z",
+     "featuredAttributes": [],
+     "statusModifier": "BUYABLE_BUY",
+     "productInfo": {
+      "title": "Air Jordan 1 Low"
+     },
+     "pdpUrl": {
+      "url": "https://www.nike.com/t/air-jordan-1-low-mens-shoes-w9HO9jOz/553558-047"
+     },
+     "sizes": [
+      {
+       "label": "7",
+       "localizedLabel": "M 7 / W 8.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "7.5",
+       "localizedLabel": "M 7.5 / W 9",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "8",
+       "localizedLabel": "M 8 / W 9.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "8.5",
+       "localizedLabel": "M 8.5 / W 10",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "9",
+       "localizedLabel": "M 9 / W 10.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "9.5",
+       "localizedLabel": "M 9.5 / W 11",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "10",
+       "localizedLabel": "M 10 / W 11.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "10.5",
+       "localizedLabel": "M 10.5 / W 12",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "11",
+       "localizedLabel": "M 11 / W 12.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "11.5",
+       "localizedLabel": "M 11.5 / W 13",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "12",
+       "localizedLabel": "M 12 / W 13.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "12.5",
+       "localizedLabel": "M 12.5 / W 14",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "13",
+       "localizedLabel": "M 13 / W 14.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "14",
+       "localizedLabel": "M 14 / W 15.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "15",
+       "localizedLabel": "M 15 / W 16.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "16",
+       "localizedLabel": "M 16 / W 17.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "17",
+       "localizedLabel": "M 17 / W 18.5",
+       "status": "ACTIVE"
+      },
+      {
+       "label": "18",
+       "localizedLabel": "M 18 / W 19.5",
+       "status": "ACTIVE"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "products": {}
+  },
+  {
+   "products": {}
+  },
+  {
+   "products": {}
+  }
+ ]
+}

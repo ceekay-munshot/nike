@@ -1,0 +1,724 @@
+{
+ "pageData": {
+  "totalPages": 3,
+  "totalResources": 65
+ },
+ "productGroupings": [
+  {
+   "products": [
+    {
+     "productCode": "IM3486-003",
+     "copy": {
+      "title": "Nike Zoom Vomero 5",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 170,
+      "initialPrice": 170
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "BV1358-001",
+     "copy": {
+      "title": "Nike Zoom Vomero 5",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 170,
+      "initialPrice": 170
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HM4740-007",
+     "copy": {
+      "title": "Nike Air Max 95 Big Bubble \"OG\"",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 190,
+      "initialPrice": 190
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HM4740-001",
+     "copy": {
+      "title": "Nike Air Max 95 Big Bubble \"OG\"",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 142.97,
+      "initialPrice": 190
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "IB1873-008",
+     "copy": {
+      "title": "Nike Pegasus 42",
+      "subTitle": "Men's Road Running Shoes"
+     },
+     "prices": {
+      "currentPrice": 116.97,
+      "initialPrice": 145
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "IB1873-005",
+     "copy": {
+      "title": "Nike Pegasus 42",
+      "subTitle": "Men's Road Running Shoes"
+     },
+     "prices": {
+      "currentPrice": 116.97,
+      "initialPrice": 145
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HM6803-116",
+     "copy": {
+      "title": "Nike Vomero 18",
+      "subTitle": "Men's Road Running Shoes"
+     },
+     "prices": {
+      "currentPrice": 155,
+      "initialPrice": 155
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HM6803-115",
+     "copy": {
+      "title": "Nike Vomero 18",
+      "subTitle": "Men's Road Running Shoes"
+     },
+     "prices": {
+      "currentPrice": 115.97,
+      "initialPrice": 155
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "IX6374-001",
+     "copy": {
+      "title": "Air Jordan 1 Mid SE \"Space Jam\"",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 140,
+      "initialPrice": 140
+     },
+     "featuredAttributes": [
+      "PROMOS_EXCLUDED",
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "IQ5493-600",
+     "copy": {
+      "title": "Air Jordan 1 Mid SE",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 140,
+      "initialPrice": 140
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "IU8042-001",
+     "copy": {
+      "title": "Spizike Low Utility",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 140.97,
+      "initialPrice": 175
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "FJ4146-137",
+     "copy": {
+      "title": "Nike Air Force 1 '07",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 79.97,
+      "initialPrice": 115
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "CW2288-111",
+     "copy": {
+      "title": "Nike Air Force 1 '07",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 115,
+      "initialPrice": 115
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "IO1875-001",
+     "copy": {
+      "title": "Nike Air Force 1 Mid '07 GORE-TEX Vibram",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 180,
+      "initialPrice": 180
+     },
+     "featuredAttributes": [
+      "PROMOS_EXCLUDED",
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "IO1875-700",
+     "copy": {
+      "title": "Nike Air Force 1 Mid '07 GORE-TEX Vibram",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 180,
+      "initialPrice": 180
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "II7405-101",
+     "copy": {
+      "title": "Nike Free Metcon 7",
+      "subTitle": "Men's Training Shoes"
+     },
+     "prices": {
+      "currentPrice": 125,
+      "initialPrice": 125
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "II7405-102",
+     "copy": {
+      "title": "Nike Free Metcon 7",
+      "subTitle": "Men's Training Shoes"
+     },
+     "prices": {
+      "currentPrice": 56.97,
+      "initialPrice": 125
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HJ1875-100",
+     "copy": {
+      "title": "Nike Metcon 10",
+      "subTitle": "Men's Workout Shoes"
+     },
+     "prices": {
+      "currentPrice": 155,
+      "initialPrice": 155
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HJ1875-010",
+     "copy": {
+      "title": "Nike Metcon 10",
+      "subTitle": "Men's Workout Shoes"
+     },
+     "prices": {
+      "currentPrice": 116.97,
+      "initialPrice": 155
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HJ5228-009",
+     "copy": {
+      "title": "Nike V5 RNR",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 71.97,
+      "initialPrice": 95
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HJ5228-020",
+     "copy": {
+      "title": "Nike V5 RNR",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 95,
+      "initialPrice": 95
+     },
+     "featuredAttributes": [
+      "BEST_SELLER",
+      "JUST_IN"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "604133-050",
+     "copy": {
+      "title": "Nike Air Max Plus",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 129.97,
+      "initialPrice": 190
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "604133-139",
+     "copy": {
+      "title": "Nike Air Max Plus",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 142.97,
+      "initialPrice": 190
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "432997-107",
+     "copy": {
+      "title": "Nike Killshot 2 Leather",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 100,
+      "initialPrice": 100
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "432997-128",
+     "copy": {
+      "title": "Nike Killshot 2 Leather",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 75.97,
+      "initialPrice": 100
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HF5441-121",
+     "copy": {
+      "title": "Nike Dunk Low Retro",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 90.97,
+      "initialPrice": 120
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HF5441-120",
+     "copy": {
+      "title": "Nike Dunk Low Retro",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 81.97,
+      "initialPrice": 120
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "924453-004",
+     "copy": {
+      "title": "Nike Air VaporMax Plus",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 220,
+      "initialPrice": 220
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "CN8490-100",
+     "copy": {
+      "title": "Nike Air Max 90",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 135,
+      "initialPrice": 135
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "JA1015-100",
+     "copy": {
+      "title": "Nike Air Max 90",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 101.97,
+      "initialPrice": 135
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HF3263-001",
+     "copy": {
+      "title": "Jordan Franchise",
+      "subTitle": "Slides"
+     },
+     "prices": {
+      "currentPrice": 35,
+      "initialPrice": 35
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HQ2592-102",
+     "copy": {
+      "title": "Nike Pegasus Premium",
+      "subTitle": "Men's Road Running Shoes"
+     },
+     "prices": {
+      "currentPrice": 220,
+      "initialPrice": 220
+     },
+     "featuredAttributes": [
+      "PROMOS_EXCLUDED",
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HQ2592-702",
+     "copy": {
+      "title": "Nike Pegasus Premium",
+      "subTitle": "Men's Road Running Shoes"
+     },
+     "prices": {
+      "currentPrice": 165.97,
+      "initialPrice": 220
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "CD6404-107",
+     "copy": {
+      "title": "Nike P-6000",
+      "subTitle": "Shoes"
+     },
+     "prices": {
+      "currentPrice": 115,
+      "initialPrice": 115
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "CN0149-001",
+     "copy": {
+      "title": "Nike P-6000",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 125,
+      "initialPrice": 125
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HF7095-700",
+     "copy": {
+      "title": "Nike Manoa Leather",
+      "subTitle": "Men's Boots"
+     },
+     "prices": {
+      "currentPrice": 86.97,
+      "initialPrice": 115
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HF7095-001",
+     "copy": {
+      "title": "Nike Manoa Leather",
+      "subTitle": "Men's Boots"
+     },
+     "prices": {
+      "currentPrice": 86.97,
+      "initialPrice": 115
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "IB0183-001",
+     "copy": {
+      "title": "Nike Calm 2.0",
+      "subTitle": "Men's Slides"
+     },
+     "prices": {
+      "currentPrice": 55,
+      "initialPrice": 55
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "IB0183-300",
+     "copy": {
+      "title": "Nike Calm 2.0",
+      "subTitle": "Men's Slides"
+     },
+     "prices": {
+      "currentPrice": 41.97,
+      "initialPrice": 55
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "HF5441-105",
+     "copy": {
+      "title": "Nike Dunk Low Retro",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 73.97,
+      "initialPrice": 120
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "HF5441-112",
+     "copy": {
+      "title": "Nike Dunk Low Retro",
+      "subTitle": "Men's Shoes"
+     },
+     "prices": {
+      "currentPrice": 68.97,
+      "initialPrice": 120
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "IM4135-100",
+     "copy": {
+      "title": "Ja 4 \"Phantom\"",
+      "subTitle": "Basketball Shoes"
+     },
+     "prices": {
+      "currentPrice": 97.97,
+      "initialPrice": 130
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    },
+    {
+     "productCode": "IM4135-501",
+     "copy": {
+      "title": "Ja 4 \"Blur\"",
+      "subTitle": "Basketball Shoes"
+     },
+     "prices": {
+      "currentPrice": 96.97,
+      "initialPrice": 130
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  },
+  {
+   "products": [
+    {
+     "productCode": "DV0990-111",
+     "copy": {
+      "title": "Air Jordan 1 Low",
+      "subTitle": "Women's Shoes"
+     },
+     "prices": {
+      "currentPrice": 120,
+      "initialPrice": 120
+     },
+     "featuredAttributes": [
+      "BEST_SELLER"
+     ]
+    }
+   ]
+  }
+ ]
+}
