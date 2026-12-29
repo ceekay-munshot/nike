@@ -1,0 +1,17 @@
+{
+  "about": "Dick's Sporting Goods, read once a day through Firecrawl (approved by the owner). One page per family. Dick's is shown separately and is never part of an average or a trend.",
+  "mostPages": 12,
+  "mostCredits": 15,
+  "mostRefusals": 2,
+  "pages": [
+    { "family": "af1", "url": "https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs" },
+    { "family": "dunk", "url": "https://www.dickssportinggoods.com/p/nike-mens-dunk-low-retro-shoes-26nikmcasuuprdulefwhy/26nikmcasuuprdulefwhy" },
+    { "family": "aj1low", "url": "https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke" },
+    { "family": "p6000", "url": "https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns" },
+    { "family": "v5rnr", "url": "https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns" },
+    { "family": "samba", "url": "https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhtblkwmns/23adiasmbgwhtblkwmns" },
+    { "family": "gazelle", "url": "https://www.dickssportinggoods.com/p/adidas-mens-gazelle-indoor-shoes-24adimgzllndrblgmmns/24adimgzllndrblgmmns" },
+    { "family": "nb530", "url": "https://www.dickssportinggoods.com/p/new-balance-530-shoes-23nwbw530whtgrnxxftw/23nwbw530whtgrnxxftw" },
+    { "family": "nb1906r", "url": "https://www.dickssportinggoods.com/p/new-balance-1906r-shoes-25newmcasu1906rblcmae/25newmcasu1906rblcmae" }
+  ]
+}
