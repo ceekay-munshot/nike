@@ -18,7 +18,7 @@ const el = (tag, text) => Object.assign(document.createElement(tag), { textConte
 const words = { in_stock: 'in stock', sold_out: 'sold out', not_listed: 'not listed', blocked: 'blocked', error: 'error' };
 try {
   const [products, latest, health] = await Promise.all(['products', 'latest', 'health'].map(get));
-  document.getElementById('when').textContent = `Data for ${latest.date} (US Eastern). Saved ${new Date(latest.updatedAt).toLocaleString()}.`;
+  document.getElementById('when').textContent = `Data for ${latest.date} (US Eastern). Saved ${new Date(latest.updatedAt).toLocaleString('en-US', { timeZone: 'America/New_York' })} Eastern.`;
   for (const s of Object.values(health.stores)) document.getElementById('health').append(el('li', s.message));
   const table = document.getElementById('t');
   const head = table.insertRow();

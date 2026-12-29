@@ -56,7 +56,7 @@ async function firecrawl(key, before) {
       const refused = !json.success || code >= 400 || /access denied|captcha|are you (a )?(human|robot)|pardon our interruption/i.test(html.slice(0, 20000)) || html.length < 5000;
       const seen = refused ? null : inspect(html, t.code);
       const usable = seen && seen.styleCodeReadable && (seen.pricesSeen.length || seen.priceTextSeen.length) && seen.sizesSeen.length;
-      r = { ...t, result: refused ? 'not_available' : usable ? 'readable' : 'partly_readable', refused, answerCode: code, reason: refused ? `Refused or empty (code ${code}${json.error ? `, ${String(json.error).slice(0, 90)}` : ''}).` : usable ? 'Price, sizes and style code can be read.' : 'The page opened, but price, sizes or style code is missing.', seen };
+      r = { ...t, result: refused ? 'not_available' : 'partly_readable', refused, answerCode: code, reason: refused ? `Refused or empty (code ${code}${json.error ? `, ${String(json.error).slice(0, 90)}` : ''}).` : usable ? 'The page opened and shows prices, sizes and the style code. Check by hand that they belong together.' : 'The page opened, but price, sizes or style code is missing.', seen };
       if (!refused) saveProof('difficult', `${t.store}-${t.code}`, { url: t.url, seen, start: html.slice(0, 4000) });
     } catch (e) { credits += 1; r = { ...t, result: 'not_available', refused: true, reason: `No answer (${e.message}).` }; }
     results.push(r);

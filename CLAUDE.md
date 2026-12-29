@@ -63,10 +63,17 @@ Tested by hand on 29 Dec 2026, and all five answer GitHub's machines with our ho
 - Accept a shoe only if the exact code is in the handle, tags or text. TRAP: `CN0149-100/GS` is the kids' shoe. Found addresses are kept in `config/handles.json`.
 - Prices are in cents. TRAP: sold-out shoes can show junk prices such as $5. TRAP: their "original price" can be wrong.
 - Shoe Palace tags can hold coupons ("Coupon_30% Off", "Code_FLASH30"): saved as `coupon`, never subtracted from the price.
+- Sold-out shoes drop out of DTLR's family pages. So a family can honestly count 0 there while our own shoe is `sold_out`.
 - TRAP: DTLR sometimes shows "See Cart For Price". Our price is then the one in its public product data; a shopper sees it only in the cart.
 
-**Difficult stores** (Dick's, JD Sports, Finish Line, Hibbett) refuse simple visits. One Firecrawl test only: basic proxy, at most 15 credits, no stealth, no repeats.
-Result in `health.json` > `otherStores`. They feed no dashboard number.
+**Difficult stores** (Dick's, JD Sports, Finish Line, Hibbett) refuse simple visits. Tested once on 29 Dec 2026 with Firecrawl: basic proxy, at most 5 credits used, no stealth, no repeats.
+- JD Sports, Finish Line, Hibbett: refused, "not available".
+- Dick's: the page opens. Its product data has a price and stock word per colour and size, but Nike's style code is missing or only in picture names, so colours would have to be matched by name.
+- Google Shopping was not tested (no `SERPAPI_KEY`).
+Short result in `health.json` > `otherStores`, details in `data/difficult-stores.json`. They feed no dashboard number. Do not test again without the owner's yes.
+
+**Old saved copies**: tried once on 29 Dec 2026 and failed. The Internet Archive has 58 monthly copies, but answered "too many requests" for the first 3. 16 of the 60 allowed requests were used.
+The owner's rule was: if it fails, skip it. Only try again with the owner's yes, slower, and with at most 44 requests.
 
 ## Files in `public/data` (made by the job, never edit by hand)
 Keys look like `CODE|store`, for example `CW2288-111|nike`. Store ids: nike, footlocker, champs, shoepalace, dtlr.

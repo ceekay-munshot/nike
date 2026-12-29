@@ -16,6 +16,8 @@ if (job) {
   fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'data', oneTime[job]), `${JSON.stringify(readJson(path.join(RUN_DIR, oneTime[job])), null, 1)}\n`);
 }
+// The dashboard only needs the outcome. The technical details stay in data/difficult-stores.json.
+const shortNote = (t) => t && { ...t, stores: t.stores.map(({ seen, ...s }) => s) };
 const run = job || process.argv.includes('--rebuild') ? null : readJson(path.join(RUN_DIR, 'results.json'));
 const days = readAllDays();
 if (run) {
@@ -33,7 +35,7 @@ if (run) {
 const now = run?.finishedAt || days.at(-1)?.runs.at(-1)?.finishedAt || new Date().toISOString();
 const { today, ...files } = buildAll({
   days, now, shoes: CONFIG.shoes, familiesAt,
-  past: readJson(path.join(ROOT, 'data/past-prices.json')), otherStores: readJson(path.join(ROOT, 'data/difficult-stores.json')) || { status: 'not_tested', message: "Dick's, JD Sports, Finish Line and Hibbett refused simple visits. The one-time Firecrawl test has not run yet." },
+  past: readJson(path.join(ROOT, 'data/past-prices.json')), otherStores: shortNote(readJson(path.join(ROOT, 'data/difficult-stores.json'))) || { status: 'not_tested', message: "Dick's, JD Sports, Finish Line and Hibbett refused simple visits. The one-time Firecrawl test has not run yet." },
 });
 for (const [name, data] of Object.entries(files)) writeData(name, data);
 if (today) writeData(`days/${today.date}.json`, today);

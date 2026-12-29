@@ -10,7 +10,7 @@
    "url": "https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns",
    "result": "partly_readable",
    "answerCode": 200,
-   "reason": "The page opened, but price, sizes or style code is missing.",
+   "reason": "The page opened. One page holds every colour of the model, and its product data gives a price and a stock word (InStock, BackOrder, InStoreOnly) for each colour and size. Nike's style code is not on this page. So colours would have to be matched by name.",
    "seen": {
     "styleCodeReadable": false,
     "pricesSeen": [
@@ -75,7 +75,7 @@
    "url": "https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001",
    "result": "not_available",
    "answerCode": 500,
-   "reason": "Refused or empty (code 500, All scraping engines failed to retrieve content from this URL. Engines tried: [fire-engine;chrome-cdp, fire-engine(retry);chrome-cdp]. This usually happens when).",
+   "reason": "Refused. The basic Firecrawl service could not get the page (code 500, \"All scraping engines failed to retrieve content\").",
    "seen": null
   },
   {
@@ -84,7 +84,7 @@
    "url": "https://www.finishline.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001",
    "result": "not_available",
    "answerCode": 500,
-   "reason": "Refused or empty (code 500, All scraping engines failed to retrieve content from this URL. Engines tried: [fire-engine;chrome-cdp, fire-engine(retry);chrome-cdp]. This usually happens when).",
+   "reason": "Refused. The basic Firecrawl service could not get the page (code 500, \"All scraping engines failed to retrieve content\").",
    "seen": null
   },
   {
@@ -93,16 +93,16 @@
    "url": "https://www.hibbett.com/nike-v5-rnr-black-anthracite-mens-shoe/A6310.html",
    "result": "not_available",
    "answerCode": 500,
-   "reason": "Refused or empty (code 500, All scraping engines failed to retrieve content from this URL. Engines tried: [fire-engine;chrome-cdp, fire-engine(retry);chrome-cdp]. This usually happens when).",
+   "reason": "Refused. The basic Firecrawl service could not get the page (code 500, \"All scraping engines failed to retrieve content\").",
    "seen": null
   },
   {
    "store": "Dick's Sporting Goods",
    "code": "CW2288-111",
    "url": "https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs?color=White%2FWhite",
-   "result": "readable",
+   "result": "partly_readable",
    "answerCode": 200,
-   "reason": "Price, sizes and style code can be read.",
+   "reason": "The page opened. One page holds every colour of the model, and its product data gives a price and a stock word (InStock, BackOrder, InStoreOnly) for each colour and size. Nike's style code is on this page, mainly in the picture names, but not next to the sizes. So colours would have to be matched by name.",
    "seen": {
     "styleCodeReadable": true,
     "pricesSeen": [
