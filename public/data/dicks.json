@@ -1,9 +1,9 @@
 {
- "updatedAt":"2026-12-29T08:25:21.121Z",
+ "updatedAt":"2026-12-29T10:30:23.700Z",
  "name":"Dick's Sporting Goods",
  "startedOn":"2026-12-29",
  "date":"2026-12-29",
- "note":"Shown separately. Never part of an average or a trend. available = at least one size can be bought online now. Back-order and in-store-only are counted apart. A shoe is filled in only when a photo name on the page carries its exact style code.",
+ "note":"Shown separately. Never part of an average or a trend. available = at least one size can be bought online now. Back-order and in-store-only are counted apart. A shoe is filled in only when a photo name on the page carries its exact style code, or when the store's own style number is ours on exactly one colour of the page (matchedBy).",
  "columns":[
   "date",
   "family",
