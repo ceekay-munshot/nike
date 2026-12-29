@@ -1,18 +1,18 @@
 {
- "updatedAt":"2026-12-29T07:44:09.707Z",
+ "updatedAt":"2026-12-29T07:45:51.998Z",
  "date":"2026-12-29",
  "lastRun":{
-  "startedAt":"2026-12-29T07:43:16.246Z",
-  "finishedAt":"2026-12-29T07:44:09.707Z",
+  "startedAt":"2026-12-29T07:45:06.722Z",
+  "finishedAt":"2026-12-29T07:45:51.998Z",
   "mode":"full",
-  "trigger":"push"
+  "trigger":"workflow_dispatch"
  },
  "stores":{
-  "nike":{"name":"Nike.com","ok":true,"lastGoodAt":"2026-12-29T07:43:55.025Z","expected":15,"received":15,"familiesExpected":7,"familiesReceived":7,"rankings":"ok","message":"All good. Nike.com answered for all 15 shoes. It lists 13 of them."},
-  "footlocker":{"name":"Foot Locker","ok":true,"lastGoodAt":"2026-12-29T07:43:50.916Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"rankings":"ok","message":"All good. Foot Locker answered for all 20 shoes. It lists 19 of them."},
-  "champs":{"name":"Champs Sports","ok":true,"lastGoodAt":"2026-12-29T07:43:49.577Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"message":"All good. Champs Sports answered for all 20 shoes. It lists 19 of them."},
-  "shoepalace":{"name":"Shoe Palace","ok":true,"lastGoodAt":"2026-12-29T07:43:42.293Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"message":"All good. Shoe Palace answered for all 20 shoes. It lists 17 of them."},
-  "dtlr":{"name":"DTLR","ok":true,"lastGoodAt":"2026-12-29T07:43:42.391Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"message":"All good. DTLR answered for all 20 shoes. It lists 14 of them."}
+  "nike":{"name":"Nike.com","ok":true,"lastGoodAt":"2026-12-29T07:45:37.110Z","expected":15,"received":15,"familiesExpected":7,"familiesReceived":7,"rankings":"ok","message":"All good. Nike.com answered for all 15 shoes. It lists 13 of them."},
+  "footlocker":{"name":"Foot Locker","ok":true,"lastGoodAt":"2026-12-29T07:45:40.427Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"rankings":"ok","message":"All good. Foot Locker answered for all 20 shoes. It lists 19 of them."},
+  "champs":{"name":"Champs Sports","ok":true,"lastGoodAt":"2026-12-29T07:45:38.965Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"message":"All good. Champs Sports answered for all 20 shoes. It lists 19 of them."},
+  "shoepalace":{"name":"Shoe Palace","ok":true,"lastGoodAt":"2026-12-29T07:45:33.202Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"message":"All good. Shoe Palace answered for all 20 shoes. It lists 17 of them."},
+  "dtlr":{"name":"DTLR","ok":true,"lastGoodAt":"2026-12-29T07:45:32.684Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"message":"All good. DTLR answered for all 20 shoes. It lists 14 of them."}
  },
  "otherStores":null
 }
