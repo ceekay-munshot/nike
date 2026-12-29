@@ -32,6 +32,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -45,6 +46,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0308011",
      "0307374",
@@ -62,6 +69,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0307660",
      "0325024",
@@ -79,6 +92,10 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ],
     "inventoryAvailableLocations": [
      "0307296",
      "0308780",
@@ -96,6 +113,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0307221",
      "0307407",
@@ -113,6 +136,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0307645",
      "0306913",
@@ -130,6 +159,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0307288",
      "0322061",
@@ -147,6 +182,10 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ],
     "inventoryAvailableLocations": [
      "0307288",
      "0322061",
@@ -164,6 +203,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0307321",
      "0306947",
@@ -181,6 +226,10 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ],
     "inventoryAvailableLocations": [
      "0309390",
      "0308781",
@@ -198,6 +247,10 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ],
     "inventoryAvailableLocations": [
      "0307197",
      "0308421",
@@ -215,6 +268,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -228,6 +282,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0308857",
      "0308832",
@@ -245,6 +305,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -258,6 +319,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -271,6 +333,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   }
@@ -281,6 +344,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "05.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -291,6 +358,15 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "05.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -301,6 +377,15 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "06.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -311,6 +396,13 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "06.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -321,6 +413,15 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "07.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -331,6 +432,15 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "07.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -341,6 +451,15 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "08.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -351,6 +470,13 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "08.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -361,6 +487,15 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "09.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -371,6 +506,13 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "09.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -381,6 +523,13 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "10.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -391,6 +540,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "10.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -401,6 +554,15 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "11.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -411,6 +573,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "11.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -421,6 +587,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "12.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 84.99
@@ -431,6 +601,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "12.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 110
@@ -441,6 +615,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "05.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -451,6 +629,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "06.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -461,6 +643,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "06.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -471,6 +657,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "07.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -481,6 +671,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "07.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -491,6 +685,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "08.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -501,6 +699,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "08.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -511,6 +713,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "09.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -521,6 +727,12 @@
    "style": "New Balance 530 - Women's",
    "active": true,
    "size": "09.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -531,6 +743,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "10.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 110,
     "salePrice": 54.99
@@ -541,6 +757,10 @@
    "style": "New Balance 530 - Women's",
    "active": false,
    "size": "11.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": null
+   },
    "price": {
     "listPrice": 100,
     "salePrice": 54.99

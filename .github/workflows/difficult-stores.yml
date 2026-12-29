@@ -1,0 +1,40 @@
+name: One time - test the four difficult stores
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: shelf-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: One polite try per page
+        env:
+          FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: node scripts/difficult-stores.mjs
+      - name: Save the result to main
+        run: bash scripts/commit-data.sh "node scripts/save.mjs --others" "Difficult store test"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: difficult-stores-${{ github.run_id }}
+          path: .run/proof/
+          retention-days: 90
+          include-hidden-files: true
+          if-no-files-found: ignore

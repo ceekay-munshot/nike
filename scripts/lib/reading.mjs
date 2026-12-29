@@ -1,11 +1,18 @@
 import { SIZES } from './sizes.mjs';
 
+/**
+ * Raise this number whenever a reader's idea of "in stock" or "price" changes.
+ * Readings made under different rules are never compared, so a rule change cannot look like a restock.
+ * 2 = Foot Locker and Champs sizes must be shippable to the US mainland.
+ */
+export const RULES = 2;
+
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && !v.length)));
 const bySize = (a, b) => Number(a) - Number(b);
 export const isGood = (r) => !!r && ['in_stock', 'sold_out', 'not_listed'].includes(r.status);
 
 /** A reading that did not work, or a clean "this store does not list it". */
-export const plainReading = (shoe, store, status, { url, reason, readAt = new Date().toISOString() } = {}) => clean({ code: shoe.code, store, status, readAt, url, reason });
+export const plainReading = (shoe, store, status, { url, reason, readAt = new Date().toISOString() } = {}) => clean({ code: shoe.code, store, status, readAt, url, reason, rules: RULES });
 
 /**
  * A normal reading.
@@ -32,7 +39,7 @@ export function shelfReading(shoe, store, { url, readAt = new Date().toISOString
     return pairs.length ? Object.fromEntries(pairs) : undefined;
   };
   return {
-    code: shoe.code, store, status: inStock.length ? 'in_stock' : 'sold_out', readAt, url,
+    code: shoe.code, store, status: inStock.length ? 'in_stock' : 'sold_out', readAt, url, rules: RULES,
     price, discount,
     sizesIn: inStock.map((s) => s.size),
     sizesOut: ours.filter((s) => !s.inStock).map((s) => s.size).sort(bySize),

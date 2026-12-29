@@ -32,6 +32,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -45,6 +46,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": null,
     "inventoryAvailableLocations": []
    }
   },
@@ -58,6 +60,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -71,6 +74,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -84,6 +88,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -97,6 +102,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -110,6 +116,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -123,6 +130,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -136,6 +144,9 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ],
     "inventoryAvailableLocations": [
      "0308877",
      "0310543",
@@ -153,6 +164,9 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ],
     "inventoryAvailableLocations": [
      "0308320",
      "0308458"
@@ -169,6 +183,9 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ],
     "inventoryAvailableLocations": [
      "0308839",
      "0307536",
@@ -186,6 +203,9 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ],
     "inventoryAvailableLocations": [
      "0308877",
      "0307536",
@@ -203,6 +223,9 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ],
     "inventoryAvailableLocations": [
      "0308138",
      "0309429",
@@ -220,6 +243,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": null,
     "inventoryAvailableLocations": [
      "0307720"
     ]
@@ -235,6 +259,12 @@
    },
    "inventory": {
     "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ],
     "inventoryAvailableLocations": [
      "0308738",
      "0307283",
@@ -252,6 +282,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   },
@@ -265,6 +296,7 @@
    },
    "inventory": {
     "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": [],
     "inventoryAvailableLocations": []
    }
   }
@@ -275,6 +307,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "06.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -285,6 +321,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "06.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": null
+   },
    "price": {
     "listPrice": 115,
     "salePrice": 99.99
@@ -295,6 +335,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "07.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 115,
     "salePrice": 99.99
@@ -305,6 +349,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "07.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -315,6 +363,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "08.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -325,6 +377,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "08.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -335,6 +391,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "09.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 69.99
@@ -345,6 +405,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "09.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -355,6 +419,12 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "10.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 69.99
@@ -365,6 +435,12 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "10.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 69.99
@@ -375,6 +451,12 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "11.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 69.99
@@ -385,6 +467,12 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "11.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 69.99
@@ -395,6 +483,12 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "12.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 69.99
@@ -405,6 +499,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "12.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": null
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -415,6 +513,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "13.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 69.99
@@ -425,6 +532,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "14.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -435,6 +546,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "15.0",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 99.99
@@ -445,6 +560,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "07.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -455,6 +579,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "08.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -465,6 +598,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "08.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -475,6 +617,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "09.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -485,6 +636,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "09.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -495,6 +655,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "10.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -505,6 +674,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "10.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -515,6 +693,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "11.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -525,6 +712,13 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "11.5",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -535,6 +729,13 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "12.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -545,6 +746,10 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": false,
    "size": "12.5",
+   "inventory": {
+    "inventoryAvailableForShip": false,
+    "inventoryAvailableRegions": []
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -555,6 +760,13 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "13.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "PR",
+     "USMainland"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120
@@ -565,6 +777,15 @@
    "style": "Nike Dunk Low Retro - Men's",
    "active": true,
    "size": "14.0",
+   "inventory": {
+    "inventoryAvailableForShip": true,
+    "inventoryAvailableRegions": [
+     "USMainland",
+     "PR",
+     "VI",
+     "GU"
+    ]
+   },
    "price": {
     "listPrice": 120,
     "salePrice": 120

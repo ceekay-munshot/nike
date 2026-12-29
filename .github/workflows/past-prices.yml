@@ -1,0 +1,29 @@
+name: One time - old saved copies
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: shelf-data
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  past:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Look for old copies (at most 60 slow requests)
+        run: node scripts/past-prices.mjs
+      - name: Save the result to main
+        run: bash scripts/commit-data.sh "node scripts/save.mjs --past" "Old saved copies"

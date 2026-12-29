@@ -1,19 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseProduct, parseVariants, parseCategory, readState } from '../scripts/lib/footlocker-page.mjs';
+import { parseProduct, parseVariants, parseCategory, readState, readButtons, checkButtons } from '../scripts/lib/footlocker-page.mjs';
 import { rankList } from '../scripts/lib/rankings.mjs';
 import { fixture, shoe, copy, footLockerPage } from './helpers.mjs';
 
 const read = (data, code, store = 'footlocker') => parseProduct(readState(footLockerPage({ status: '@api/SUCCEEDED', data })), shoe(code), store, 'u').reading;
 
-test('Foot Locker: Panda Dunk matches what was seen by hand on 29 Dec (69.99, sizes 10-12 only)', () => {
-  const r = read(fixture('footlocker-panda-dunk.json'), 'DD1391-100');
-  assert.equal(r.status, 'in_stock');
-  assert.equal(r.price, 69.99);
-  assert.equal(r.discount, 0.4168);
-  assert.deepEqual(r.sizesIn, ['10', '10.5', '11', '11.5', '12']);
-  assert.deepEqual(r.sizesOut, ['8', '8.5', '9', '9.5']);
+test('Trap: sizes that only ship to Puerto Rico are sold out for a US shopper, as the website itself shows', () => {
+  const d = fixture('footlocker-panda-dunk.json');
+  const ten = d.sizes.find((s) => s.size === '10.0');
+  assert.ok(ten.active && ten.inventory.inventoryAvailableForShip, 'the raw data claims size 10 is available');
+  assert.deepEqual(ten.inventory.inventoryAvailableRegions, ['PR']);
+  const r = read(d, 'DD1391-100');
+  assert.equal(r.status, 'sold_out');
+  assert.equal(r.price, null);
+  assert.deepEqual(r.sizesOnlyOutsideMainland, ['10', '10.5', '11', '11.5', '12']);
+  assert.deepEqual([r.otherSizesIn, r.otherSizesPrice], [['13'], 69.99]);
   assert.equal(r.noCouponsAllowed, true);
+});
+test('Our stock agrees with the "Sold Out" labels on the size buttons; a difference is flagged', () => {
+  const d = fixture('footlocker-panda-dunk.json');
+  const buttons = readButtons(fixture('footlocker-panda-buttons.html'));
+  assert.equal(buttons.size, 17);
+  assert.equal(checkButtons(d.sizes, buttons), 'matches');
+  buttons.set(10, true);
+  assert.equal(checkButtons(d.sizes, buttons), 'differs: 10');
+  assert.equal(checkButtons(d.sizes, new Map()), 'not_checked');
 });
 test('Champs: Panda Dunk is 109.99 there', () => {
   const r = read(fixture('champs-panda-dunk.json'), 'DD1391-100', 'champs');
@@ -45,7 +57,7 @@ test('A women\'s size without a men\'s label is left out, not guessed', () => {
   assert.equal(read(d, 'MR530SG').status, 'error');
 });
 test('Number of shops holding a size is counted', () => {
-  assert.equal(read(fixture('footlocker-panda-dunk.json'), 'DD1391-100').shopsHolding['10'], 3);
+  assert.equal(read(fixture('champs-panda-dunk.json'), 'DD1391-100', 'champs').shopsHolding['10'], 3); // the sample is cut to 3 shops
 });
 test('The page must carry our exact style code', () => {
   const r = read(fixture('footlocker-panda-dunk.json'), 'IM4415-201');
@@ -67,8 +79,9 @@ test('Family colours: only live sizes and live prices count', () => {
   const panda = parseVariants(d).find((v) => v.code === 'D1391100');
   assert.deepEqual([panda.price, panda.original], [69.99, 120]);
   const off = copy(d);
-  for (const v of off.styleVariants) if (v.sku === 'D1391100') v.active = false;
-  assert.equal(parseVariants(off).some((v) => v.code === 'D1391100'), false);
+  for (const v of off.styleVariants) if (v.sku === 'D1391100') v.inventory.inventoryAvailableRegions = ['PR'];
+  const gone = parseVariants(off).find((v) => v.code === 'D1391100');
+  assert.deepEqual([gone.inStock, gone.price], [0, null]);
 });
 test('Best-seller page: position is the first appearance; absent is null, never zero', () => {
   const list = parseCategory({ search: fixture('footlocker-best.json') });

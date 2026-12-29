@@ -23,16 +23,19 @@ export function followShoe(shoe, store, days) {
   let missingDays = [];
   let disappearedOn = null;
   let firstListed = null;
+  let rules = null;
   const add = (type, date, r, more) => events.push({ id: `${r.readAt}|${store}|${shoe.code}|${type}${more.scope ? `|${more.scope}` : ''}`, date, at: r.readAt, type, store, code: shoe.code, family: shoe.family, name: shoe.name, ...more, url: r.url });
   for (const day of days) {
     const key = `${shoe.code}|${store}`;
     const latest = day.readings[key];
     for (const r of [...(day.earlierToday?.[key] || []), latest].filter(isGood)) {
+      if (rules !== null && (r.rules || 1) !== rules) { sizeState.clear(); lastShelf = null; lastPrice = null; }
+      rules = r.rules || 1;
       if (r.status === 'not_listed') {
         if (wasListed && missingDays.at(-1) !== day.date) missingDays.push(day.date);
         if (missingDays.length === 3 && !disappearedOn) {
           disappearedOn = day.date;
-          add('disappeared', day.date, r, { lastSeen: lastShelf.date, note: 'Not listed on 3 good runs in a row.' });
+          add('disappeared', day.date, r, { lastSeen: lastShelf?.date, note: 'Not listed on 3 good runs in a row.' });
         }
         lastGood = { date: day.date, reading: r };
         continue;

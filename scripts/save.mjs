@@ -9,7 +9,14 @@ import { ROOT, DATA, readAllDays, readJson, writeData } from './lib/files.mjs';
 import { RUN_DIR } from './lib/proof.mjs';
 import { familiesAt } from './lib/families-at.mjs';
 
-const run = process.argv.includes('--rebuild') ? null : readJson(path.join(RUN_DIR, 'results.json'));
+// --past and --others put the result of a one-time job in place instead of a daily run.
+const oneTime = { '--past': 'past-prices.json', '--others': 'difficult-stores.json' };
+const job = Object.keys(oneTime).find((k) => process.argv.includes(k));
+if (job) {
+  fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, 'data', oneTime[job]), `${JSON.stringify(readJson(path.join(RUN_DIR, oneTime[job])), null, 1)}\n`);
+}
+const run = job || process.argv.includes('--rebuild') ? null : readJson(path.join(RUN_DIR, 'results.json'));
 const days = readAllDays();
 if (run) {
   const known = new Set(days.filter((d) => d.date < run.date).flatMap((d) => Object.keys(d.titles || {})));
@@ -26,7 +33,7 @@ if (run) {
 const now = run?.finishedAt || days.at(-1)?.runs.at(-1)?.finishedAt || new Date().toISOString();
 const { today, ...files } = buildAll({
   days, now, shoes: CONFIG.shoes, familiesAt,
-  past: readJson(path.join(ROOT, 'data/past-prices.json')), otherStores: readJson(path.join(ROOT, 'data/difficult-stores.json')),
+  past: readJson(path.join(ROOT, 'data/past-prices.json')), otherStores: readJson(path.join(ROOT, 'data/difficult-stores.json')) || { status: 'not_tested', message: "Dick's, JD Sports, Finish Line and Hibbett refused simple visits. The one-time Firecrawl test has not run yet." },
 });
 for (const [name, data] of Object.entries(files)) writeData(name, data);
 if (today) writeData(`days/${today.date}.json`, today);

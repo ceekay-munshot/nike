@@ -109,3 +109,15 @@ test('Dates are US Eastern', () => {
   assert.equal(easternDate('2026-12-30T03:00:00Z'), '2026-12-29');
   assert.equal(easternDate('2026-07-01T04:30:00Z'), '2026-07-01');
 });
+test('Readings made under different rules are never compared, and newer rules replace the same day', () => {
+  const old = day(1, 'in_stock', both);
+  const next = day(2, 'sold_out', none);
+  next.readings[`${C}|dtlr`].rules = 2;
+  assert.deepEqual(types([old, next]), []);
+  const again = reading(C, 'dtlr', 'sold_out', D(1), { ...none, hour: 15 });
+  again.rules = 2;
+  const same = mergeRun(copy(old), run(D(1), [again]));
+  assert.equal(same.readings[`${C}|dtlr`].status, 'sold_out');
+  assert.deepEqual(same.earlierToday, {});
+  assert.deepEqual(types([same]), []);
+});

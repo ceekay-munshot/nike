@@ -10,6 +10,10 @@ function addReading(day, incoming) {
   if (now.readAt === incoming.readAt) return;
   // A failed try never replaces a good reading of the same day.
   if (isGood(now) !== isGood(incoming)) { day.readings[key] = isGood(now) ? now : incoming; return; }
+  // A reading made under older rules is replaced, not kept as "what we saw earlier today".
+  const age = (incoming.rules || 1) - (now.rules || 1);
+  if (age < 0) return;
+  if (age > 0) { day.readings[key] = incoming; delete day.earlierToday[key]; return; }
   const last = later(now, incoming);
   const first = last === now ? incoming : now;
   day.readings[key] = last;

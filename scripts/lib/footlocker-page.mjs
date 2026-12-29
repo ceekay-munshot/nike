@@ -13,8 +13,25 @@ export function mensSize(line, isWomens) {
   return mensSizeFromLabel(line.dualSize) || (isWomens ? null : plainSize(line.size));
 }
 
+/**
+ * Can a normal US shopper buy this size online?
+ * Trap: "active" and "inventoryAvailableForShip" also say yes when a size can only be shipped to
+ * Puerto Rico. The website itself shows those as sold out, so the size must reach the US mainland.
+ */
+export const canBuy = (s) => s.active === true && s.inventory?.inventoryAvailableForShip === true && (s.inventory.inventoryAvailableRegions || []).includes('USMainland');
+
+/** The shopper's view: the size buttons in the page carry "Size: 10.0 - Sold Out" labels. */
+export const readButtons = (html) => new Map([...String(html).matchAll(/aria-label="Size: M?W?([\d.]+)[^"]*?( - Sold Out)?"/g)].map((m) => [Number(m[1]), !m[2]]));
+
+export function checkButtons(sizes, buttons) {
+  const seen = (sizes || []).filter((s) => buttons?.has(Number(s.size)));
+  if (!seen.length) return 'not_checked';
+  const wrong = seen.filter((s) => buttons.get(Number(s.size)) !== canBuy(s)).map((s) => plainSize(s.size));
+  return wrong.length ? `differs: ${wrong.join(', ')}` : 'matches';
+}
+
 /** Reads one shoe out of the page data. Returns { reading, details }. */
-export function parseProduct(state, shoe, store, url) {
+export function parseProduct(state, shoe, store, url, buttons) {
   const box = state?.api?.productDetails?.getDetails;
   if (!box) return { reading: plainReading(shoe, store, 'error', { url, reason: 'The page layout changed: the product data block is missing.' }) };
   const d = box.data;
@@ -26,11 +43,12 @@ export function parseProduct(state, shoe, store, url) {
   if (!codes.includes(shoe.code)) return { reading: plainReading(shoe, store, 'error', { url, reason: `Wrong shoe: the page shows ${codes.join(', ') || 'no style code'} instead of ${shoe.code}.` }) };
   const isWomens = !(d.model?.genders || []).some((g) => /^men/i.test(g));
   const sizes = (d.sizes || []).map((s) => {
-    const live = s.active === true && s.inventory?.inventoryAvailableForShip === true;
+    const live = canBuy(s);
     // Trap: dead sizes keep old prices, so a price is only passed on for a live size.
     return { size: mensSize(s, isWomens), inStock: live, price: live ? s.price?.salePrice : null, shops: live ? (s.inventory.inventoryAvailableLocations || []).length : null };
   }).filter((s) => s.size);
-  const firstLive = (d.sizes || []).find((s) => s.active === true && s.inventory?.inventoryAvailableForShip === true);
+  const firstLive = (d.sizes || []).find(canBuy);
+  const buttonCheck = checkButtons(d.sizes, buttons);
   const reviews = Number(d.reviews?.totalReviews);
   const reading = shelfReading(shoe, store, {
     url, sizes,
@@ -40,21 +58,23 @@ export function parseProduct(state, shoe, store, url) {
       reviews: Number.isFinite(reviews) ? reviews : undefined,
       listedAsWomens: isWomens || undefined,
       image: d.style?.imageUrl?.base,
+      sizesOnlyOutsideMainland: (d.sizes || []).filter((s) => s.active === true && s.inventory?.inventoryAvailableForShip === true && !canBuy(s)).map((s) => mensSize(s, isWomens)).filter(Boolean),
+      buttonCheck, flags: buttonCheck.startsWith('differs') ? ['size_buttons_differ'] : [],
     },
   });
   return { reading, details: d };
 }
 
-/** All colours of the model, from the product page. Only live sizes count, and only their prices. */
+/** All colours of the model, from the product page. A colour with no size to buy stays in the list, without a price. */
 export function parseVariants(details) {
   const byCode = new Map();
   for (const v of details?.styleVariants || []) {
     const it = byCode.get(v.sku) || byCode.set(v.sku, { code: v.sku, title: v.style || details.model?.name || '', who: (details.model?.genders || []).join(' '), price: null, original: null, inStock: 0 }).get(v.sku);
-    if (v.active !== true) continue;
+    if (!canBuy(v)) continue;
     it.inStock = 1;
     if (it.price === null || v.price?.salePrice < it.price) Object.assign(it, { price: v.price?.salePrice ?? null, original: v.price?.listPrice ?? null });
   }
-  return [...byCode.values()].filter((it) => it.inStock);
+  return [...byCode.values()];
 }
 
 /** Products on the first page of a category or best-seller page. */
@@ -67,8 +87,8 @@ export function parseCategory(state) {
   };
 }
 
-const trimSize = (s) => ({ size: s.size, dualSize: s.dualSize, active: s.active, price: { listPrice: s.price?.listPrice, salePrice: s.price?.salePrice }, inventory: { inventoryAvailableForShip: s.inventory?.inventoryAvailableForShip, shops: s.inventory?.inventoryAvailableLocations?.length } });
-export const trimProduct = (d) => d && ({ model: { name: d.model?.name, genders: d.model?.genders }, style: { sku: d.style?.sku, color: d.style?.color, vendorAttributes: d.style?.vendorAttributes, flagsAndRestrictions: d.style?.flagsAndRestrictions }, reviews: d.reviews, sizes: (d.sizes || []).map(trimSize), styleVariants: (d.styleVariants || []).map((v) => ({ sku: v.sku, style: v.style, color: v.color, size: v.size, active: v.active, price: { listPrice: v.price?.listPrice, salePrice: v.price?.salePrice } })) });
+const trimSize = (s) => ({ size: s.size, dualSize: s.dualSize, active: s.active, price: { listPrice: s.price?.listPrice, salePrice: s.price?.salePrice }, inventory: { inventoryAvailableForShip: s.inventory?.inventoryAvailableForShip, inventoryAvailableRegions: s.inventory?.inventoryAvailableRegions, shops: s.inventory?.inventoryAvailableLocations?.length } });
+export const trimProduct = (d) => d && ({ model: { name: d.model?.name, genders: d.model?.genders }, style: { sku: d.style?.sku, color: d.style?.color, vendorAttributes: d.style?.vendorAttributes, flagsAndRestrictions: d.style?.flagsAndRestrictions }, reviews: d.reviews, sizes: (d.sizes || []).map(trimSize), styleVariants: (d.styleVariants || []).map((v) => ({ sku: v.sku, style: v.style, color: v.color, size: v.size, active: v.active, regions: v.inventory?.inventoryAvailableRegions, price: { listPrice: v.price?.listPrice, salePrice: v.price?.salePrice } })) });
 
 /** The whole visit to one of the two stores. */
 export async function readFootLockerStyleStore(store, visitor, job) {
@@ -81,7 +101,7 @@ export async function readFootLockerStyleStore(store, visitor, job) {
     if (res.kind === 'blocked' || res.kind === 'error') return { reading: plainReading(shoe, store.id, res.kind, { url, reason: res.reason }) };
     const state = readState(res.text);
     if (res.kind === 'not_found' && !state) return { reading: plainReading(shoe, store.id, 'not_listed', { url, reason: 'The store has no page for this shoe.' }) };
-    const got = parseProduct(state, shoe, store.id, url);
+    const got = parseProduct(state, shoe, store.id, url, readButtons(res.text));
     saveProof(store.id, shoe.code, trimProduct(got.details) || { status: state?.api?.productDetails?.getDetails?.status, errors: state?.api?.productDetails?.getDetails?.errors });
     return got;
   };
