@@ -1,0 +1,67 @@
+{
+ "updatedAt":"2026-12-29T07:59:04.419Z",
+ "name":"Dick's Sporting Goods",
+ "startedOn":"2026-12-29",
+ "date":"2026-12-29",
+ "note":"Shown separately. Never part of an average or a trend. available = at least one size can be bought online now. Back-order and in-store-only are counted apart. A shoe is filled in only when a photo name on the page carries its exact style code.",
+ "columns":[
+  "date",
+  "family",
+  "status",
+  "listed",
+  "available",
+  "onSale",
+  "saleUnknown",
+  "backOrderOnly",
+  "storeOnly",
+  "stockNotShown"
+ ],
+ "rows":[
+  ["2026-12-29","af1","blocked",null,null,null,null,null,null,null],
+  ["2026-12-29","dunk","ok",1,1,0,0,0,0,0],
+  ["2026-12-29","aj1low","ok",11,10,3,0,1,0,0],
+  ["2026-12-29","p6000","ok",21,14,9,0,3,4,0],
+  ["2026-12-29","v5rnr","ok",15,12,2,0,0,3,0],
+  ["2026-12-29","samba","ok",35,22,10,0,4,3,6],
+  ["2026-12-29","gazelle","ok",14,12,8,0,0,2,0],
+  ["2026-12-29","nb530","ok",14,9,4,0,3,2,0],
+  ["2026-12-29","nb1906r","blocked",null,null,null,null,null,null,null]
+ ],
+ "urls":{
+  "af1":"https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs",
+  "dunk":"https://www.dickssportinggoods.com/p/nike-mens-dunk-low-retro-shoes-26nikmcasuuprdulefwhy/26nikmcasuuprdulefwhy",
+  "aj1low":"https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke",
+  "p6000":"https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns",
+  "v5rnr":"https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns",
+  "samba":"https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhtblkwmns/23adiasmbgwhtblkwmns",
+  "gazelle":"https://www.dickssportinggoods.com/p/adidas-mens-gazelle-indoor-shoes-24adimgzllndrblgmmns/24adimgzllndrblgmmns",
+  "nb530":"https://www.dickssportinggoods.com/p/new-balance-530-shoes-23nwbw530whtgrnxxftw/23nwbw530whtgrnxxftw",
+  "nb1906r":"https://www.dickssportinggoods.com/p/new-balance-1906r-shoes-25newmcasu1906rblcmae/25newmcasu1906rblcmae"
+ },
+ "reasons":{
+  "af1":"The page could not be opened (code 500).",
+  "nb1906r":"The page could not be opened (code 500)."
+ },
+ "readings":{
+  "CW2288-111":{"confirmed":false,"status":"not_read","stale":true},
+  "CW2288-001":{"confirmed":false,"status":"not_read","stale":true},
+  "FJ4146-002":{"confirmed":false,"status":"not_read","stale":true},
+  "DD1391-100":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:18:53.651Z","url":"https://www.dickssportinggoods.com/p/nike-mens-dunk-low-retro-shoes-26nikmcasuuprdulefwhy/26nikmcasuuprdulefwhy"},
+  "IX7260-133":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:18:53.651Z","url":"https://www.dickssportinggoods.com/p/nike-mens-dunk-low-retro-shoes-26nikmcasuuprdulefwhy/26nikmcasuuprdulefwhy"},
+  "IM4415-201":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:18:53.651Z","url":"https://www.dickssportinggoods.com/p/nike-mens-dunk-low-retro-shoes-26nikmcasuuprdulefwhy/26nikmcasuuprdulefwhy"},
+  "553558-047":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:02.463Z","url":"https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke"},
+  "553558-303":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:02.463Z","url":"https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke"},
+  "553558-048":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:02.463Z","url":"https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke"},
+  "CD6404-026":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:11.772Z","url":"https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns"},
+  "CD6404-107":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:11.772Z","url":"https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns"},
+  "CN0149-100":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:11.772Z","url":"https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns"},
+  "HJ5228-001":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:20.657Z","url":"https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns"},
+  "HJ5228-004":{"date":"2026-12-29","colour":"Black/Anth/Grey/Silver","status":"sold_out","price":null,"discount":null,"sizes":"000000000","backOrder":["8","8.5","9","9.5","10","10.5","11","11.5","12"],"storeOnly":[],"readAt":"2026-12-29T08:19:20.657Z","url":"https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns","confirmed":true,"stale":false},
+  "HJ5228-104":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:20.657Z","url":"https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns"},
+  "B75806":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:31.219Z","url":"https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhtblkwmns/23adiasmbgwhtblkwmns"},
+  "B75807":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:31.219Z","url":"https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhtblkwmns/23adiasmbgwhtblkwmns"},
+  "JQ8385":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:41.272Z","url":"https://www.dickssportinggoods.com/p/adidas-mens-gazelle-indoor-shoes-24adimgzllndrblgmmns/24adimgzllndrblgmmns"},
+  "MR530SG":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:49.913Z","url":"https://www.dickssportinggoods.com/p/new-balance-530-shoes-23nwbw530whtgrnxxftw/23nwbw530whtgrnxxftw"},
+  "M1906RER":{"confirmed":false,"status":"not_read","stale":true}
+ }
+}

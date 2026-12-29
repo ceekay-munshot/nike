@@ -1,17 +1,17 @@
 {
-  "about": "Dick's Sporting Goods, read once a day through Firecrawl (approved by the owner). One page per family. Dick's is shown separately and is never part of an average or a trend.",
+  "about": "Dick's Sporting Goods, read once a day through Firecrawl (approved by the owner). One page per family, opened on one of our own shoes where we know its colour name. Dick's is shown separately and is never part of an average or a trend. The two addresses we are least sure of come last, so that a refusal there does not cost us the others.",
   "mostPages": 12,
   "mostCredits": 15,
   "mostRefusals": 2,
   "pages": [
-    { "family": "af1", "url": "https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs" },
-    { "family": "dunk", "url": "https://www.dickssportinggoods.com/p/nike-mens-dunk-low-retro-shoes-26nikmcasuuprdulefwhy/26nikmcasuuprdulefwhy" },
-    { "family": "aj1low", "url": "https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke" },
-    { "family": "p6000", "url": "https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns" },
-    { "family": "v5rnr", "url": "https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns" },
-    { "family": "samba", "url": "https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhtblkwmns/23adiasmbgwhtblkwmns" },
+    { "family": "af1", "opensOn": "CW2288-111", "url": "https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs?color=White%2FWhite" },
+    { "family": "p6000", "opensOn": "CD6404-107", "url": "https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns?color=White%2FBlack%2FSilver" },
+    { "family": "v5rnr", "opensOn": "HJ5228-001", "url": "https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns?color=Black%2FAnthracite" },
+    { "family": "aj1low", "opensOn": "553558-047", "url": "https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke?color=Black%2FSummit+White%2FGorge+Green" },
+    { "family": "samba", "opensOn": "B75806", "url": "https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhtblkwmns/23adiasmbgwhtblkwmns?color=White%2FBlack%2FWhite" },
     { "family": "gazelle", "url": "https://www.dickssportinggoods.com/p/adidas-mens-gazelle-indoor-shoes-24adimgzllndrblgmmns/24adimgzllndrblgmmns" },
     { "family": "nb530", "url": "https://www.dickssportinggoods.com/p/new-balance-530-shoes-23nwbw530whtgrnxxftw/23nwbw530whtgrnxxftw" },
+    { "family": "dunk", "url": "https://www.dickssportinggoods.com/p/nike-mens-dunk-low-shoes-24nikmdnklwrtrvrkmns/24nikmdnklwrtrvrkmns" },
     { "family": "nb1906r", "url": "https://www.dickssportinggoods.com/p/new-balance-1906r-shoes-25newmcasu1906rblcmae/25newmcasu1906rblcmae" }
   ]
 }

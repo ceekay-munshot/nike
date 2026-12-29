@@ -21,5 +21,19 @@
   "message":"Each page was tried once with the basic service. At most 5 credits used.",
   "stores":[{"store":"Dick's Sporting Goods","code":"HJ5228-001","url":"https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns","result":"partly_readable","answerCode":200,"reason":"The page opened. One page holds every colour of the model, and its product data gives a price and a stock word (InStock, BackOrder, InStoreOnly) for each colour and size. Nike's style code is not on this page. So colours would have to be matched by name."},{"store":"JD Sports","code":"HJ5228-001","url":"https://www.jdsports.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001","result":"not_available","answerCode":500,"reason":"Refused. The basic Firecrawl service could not get the page (code 500, \"All scraping engines failed to retrieve content\")."},{"store":"Finish Line","code":"HJ5228-001","url":"https://www.finishline.com/pdp/mens-nike-v5-rnr-casual-shoes/prod2874039/HJ5228/001","result":"not_available","answerCode":500,"reason":"Refused. The basic Firecrawl service could not get the page (code 500, \"All scraping engines failed to retrieve content\")."},{"store":"Hibbett","code":"HJ5228-001","url":"https://www.hibbett.com/nike-v5-rnr-black-anthracite-mens-shoe/A6310.html","result":"not_available","answerCode":500,"reason":"Refused. The basic Firecrawl service could not get the page (code 500, \"All scraping engines failed to retrieve content\")."},{"store":"Dick's Sporting Goods","code":"CW2288-111","url":"https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs?color=White%2FWhite","result":"partly_readable","answerCode":200,"reason":"The page opened. One page holds every colour of the model, and its product data gives a price and a stock word (InStock, BackOrder, InStoreOnly) for each colour and size. Nike's style code is on this page, mainly in the picture names, but not next to the sizes. So colours would have to be matched by name."}],
   "googleShopping":"Not tested: the repository has no SERPAPI_KEY secret."
+ },
+ "dicks":{
+  "name":"Dick's Sporting Goods",
+  "separate":true,
+  "ok":true,
+  "readToday":true,
+  "lastGoodAt":"2026-12-29T08:19:49.913Z",
+  "familiesExpected":9,
+  "familiesReceived":7,
+  "shoesConfirmed":1,
+  "pages":9,
+  "credits":9,
+  "refusals":2,
+  "message":"Dick's Sporting Goods answered for 7 of 9 family pages, and 1 of our 20 shoes could be confirmed by its photo name."
  }
 }
