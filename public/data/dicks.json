@@ -63,5 +63,18 @@
   "JQ8385":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:41.272Z","url":"https://www.dickssportinggoods.com/p/adidas-mens-gazelle-indoor-shoes-24adimgzllndrblgmmns/24adimgzllndrblgmmns"},
   "MR530SG":{"confirmed":false,"status":"not_confirmed","stale":true,"readAt":"2026-12-29T08:19:49.913Z","url":"https://www.dickssportinggoods.com/p/new-balance-530-shoes-23nwbw530whtgrnxxftw/23nwbw530whtgrnxxftw"},
   "M1906RER":{"confirmed":false,"status":"not_read","stale":true}
+ },
+ "topSellers":{
+  "date":"2026-12-29",
+  "status":"ok",
+  "url":"https://www.dickssportinggoods.com/f/mens-casual-athletic-sneakers-4285-202104",
+  "readAt":"2026-12-29T11:27:43.087Z",
+  "sortedBy":"Most Relevant",
+  "shown":48,
+  "total":646,
+  "families":["aj1low"],
+  "shoes":[],
+  "positions":{},
+  "days":[{"date":"2026-12-29","status":"ok","families":["aj1low"]}]
  }
 }

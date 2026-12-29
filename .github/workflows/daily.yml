@@ -3,7 +3,7 @@ name: Daily shelf check
 on:
   schedule:
     - cron: '17 11 * * *' # main run
-    - cron: '43 15 * * *' # catch-up run: only retries what failed
+    - cron: '43 15 * * *' # catch-up run: only retries what failed (Dick's failed pages get one more try here)
   workflow_dispatch:
     inputs:
       mode:
@@ -37,7 +37,7 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 42
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v5
         with:
@@ -56,17 +56,30 @@ jobs:
         run: npm test
       - name: Visit the five stores
         if: inputs.mode != 'report'
-        run: node scripts/collect.mjs --mode=${{ (github.event.schedule == '43 15 * * *' || inputs.mode == 'failed') && 'failed' || 'full' }}
-      - name: Read Dick's (once a day, at most 12 pages and 15 credits)
+        # The morning run and the "full" button read everything. A push and the later run only fill what is missing today.
+        run: node scripts/collect.mjs --mode=${{ (github.event.schedule == '17 11 * * *' || inputs.mode == 'full') && 'full' || 'failed' }}
+      - name: Save the data to main
         if: inputs.mode != 'report'
-        continue-on-error: true # Dick's is an extra. It never costs us the five stores.
+        run: bash scripts/commit-data.sh "node scripts/save.mjs" "Shelf data"
+      # From here on the five stores are safe on main. Everything below is an extra and never costs us the day.
+      - name: Read Dick's (at most 14 pages and 15 credits a day)
+        if: inputs.mode != 'report'
+        continue-on-error: true
         timeout-minutes: 8
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: node scripts/dicks.mjs
-      - name: Save the data to main
+      - name: Read shopper labels, offers, official results and Google
         if: inputs.mode != 'report'
-        run: bash scripts/commit-data.sh "node scripts/save.mjs" "Shelf data"
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: node scripts/outside.mjs
+      - name: Save the extra sources to main
+        if: inputs.mode != 'report'
+        continue-on-error: true
+        run: bash scripts/commit-data.sh "node scripts/save.mjs" "Extra sources"
       - name: Keep the proof for 90 days
         if: always() && inputs.mode != 'report'
         uses: actions/upload-artifact@v6

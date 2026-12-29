@@ -7,8 +7,17 @@ import { SIZES } from './sizes.mjs';
  */
 export const RULES = 2;
 
+/**
+ * Facts that do not touch stock or price: the store's release date and "codes allowed". Raise a store's number when its reader
+ * learns a new one. A catch-up run then adds only these facts to a good reading of today: price, sizes and time stay as they were.
+ */
+export const FACTS = { nike: 2, footlocker: 2, champs: 2, shoepalace: 1, dtlr: 2 };
+export const FACT_FIELDS = ['noCouponsAllowed', 'storeReleaseDate'];
+
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && v !== null && !(Array.isArray(v) && !v.length)));
 const bySize = (a, b) => Number(a) - Number(b);
+export const isShelf = (r) => !!r && ['in_stock', 'sold_out'].includes(r.status);
+export const missesFacts = (r, store) => isShelf(r) && (r.facts || 1) < (FACTS[store] || 1);
 export const isGood = (r) => !!r && ['in_stock', 'sold_out', 'not_listed'].includes(r.status);
 
 /** A reading that did not work, or a clean "this store does not list it". */
@@ -44,6 +53,7 @@ export function shelfReading(shoe, store, { url, readAt = new Date().toISOString
     sizesIn: inStock.map((s) => s.size),
     sizesOut: ours.filter((s) => !s.inStock).map((s) => s.size).sort(bySize),
     ...clean({
+      facts: FACTS[store] > 1 ? FACTS[store] : undefined,
       highestPrice: prices.length > 1 ? prices.at(-1) : undefined,
       stockLevels: pick('level'), shopsHolding: pick('shops'),
       otherSizesIn: others.map((s) => s.size),

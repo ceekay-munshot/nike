@@ -1,19 +1,22 @@
-import { Check, ExternalLink, Minus, X } from 'lucide-react';
-import { bandOf, shelfWords } from '@shared/measure.mjs';
-import type { Dicks, Reading, Shoe } from '../types';
+import { Ban, Check, ExternalLink, HelpCircle, Minus, TicketPercent, X } from 'lucide-react';
+import { CODE_WORDS, bandOf, codeStatus, couponWords, priceWithCode, shelfWords, type CodeStatus } from '@shared/measure.mjs';
+import type { Coupons, Dicks, Reading, Shoe, StoreOffer } from '../types';
 import { BAND, SIZE_IN, SIZE_OUT, STORE } from '../lib/brand';
-import { STATUS, familyOf, familyPhoto, useApp } from '../lib/app';
+import { STATUS, familyOf, familyPhoto, soldAt, useApp } from '../lib/app';
 import { longDate, money, offText, shortDate, soft } from '../lib/format';
 import { Marks, useMark, type Tip } from './charts/Hover';
+import { Badge } from './ui/Card';
 import { Photo } from './ui/Photo';
 
-/** Photo and name of one of our 20 shoes. A click opens its details. */
+/** Marks a shoe that is shown, but in no average, trend or answer. */
+export const ExtraTag = () => <Badge>Extra</Badge>;
+/** Photo and name of one of our shoes. A click opens its details. */
 export function ShoeLabel({ shoe, size = 40, compact = false, note }: { shoe: Shoe; size?: number; compact?: boolean; note?: string }) {
   const { openShoe } = useApp();
   return (
     <button type="button" onClick={() => openShoe(shoe.code)} className={`group flex items-center gap-2 text-left sm:gap-3 ${compact ? 'w-[132px] sm:w-[236px]' : ''}`}>
       <Photo src={shoe.image} name={shoe.name} size={size} />
-      <span className="min-w-0"><span className="block text-text font-semibold text-ink group-hover:text-brand group-hover:underline">{shoe.name}</span><span className="block text-label text-grey">{soft(shoe.colour || shoe.code)}</span>{note && <span className="block text-label text-grey">{note}</span>}</span>
+      <span className="min-w-0"><span className="block text-text font-semibold text-ink group-hover:text-brand group-hover:underline">{shoe.name}</span><span className="block text-label text-grey">{soft(shoe.colour || shoe.code)}</span>{shoe.extra && <span className="mt-0.5 inline-flex"><ExtraTag /></span>}{note && <span className="block text-label text-grey">{note}</span>}</span>
     </button>
   );
 }
@@ -31,7 +34,7 @@ export function FamilyLabel({ id, size = 40, line, compact = false }: { id: stri
 export const priceTip = (shoe: Shoe, store: string, r: Reading | undefined, date: string, color: string): Tip => {
   const base = { title: shoe.name, color, photo: shoe.image, store: `${STORE[store].name} · ${shoe.colour || shoe.code}`, date: longDate(date) };
   if (!r) return { ...base, value: 'No reading' };
-  if (r.status === 'in_stock') return { ...base, value: `${money(r.price)} · ${offText(r.discount)}`, rows: [{ label: 'Our original price', value: money(shoe.originalPrice) }, { label: 'Sizes in stock', value: `${r.sizesIn?.length ?? 0} of 9` }], meaning: strange(r) ? 'Unusual price. We check it by hand.' : r.coupon ? `The store also shows a coupon (${r.coupon.replace(/^\w+_/, '')}). We never take it off the price.` : shelfWords({ status: r.status, sizes: r.sizes, discount: r.discount }) };
+  if (r.status === 'in_stock') return { ...base, value: `${money(r.price)} · ${offText(r.discount)}`, rows: [{ label: 'Our original price', value: money(shoe.originalPrice) }, { label: 'Sizes in stock', value: `${r.sizesIn?.length ?? 0} of 9` }], meaning: strange(r) ? 'Unusual price. We check it by hand.' : r.coupon ? `The store also shows a coupon (${couponWords(r)}). We never take it off the price.` : shelfWords({ status: r.status, sizes: r.sizes, discount: r.discount }) };
   if (r.status === 'sold_out') return { ...base, value: 'Sold out', meaning: r.otherSizesIn?.length ? `None of our 9 sizes can be bought. Other sizes are still there: ${r.otherSizesIn.slice(0, 5).join(', ')}.` : 'None of our 9 sizes can be bought.' };
   if (r.status === 'not_listed') return { ...base, value: 'Not listed', meaning: r.disappearedOn ? `The store stopped listing it (since ${shortDate(r.disappearedOn)}).` : 'The store does not have this shoe.' };
   return { ...base, value: 'Not read today', meaning: r.lastGood ? `Last good reading, ${shortDate(r.lastGood.date)}: ${r.lastGood.status === 'in_stock' ? money(r.lastGood.price) : STATUS[r.lastGood.status]?.toLowerCase()}.` : 'We could not open the page. This does not mean sold out.' };
@@ -71,7 +74,7 @@ export const SIZE_WORD: Record<string, string> = { 1: 'In stock', 0: 'Sold out',
 export function SizesByStore({ shoe, dicks, roomy = false }: { shoe: Shoe; dicks?: Dicks | null; roomy?: boolean }) {
   const { products, latest, date } = useApp();
   const d = dicks?.readings[shoe.code];
-  const rows = products.stores.filter((s) => s.id !== 'nike' || shoe.brand === 'Nike' || shoe.brand === 'Jordan').map((s) => ({ id: s.id, r: latest?.readings[`${shoe.code}|${s.id}`] }));
+  const rows = products.stores.filter((s) => soldAt(s.id, shoe)).map((s) => ({ id: s.id, r: latest?.readings[`${shoe.code}|${s.id}`] }));
   const cells = (store: string, pattern: string, r?: Reading, when = date) => products.sizes.map((size, i) => (
     <SizeCell key={size} small={!roomy} state={pattern[i]} tip={{ title: `${shoe.name}, size ${size}`, color: STORE[store].dark, photo: shoe.image, store: STORE[store].name, value: SIZE_WORD[pattern[i]] ?? 'Unknown', date: longDate(when), meaning: sizeWords(r, store, size) ?? (pattern[i] === '-' ? 'The store does not offer this size.' : undefined) }} />));
   const line = 'grid items-center gap-1 [grid-template-columns:86px_repeat(9,minmax(0,1fr))] sm:[grid-template-columns:110px_repeat(9,minmax(0,1fr))]';
@@ -93,7 +96,7 @@ export function SizesByStore({ shoe, dicks, roomy = false }: { shoe: Shoe; dicks
 export function PricesByStore({ shoe, dicks }: { shoe: Shoe; dicks?: Dicks | null }) {
   const { products, latest, date } = useApp();
   const mark = useMark();
-  const list = products.stores.filter((s) => s.id !== 'nike' || shoe.brand === 'Nike' || shoe.brand === 'Jordan');
+  const list = products.stores.filter((s) => soldAt(s.id, shoe));
   const max = Math.max(shoe.originalPrice, ...list.map((s) => latest?.readings[`${shoe.code}|${s.id}`]?.price ?? 0)) * 1.02;
   const d = dicks?.readings[shoe.code];
   return (
@@ -114,7 +117,7 @@ export function PricesByStore({ shoe, dicks }: { shoe: Shoe; dicks?: Dicks | nul
         );
       })}
       <p className="flex items-center gap-1.5 text-label text-grey"><span className="inline-block h-3.5 w-[2px] rounded bg-ink" />Original price on our list: {money(shoe.originalPrice)}</p>
-      <p className="border-t border-line pt-2 text-label text-grey"><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-[-1px]" style={{ background: STORE.dicks.color }} /><span className="font-medium text-ink">Dick's</span> (shown apart): {dicksWords(d)}</p>
+      <p className="border-t border-line pt-2 text-label text-grey"><span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-sm align-[-1px]" style={{ background: STORE.dicks.color }} /><span className="font-medium text-ink">Dick's</span> (shown apart): {shoe.extra ? 'we do not look for this extra shoe there' : dicksWords(d)}</p>
     </Marks>
   );
 }
@@ -125,4 +128,49 @@ export function dicksWords(d?: { confirmed: boolean; status: string; price?: num
   if (d.status === 'in_stock') return `${money(d.price)}${d.priceInCart ? ', price shown only in the cart' : ''}${how}`;
   if (d.status === 'sold_out') return `${d.backOrder?.length ? `none of our 9 sizes in stock now, ${d.backOrder.length} on back-order` : 'sold out'}${how}`;
   return `stock not shown on their page${how}`;
+}
+
+/** Blue = codes allowed, dark = no codes, dashed = the store does not say. Neutral on purpose: a code is not good or bad news by itself. */
+export const CODE_LOOK: Record<CodeStatus, { bg: string; ink: string; icon: typeof Ban }> = { yes: { bg: '#dfeafb', ink: '#134a90', icon: TicketPercent }, no: { bg: '#4a566b', ink: '#ffffff', icon: Ban }, unknown: { bg: '#ffffff', ink: '#5b667a', icon: HelpCircle } };
+export const aboutPrice = (n: number) => `about $${Math.round(n)}`;
+export function codeTip(shoe: Shoe, store: string, r: Reading | undefined, offer: StoreOffer | undefined, date: string): Tip {
+  const status = codeStatus(r); const better = priceWithCode(r, offer); const tag = couponWords(r);
+  return {
+    title: shoe.name, color: STORE[store].dark, photo: shoe.image, store: `${STORE[store].name} · ${shoe.colour || shoe.code}`, date: longDate(date),
+    value: status ? CODE_WORDS[status] : !soldAt(store, shoe) ? 'Not sold here' : STATUS[r?.status ?? 'error'] ?? 'Not read today',
+    rows: status && r?.price != null ? [{ label: 'Shelf price today', value: money(r.price) }, ...(better ? [{ label: `With code ${better.code}`, value: aboutPrice(better.price) }] : [])] : undefined,
+    meaning: better ? `Code may work: ${aboutPrice(better.price)}. We never take a code off the price.` : tag ? `The store tags this shoe with: ${tag}.` : status === 'no' ? 'The store leaves this shoe out of its codes.' : status === 'yes' ? "The store does not leave this shoe out. Today's offer may still not fit it." : status === 'unknown' ? 'The store does not say if codes work on this shoe.' : undefined,
+  };
+}
+/** One cell of the coupon table: icon and word, and the price with the code when the store's own rules allow it. */
+export function CodeCell({ shoe, store, r, offer }: { shoe: Shoe; store: string; r?: Reading; offer?: StoreOffer }) {
+  const { date, openShoe } = useApp();
+  const mark = useMark();
+  const status = codeStatus(r), better = priceWithCode(r, offer);
+  const look = status ? CODE_LOOK[status] : null; const Icon = look?.icon;
+  return (
+    <div {...mark(codeTip(shoe, store, r, offer, date), () => openShoe(shoe.code))} className={`flex h-[42px] w-full min-w-[116px] flex-col items-center justify-center rounded-lg px-1.5 transition hover:brightness-95 ${!status || status === 'unknown' ? 'border border-dashed border-faint' : ''}`} style={{ background: look?.bg ?? '#ffffff', color: look?.ink ?? '#5b667a' }}>
+      {status && Icon ? <><span className="inline-flex items-center gap-1 text-label font-semibold"><Icon size={14} strokeWidth={2.4} />{better ? 'Code may work' : { yes: 'Allowed', no: 'No codes', unknown: 'Not shown' }[status]}</span>{better && <span className="tnum text-label">{aboutPrice(better.price)}</span>}</>
+        : <span className="text-label">{!soldAt(store, shoe) ? 'Not sold here' : STATUS[r?.status ?? 'error']}</span>}
+    </div>
+  );
+}
+/** The same facts for one shoe, one line per store. */
+export function CodesByStore({ shoe, coupons }: { shoe: Shoe; coupons?: Coupons | null }) {
+  const { products, latest, date } = useApp();
+  const mark = useMark();
+  return (
+    <Marks label={`Codes for ${shoe.name} by store`} className="space-y-1.5">
+      {products.stores.filter((s) => soldAt(s.id, shoe)).map((s) => {
+        const r = latest?.readings[`${shoe.code}|${s.id}`]; const offer = coupons?.offers[s.id];
+        const status = codeStatus(r), better = priceWithCode(r, offer); const Icon = status ? CODE_LOOK[status].icon : Minus;
+        return (
+          <div key={s.id} {...mark(codeTip(shoe, s.id, r, offer, date))} className="flex items-center gap-2 rounded-md py-1">
+            <span className="flex w-[118px] shrink-0 items-center gap-1.5 text-label font-medium text-ink"><span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: STORE[s.id].color }} />{STORE[s.id].name}</span>
+            <span className="inline-flex min-w-0 items-center gap-1.5 text-text text-slate"><Icon size={15} className="shrink-0 text-grey" />{status ? CODE_WORDS[status] : STATUS[r?.status ?? 'error']}{better && <span className="font-semibold text-ink">Code may work: {aboutPrice(better.price)}</span>}</span>
+          </div>
+        );
+      })}
+    </Marks>
+  );
 }

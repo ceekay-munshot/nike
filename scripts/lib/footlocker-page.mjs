@@ -4,6 +4,7 @@ import { plainSize, mensSizeFromLabel } from './sizes.mjs';
 import { plainReading, shelfReading } from './reading.mjs';
 import { pickFamily, familyResult } from './family-list.mjs';
 import { saveProof } from './proof.mjs';
+import { easternDate } from './dates.mjs';
 import { FAMILY_SOURCES } from '../../config/families.mjs';
 
 export const readState = (html) => jsonAfter(html, 'STATE_FROM_SERVER:');
@@ -30,6 +31,8 @@ export function checkButtons(sizes, buttons) {
   return wrong.length ? `differs: ${wrong.join(', ')}` : 'matches';
 }
 
+const releaseDate = (iso) => (iso && !Number.isNaN(Date.parse(iso)) ? easternDate(iso) : undefined);
+
 /** Reads one shoe out of the page data. Returns { reading, details }. */
 export function parseProduct(state, shoe, store, url, buttons) {
   const box = state?.api?.productDetails?.getDetails;
@@ -55,6 +58,7 @@ export function parseProduct(state, shoe, store, url, buttons) {
     extra: {
       storeListPrice: firstLive?.price?.listPrice, colour: d.style?.color,
       noCouponsAllowed: d.style?.flagsAndRestrictions?.excludedFromDiscount,
+      storeReleaseDate: releaseDate(d.style?.launchAttributes?.launchDate),
       reviews: Number.isFinite(reviews) ? reviews : undefined,
       listedAsWomens: isWomens || undefined,
       image: d.style?.imageUrl?.base,
@@ -88,7 +92,7 @@ export function parseCategory(state) {
 }
 
 const trimSize = (s) => ({ size: s.size, dualSize: s.dualSize, active: s.active, price: { listPrice: s.price?.listPrice, salePrice: s.price?.salePrice }, inventory: { inventoryAvailableForShip: s.inventory?.inventoryAvailableForShip, inventoryAvailableRegions: s.inventory?.inventoryAvailableRegions, shops: s.inventory?.inventoryAvailableLocations?.length } });
-export const trimProduct = (d) => d && ({ model: { name: d.model?.name, genders: d.model?.genders }, style: { sku: d.style?.sku, color: d.style?.color, vendorAttributes: d.style?.vendorAttributes, flagsAndRestrictions: d.style?.flagsAndRestrictions }, reviews: d.reviews, sizes: (d.sizes || []).map(trimSize), styleVariants: (d.styleVariants || []).map((v) => ({ sku: v.sku, style: v.style, color: v.color, size: v.size, active: v.active, regions: v.inventory?.inventoryAvailableRegions, price: { listPrice: v.price?.listPrice, salePrice: v.price?.salePrice } })) });
+export const trimProduct = (d) => d && ({ model: { name: d.model?.name, genders: d.model?.genders }, style: { sku: d.style?.sku, color: d.style?.color, vendorAttributes: d.style?.vendorAttributes, flagsAndRestrictions: d.style?.flagsAndRestrictions, launchAttributes: d.style?.launchAttributes && { launchDate: d.style.launchAttributes.launchDate } }, reviews: d.reviews, sizes: (d.sizes || []).map(trimSize), styleVariants: (d.styleVariants || []).map((v) => ({ sku: v.sku, style: v.style, color: v.color, size: v.size, active: v.active, regions: v.inventory?.inventoryAvailableRegions, price: { listPrice: v.price?.listPrice, salePrice: v.price?.salePrice } })) });
 
 /** The whole visit to one of the two stores. */
 export async function readFootLockerStyleStore(store, visitor, job) {
@@ -107,9 +111,11 @@ export async function readFootLockerStyleStore(store, visitor, job) {
   };
   const sources = FAMILY_SOURCES[store.id];
   const familyShoes = job.allShoes.filter((s) => job.families.includes(s.family));
-  for (const shoe of job.allShoes.filter((s) => job.shoes.includes(s) || familyShoes.includes(s))) {
+  // The extra shoes are only in job.shoes: their pages never add colours to a family count.
+  for (const shoe of [...job.allShoes.filter((s) => job.shoes.includes(s) || familyShoes.includes(s)), ...job.shoes.filter((s) => s.extra)]) {
     const { reading, details } = await visit(shoe);
     if (job.shoes.includes(shoe)) out.readings.push(reading);
+    if (shoe.extra) continue;
     const box = variants.get(shoe.family) || variants.set(shoe.family, { items: [], problem: null }).get(shoe.family);
     if (details) box.items.push(...parseVariants(details));
     else if (reading.status !== 'not_listed') box.problem = reading.reason;

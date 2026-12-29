@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from 'react';
-import { CalendarCheck, Check, LayoutList, MessageSquareText, Percent, RotateCcw, Ruler, Swords, Trophy, X } from 'lucide-react';
+import { CalendarCheck, Check, LayoutList, MessageSquareText, Percent, RotateCcw, Ruler, Swords, Trophy, X, Tag } from 'lucide-react';
 import { LEAST_GOOD_DAYS, WEEKLY_ARROW_DAY, bandOf, dateOfDay, goodDays, weekRow, type Block, type Change, type WeekRow } from '@shared/measure.mjs';
 import { oneDecimal, whenWords } from '@shared/report.mjs';
 import type { Family } from '../../types';
@@ -20,13 +20,14 @@ import { Badge, Card, CardHeader } from '../ui/Card';
 import { Table, type Column } from '../ui/Table';
 import { ARROWS, Mark, MiniArrow, TONES, WrittenBy } from './bits';
 
-const KIND = { sale: Percent, page: Trophy, rivals: Swords, back: RotateCcw, sizes: Ruler };
+const KIND = { sale: Percent, page: Trophy, rivals: Swords, back: RotateCcw, sizes: Ruler, label: Tag };
 const WHY = {
   sale: { good: 'Fewer colours on sale is good news.', bad: 'More colours on sale is not good news.', steady: 'Under 2 points we say steady.', none: 'A number without good or bad: there is no comparison yet, or it is about rivals.' },
   page: { good: 'Higher on the page is good news. It is a place, not a count of sales.', bad: 'Lower on the page is not good news. It is a place, not a count of sales.', steady: 'Under 2 places we say steady. It is a place, not a count of sales.', none: 'A place on a page, not a count of sales.' },
   rivals: { good: 'The change in colours on sale is better than at the rivals.', bad: 'The change in colours on sale is worse than at the rivals.', steady: 'Nike and the rivals moved about the same.', none: '' },
   back: { good: '', bad: '', steady: '', none: 'Sizes that were sold out and can be bought again.' },
   sizes: { good: '', bad: '', steady: '', none: 'Shown, not good or bad: fewer sizes can mean buying or less supply.' },
+  label: { good: '', bad: '', steady: '', none: "Foot Locker's own label on the shoe's page. It is not a sales number, and we cannot check it." },
 };
 
 export function WeekView({ week, print = false }: { week: Block; print?: boolean }) {

@@ -1,0 +1,20 @@
+{
+  "about": "Prices of JD Sports and Finish Line as Google Shopping shows them, and Google Trends, both through SerpApi. Needs the GitHub secret SERPAPI_KEY; without it nothing is asked and the site says Not connected. Their own websites are never opened. To read every day on the 1,000-search plan, change plan to big.",
+  "plan": "small",
+  "plans": {
+    "small": { "everyDays": 7, "mostPerDay": 50, "mostPerWeek": 50, "mostPerMonth": 220 },
+    "big": { "everyDays": 1, "mostPerDay": 32, "mostPerWeek": 230, "mostPerMonth": 1000 }
+  },
+  "trial": { "codes": ["CW2288-111", "DD1391-100", "553558-048", "CD6404-107", "B75806"], "mostSearches": 12, "needSure": 3 },
+  "stores": [
+    { "id": "jdsports", "name": "JD Sports", "host": "jdsports.com" },
+    { "id": "finishline", "name": "Finish Line", "host": "finishline.com" }
+  ],
+  "trends": {
+    "everyDays": 7,
+    "searches": [
+      { "af1": "air force 1", "dunk": "nike dunk", "aj1low": "air jordan 1", "p6000": "nike p-6000", "v5rnr": "nike v5 rnr" },
+      { "af1": "air force 1", "samba": "adidas samba", "gazelle": "adidas gazelle", "nb530": "new balance 530", "nb1906r": "new balance 1906r" }
+    ]
+  }
+}

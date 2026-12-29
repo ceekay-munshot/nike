@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseShopProduct, hasExactCode, couponOf, collectionItem, readShopifyStore } from '../scripts/lib/shopify-store.mjs';
+import { parseShopProduct, hasExactCode, couponOf, collectionItem, readShopifyStore, releaseDateOf } from '../scripts/lib/shopify-store.mjs';
 import { storeById } from '../config/stores.mjs';
 import { fixture, shoe, copy } from './helpers.mjs';
 
@@ -71,4 +71,10 @@ test('Refused is "blocked"; found nowhere is "not_listed"; a broken search is "e
   assert.equal(await status({ kind: 'blocked', reason: 'no' }), 'blocked');
   assert.equal(await status({ kind: 'ok', text: '{"resources":{"results":{"products":[]}}}' }), 'not_listed');
   assert.equal(await status({ kind: 'ok', text: '<html>' }), 'error');
+});
+
+test('DTLR: the release date in its tags is a US Eastern date', () => {
+  const { tags } = fixture('dtlr-extra-royal-search.json');
+  assert.equal(releaseDateOf(tags), '2026-10-10');
+  assert.equal(releaseDateOf(['MEN', 'releasedatetime_']), undefined);
 });

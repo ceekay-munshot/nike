@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseProduct, parseVariants, parseCategory, readState, readButtons, checkButtons } from '../scripts/lib/footlocker-page.mjs';
 import { rankList } from '../scripts/lib/rankings.mjs';
+import { CONFIG } from '../scripts/lib/sizes.mjs';
 import { fixture, shoe, copy, footLockerPage } from './helpers.mjs';
 
 const read = (data, code, store = 'footlocker') => parseProduct(readState(footLockerPage({ status: '@api/SUCCEEDED', data })), shoe(code), store, 'u').reading;
@@ -90,4 +91,11 @@ test('Best-seller page: position is the first appearance; absent is null, never 
   assert.equal(ranks.aj1high.position, null);
   assert.equal(ranks.aj1high.note, 'not on first page');
   assert.equal(parseCategory({ search: { products: [] } }), null);
+});
+
+test('Extra shoe: the exact code is read, with the release date the store shows', () => {
+  const extra = CONFIG.extra.find((s) => s.code === 'IQ5495-005');
+  const d = fixture('footlocker-extra-royal.json');
+  const r = parseProduct(readState(footLockerPage({ status: '@api/SUCCEEDED', data: d })), extra, 'footlocker', 'u').reading;
+  assert.deepEqual([r.status, r.price, r.storeReleaseDate, r.noCouponsAllowed, r.facts], ['in_stock', 185, '2026-10-10', true, 2]);
 });

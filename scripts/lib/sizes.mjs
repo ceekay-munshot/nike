@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 export const CONFIG = JSON.parse(fs.readFileSync(new URL('../../config/shoes.json', import.meta.url), 'utf8'));
 export const SIZES = CONFIG.sizes;
+/** The 20 shoes and the 2 extra ones: everything we read. Only CONFIG.shoes (the 20) counts in numbers. */
+export const ALL_SHOES = [...CONFIG.shoes, ...(CONFIG.extra || [])];
 
 /** "08.0" -> "8", "10.5" -> "10.5". Anything that is not a plain number (kids' "7C") -> null. */
 export function plainSize(text) {

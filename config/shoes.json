@@ -1,5 +1,5 @@
 {
-  "about": "The 20 shoes we follow. This is the only place the list lives. Never swap a shoe: if one disappears, leave it here and the data will mark it.",
+  "about": "The 20 shoes we follow, and 2 extra ones in their own list. This is the only place the list lives. Never swap a shoe: if one disappears, leave it here and the data will mark it. The extra shoes are read and shown like the others, but they are never counted in a group, a trend, an answer or the expected readings.",
   "sizes": ["8", "8.5", "9", "9.5", "10", "10.5", "11", "11.5", "12"],
   "shoes": [
     {"code":"CW2288-111","name":"Air Force 1 '07","brand":"Nike","family":"af1","group":"Established","originalPrice":115,"footLockerSku":"W2288111","checkNikeCom":true},
@@ -22,5 +22,9 @@
     {"code":"JQ8385","name":"adidas Gazelle Indoor","brand":"adidas","family":"gazelle","group":"Rivals","originalPrice":120,"footLockerSku":"JQ8385","checkNikeCom":false},
     {"code":"MR530SG","name":"New Balance 530","brand":"New Balance","family":"nb530","group":"Rivals","originalPrice":110,"footLockerSku":"MR530SG","checkNikeCom":false,"note":"Foot Locker and Champs list this as a women's shoe. We convert to men's sizes."},
     {"code":"M1906RER","name":"New Balance 1906R","brand":"New Balance","family":"nb1906r","group":"Rivals","originalPrice":155,"footLockerSku":"M1906RER","checkNikeCom":false}
+  ],
+  "extra": [
+    {"code":"IQ5495-005","name":"Air Jordan 1 High 'Royal'","brand":"Nike","family":"aj1high","group":"Established","originalPrice":185,"footLockerSku":"Q5495005","checkNikeCom":true,"extra":true},
+    {"code":"IH4363-100","name":"Air Jordan 1 High 'Sail'","brand":"Nike","family":"aj1high","group":"Established","originalPrice":185,"footLockerSku":"H4363100","checkNikeCom":true,"extra":true,"note":"Not found on Nike.com when it was added."}
   ]
 }

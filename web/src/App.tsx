@@ -1,7 +1,7 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { CloudOff, FileText, Home, Percent, Ruler, Search, Swords, Trophy, Wrench } from 'lucide-react';
 import { allDays, dayNumber, firstDay } from '@shared/measure.mjs';
-import { AppContext, type App as AppData } from './lib/app';
+import { AppContext, shoeOf, type App as AppData } from './lib/app';
 import type { Calc } from './lib/calc';
 import { useFiles } from './lib/data';
 import { useRoute } from './lib/state';
@@ -45,7 +45,7 @@ export function App() {
   const app = useMemo<AppData | null>(() => (products?.shoes && products.families && date ? { products, latest, health, start, date, day: dayNumber(start, date), days: allDays(start, date), openShoe, openFamily, openCalc: setCalc, go } : null), [products, latest, health, start, date, openShoe, openFamily, go]);
   useEffect(() => { document.title = `${tab.label} · Nike Shelf Tracker`; }, [tab.label]);
   const Page = tab.page;
-  const shoe = app && panel?.kind === 'shoe' ? app.products.shoes.find((s) => s.code === panel.id) : undefined;
+  const shoe = app && panel?.kind === 'shoe' ? shoeOf(app.products, panel.id) : undefined;
   return (
     <HoverProvider>
       <Header updated={latest?.updatedAt ?? health?.updatedAt} day={app?.day ?? 0} health={health} date={date} onHealth={() => app && setPanel({ kind: 'health' })} />

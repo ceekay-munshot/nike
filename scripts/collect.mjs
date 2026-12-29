@@ -1,16 +1,16 @@
 // Visits the five stores side by side and writes what it saw to .run/results.json.
 // It never touches /public/data: scripts/save.mjs does that.
 //   --mode=full     read everything
-//   --mode=failed   read only what is missing or failed today
+//   --mode=failed   read only what is missing or failed today (and new facts for good readings, see FACTS in lib/reading.mjs)
 //   --stores=a,b    only these stores
 import fs from 'node:fs';
-import { CONFIG } from './lib/sizes.mjs';
+import { ALL_SHOES, CONFIG } from './lib/sizes.mjs';
 import { STORES } from '../config/stores.mjs';
 import { FAMILIES } from '../config/families.mjs';
 import { familiesAt } from './lib/families-at.mjs';
 import { easternDate } from './lib/dates.mjs';
 import { Visitor } from './lib/visit.mjs';
-import { isGood, plainReading } from './lib/reading.mjs';
+import { isGood, missesFacts, plainReading } from './lib/reading.mjs';
 import { RUN_DIR } from './lib/proof.mjs';
 import { readDay } from './lib/files.mjs';
 
@@ -25,7 +25,7 @@ const jobFor = (store) => {
   const all = mode === 'full';
   return {
     allShoes: CONFIG.shoes, familyList: FAMILIES, handles: handles[store] || {},
-    shoes: CONFIG.shoes.filter((s) => all || !isGood(today?.readings?.[`${s.code}|${store}`])),
+    shoes: ALL_SHOES.filter((s) => { const r = today?.readings?.[`${s.code}|${store}`]; return all || !isGood(r) || missesFacts(r, store); }),
     families: familiesAt(store).filter((f) => all || today?.families?.[`${f}|${store}`]?.status !== 'ok'),
     rankings: ['nike', 'footlocker'].includes(store) && (all || today?.rankings?.[store]?.status !== 'ok'),
   };

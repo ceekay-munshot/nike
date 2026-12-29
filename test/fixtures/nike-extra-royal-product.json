@@ -1,0 +1,35 @@
+{
+ "styleColor": "IQ5495-005",
+ "genders": [
+  "MEN",
+  "UNISEX"
+ ],
+ "colorDescription": "Black/White/Game Royal",
+ "prices": {
+  "currency": "USD",
+  "currentPrice": 185,
+  "initialPrice": 185
+ },
+ "availabilityDate": "2026-10-10T14:33:00.000Z",
+ "featuredAttributes": [],
+ "statusModifier": "BUYABLE_BUY",
+ "productInfo": {
+  "title": "Air Jordan 1 High OG \"Royal\""
+ },
+ "pdpUrl": {
+  "url": "https://www.nike.com/t/air-jordan-1-high-og-royal-mens-shoes-FO6hGtmD/IQ5495-005"
+ },
+ "sizes": [
+  {
+   "label": "7",
+   "localizedLabel": "M 7 / W 8.5",
+   "status": "ACTIVE"
+  },
+  {
+   "label": "7.5",
+   "localizedLabel": "M 7.5 / W 9",
+   "status": "ACTIVE"
+  }
+ ],
+ "isPromoExclusion": false
+}

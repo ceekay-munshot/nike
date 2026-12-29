@@ -20,16 +20,18 @@ import { Badge, Card, CardHeader } from '../ui/Card';
 import { ScrollBox } from '../ui/ScrollBox';
 import { Table, type Column } from '../ui/Table';
 import { Mark, MiniArrow } from './bits';
+import { OutsideChecks } from './Checks';
 
 const LIGHT = { good: { bg: '#bdeccd', ink: '#0b4a22', word: 'read well' }, part: { bg: '#ffe08a', ink: '#5a3d00', word: 'partly read' }, bad: { bg: '#c9302c', ink: '#ffffff', word: 'under 80%' } };
 const LEVELS = [{ label: '95% or more', color: LIGHT.good.bg }, { label: '80 to 94%', color: LIGHT.part.bg }, { label: 'Under 80%', color: LIGHT.bad.bg }];
 
-export function TrustView({ month, print = false }: { month: Block; print?: boolean }) {
+export function TrustView({ month, print = false, filter }: { month: Block; print?: boolean; filter?: ReactNode }) {
   return (
     <div className="space-y-4">
-      <p className="flex items-center justify-center gap-2 rounded-xl bg-[#dfeafb] px-4 py-2.5 text-center text-text font-semibold text-[#134a90]"><Info size={16} className="shrink-0" />We track prices and sizes, not sales.</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-stretch">{filter}<p className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#dfeafb] px-4 py-1.5 text-center text-text font-semibold text-[#134a90]"><Info size={16} className="shrink-0" />We track prices and sizes, not sales.</p></div>
       <ReadGrid month={month} print={print} />
       <AgreeTable print={print} />
+      {!print && <OutsideChecks />}
     </div>
   );
 }
@@ -43,7 +45,7 @@ function ReadGrid({ month, print }: { month: Block; print: boolean }) {
   const shares = useMemo(() => readingShares({ products, history: files.history, days: days.filter((d) => d <= date) }), [products, files, days, date]);
   return (
     <Card>
-      <CardHeader icon={CalendarCheck} title="Did we read every store?" line={`Share of our readings that worked, ${span(month.from, month.last)}`} right={<Legend items={LEVELS} />} />
+      <CardHeader icon={CalendarCheck} title="Did we read every store?" line={`Percent of our readings that worked, ${span(month.from, month.last)}${health?.dicks ? ". Dick's is a separate extra" : ''}`} right={<Legend items={LEVELS} />} />
       <Marks label="Readings per store and day">
         <ScrollBox newestFirst={phone} className="pb-1">
           <table className="border-separate border-spacing-[3px] text-label" style={{ width: phone ? undefined : '100%', tableLayout: phone ? undefined : 'fixed', minWidth: phone ? undefined : 920 }} aria-label="Readings per store and day">
@@ -54,9 +56,9 @@ function ReadGrid({ month, print }: { month: Block; print: boolean }) {
                   <th scope="row" className="sticky left-0 z-10 w-[128px] bg-white pr-2 text-left font-medium text-ink"><span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: STORE[s.store].color }} />{STORE[s.store].name}</span></th>
                   {days.map((d) => {
                     const x = s.days.find((y) => y.date === d);
-                    if (!x) return <td key={d} className="p-0"><span className="block h-8 rounded-md border border-dashed border-faint" /></td>;
+                    if (!x) return <td key={d} className="p-0"><span className="block h-7 rounded-md border border-dashed border-faint" /></td>;
                     const l = LIGHT[shareTone(x.share)]; const n = Math.round(x.share * 100);
-                    return <td key={d} className="p-0"><span {...mark({ title: `${STORE[s.store].name}: ${l.word}`, color: STORE[s.store].dark, value: `${n}% of readings worked`, date: longDate(d), rows: [{ label: 'Readings that worked', value: `${x.good} of ${s.expected}` }], meaning: x.good ? undefined : 'No good reading that day. We leave a gap, we never guess.' })} className="tnum grid h-8 min-w-[30px] place-items-center rounded-md font-semibold" style={{ background: l.bg, color: l.ink }}>{n}</span></td>;
+                    return <td key={d} className="p-0"><span {...mark({ title: `${STORE[s.store].name}: ${l.word}`, color: STORE[s.store].dark, value: `${n}% of readings worked`, date: longDate(d), rows: [{ label: 'Readings that worked', value: `${x.good} of ${s.expected}` }], meaning: x.good ? undefined : 'No good reading that day. We leave a gap, we never guess.' })} className="tnum grid h-7 min-w-[30px] place-items-center rounded-md font-semibold" style={{ background: l.bg, color: l.ink }}>{n}</span></td>;
                   })}
                 </tr>
               ))}
@@ -64,7 +66,6 @@ function ReadGrid({ month, print }: { month: Block; print: boolean }) {
           </table>
         </ScrollBox>
       </Marks>
-      <p className="mt-2 text-label text-grey">Numbers are percent.{health?.dicks ? " Dick's is a separate extra and is not in this grid." : ''}</p>
     </Card>
   );
 }
@@ -88,7 +89,7 @@ function AgreeTable({ print }: { print: boolean }) {
   const beside = (node: ReactNode) => (arrows ? <span className="flex w-[52px] shrink-0 justify-end">{node ?? <span className="text-label text-grey">–</span>}</span> : null);
   const moved = (c: PlaceChange | null) => c && !c.off && <MiniArrow direction={c.direction} good="up" text={c.entered ? 'new' : c.left ? 'left' : String(Math.abs(Math.round(c.places ?? 0)))} />;
   const columns: Column<Row>[] = [
-    { key: 'f', header: 'Shoe family', sort: (x) => x.f.name, render: (x) => <span className="flex items-center gap-3"><span className="h-9 w-1 shrink-0 rounded-full" style={{ background: GROUP[x.f.group].color }} /><FamilyLabel id={x.f.id} compact line={x.f.familyLevelOnly ? 'Not in the group' : undefined} size={36} /></span> },
+    { key: 'f', header: 'Shoe family', sort: (x) => x.f.name, render: (x) => <span className="flex items-center gap-3"><span className="h-9 w-1 shrink-0 rounded-full" style={{ background: GROUP[x.f.group].color }} /><FamilyLabel id={x.f.id} compact line={x.f.familyLevelOnly ? 'Not in the group' : undefined} size={32} /></span> },
     { key: 'sale', header: 'On sale', width: '22%', sort: (x) => x.sale, render: ({ f, s, sale }) => <div className="flex items-center gap-1.5"><div className="min-w-0 flex-1"><CellBar value={sale} color={GROUP[f.group].color} text={pct(sale)} open={() => openCalc(calcFor({ measure: 'sale', scope: { family: f.id }, products, families: files.families, latest, date, start }))} tip={{ ...base(f), value: `${pct(sale)} on sale`, rows: pair(s.sale), meaning: 'Fewer colours on sale is a good sign.' }} /></div>{beside(s.sale && <MiniArrow direction={s.sale.direction} good="down" text={String(Math.abs(Math.round(s.sale.points)))} />)}</div> },
     { key: 'page', header: 'Place on best-seller page', width: '20%', align: 'center', sort: (x) => x.place?.position ?? null, render: ({ f, s, place }) => <div className="flex items-center justify-center gap-1.5"><Mark open={() => openFamily(f.id)} tip={{ ...base(f), store: 'Nike.com best-seller page', value: !place ? 'Not read today' : place.position === null ? 'Not on first page' : `Place ${place.position}`, meaning: s.womens || isWomens(place?.who) ? "The shoe shown there is a women's version. It is shown, but not counted." : s.page ? placeNote(s.page) : 'A place on a page, not a count of sales.' }}>{!place ? <span className="text-label text-grey">Not read today</span> : place.position === null ? <span className="text-label text-grey">Not on first page</span> : <span className="inline-flex flex-col items-center"><span className="tnum rounded-lg bg-[#e9e4fb] px-2.5 py-0.5 text-text font-bold text-[#3c2299]">{place.position}</span>{isWomens(place.who) && <span className="text-label text-grey">women's</span>}</span>}</Mark>{beside(moved(s.page))}</div> },
     { key: 'sizes', header: 'Sizes in stock', width: '22%', sort: (x) => x.sizes, render: ({ f, s, sizes }) => (f.familyLevelOnly ? <span className="text-label text-grey">Sizes not followed</span> : <div className="flex items-center gap-1.5"><div className="min-w-0 flex-1"><CellBar value={sizes} color={GROUP[f.group].color} text={pct(sizes)} open={() => openCalc(calcFor({ measure: 'sizes', scope: { family: f.id }, products, history: files.history, latest, date, start }))} tip={{ ...base(f), value: `${pct(sizes)} of sizes in stock`, rows: pair(s.sizes), meaning: 'Shown, not counted: fewer sizes can mean buying or less supply.' }} /></div>{beside(s.sizes && <MiniArrow direction={s.sizes.direction} text={String(Math.abs(Math.round(s.sizes.points)))} />)}</div>) },

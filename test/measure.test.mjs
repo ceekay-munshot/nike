@@ -180,3 +180,54 @@ test('readings that worked: rivals are not expected at Nike, a missed day is 0%'
   assert.deepEqual(r.map((s) => [s.expected, ...s.days.map((d) => d.share)]), [[1, 1, 0], [2, 0.5, 0]]);
   assert.deepEqual([1, 0.95, 0.9, 0.8, 0.79, 0].map(m.shareTone), ['good', 'good', 'part', 'part', 'bad', 'bad']);
 });
+
+// --- shopper labels and coupons ---
+const labelFile = (rows) => ({ columns: ['date', 'code', 'store', 'status', 'bought', 'cart', 'doubtful'], rows });
+test('labels: "not shown", "not listed" and "not read" stay apart, and none of them is 0', () => {
+  const [a, b, c, d] = m.labelRows(labelFile([[D(1), 'A', 'footlocker', 'ok', 5, null, 1], [D(1), 'B', 'footlocker', 'not_shown', null, null, 0], [D(1), 'C', 'footlocker', 'not_listed', null, null, 0], [D(1), 'D', 'footlocker', 'error', null, null, 0]]));
+  assert.deepEqual([m.labelOn(a, 'bought'), m.labelOn(a, 'cart')], [{ state: 'shown', count: 5, doubtful: true }, { state: 'not_shown', count: null, doubtful: false }]);
+  assert.deepEqual([b, c, d, undefined].map((r) => m.labelOn(r, 'bought').state), ['not_shown', 'not_listed', 'not_read', 'not_read']);
+});
+/** n weeks: shoe A's label rises 20% every week, its discount falls, its place gets better and its sizes stay. */
+function labelWorld(weeks, { shoes = [{ code: 'A', family: 'af1' }], codes = ['A'] } = {}) {
+  const days = Array.from({ length: weeks * 7 }, (_, i) => i + 1), w = (d) => Math.floor((d - 1) / 7);
+  return {
+    start: D(1), date: D(weeks * 7), products: { ...products, shoes },
+    labels: labelFile(days.flatMap((d) => codes.map((c) => [D(d), c, 'footlocker', 'ok', Math.round(100 * 1.2 ** w(d)), 999, 0]))),
+    history: { series: Object.fromEntries(codes.map((c) => [`${c}|footlocker`, days.map((d) => [D(d), 'in_stock', 100, 0.5 - 0.04 * w(d), '111111111'])])) },
+    rankings: { stores: { footlocker: { days: days.map((d) => ({ date: D(d), status: 'ok', positions: { af1: { position: 40 - 3 * w(d), who: "Men's" } } })) } } },
+  };
+}
+test('labels against our signs: week by week, with no conclusion before 8 finished weeks and 20 comparisons', () => {
+  const early = m.labelCheck({ ...labelWorld(1), date: D(3) });
+  assert.deepEqual([early.week, early.ready, early.compared], [1, false, 0]);
+  const seven = m.labelCheck({ ...labelWorld(8), date: D(50) });
+  assert.deepEqual([seven.week, seven.finished, seven.ready], [8, 7, false]);
+  const few = m.labelCheck(labelWorld(8));
+  assert.deepEqual([few.finished, few.compared, few.ready], [8, 7, false]); // 8 weeks, but only 7 comparisons
+  assert.deepEqual(few.signs, { discount: { together: 7, of: 7 }, place: { together: 7, of: 7 }, sizes: { together: 0, of: 7 } });
+  const three = ['A', 'B', 'C'];
+  assert.equal(m.labelCheck(labelWorld(8, { codes: three, shoes: three.map((code) => ({ code, family: 'af1' })) })).ready, true);
+});
+test('labels against our signs: extra shoes, doubtful labels and "added to cart" are never used', () => {
+  const w = labelWorld(3, { codes: ['A', 'EXTRA'] });
+  assert.equal(m.labelCheck(w).compared, 2);
+  w.labels.rows.forEach((r) => { if (r[0] > D(14)) r[6] = 1; });
+  assert.equal(m.labelCheck(w).compared, 1);
+  w.labels.rows.forEach((r) => { r[4] = null; });
+  assert.equal(m.labelCheck(w).compared, 0);
+});
+test('codes: only what the store says', () => {
+  const r = (more) => ({ status: 'in_stock', price: 109.99, storeListPrice: 120, ...more });
+  assert.deepEqual([r({ noCouponsAllowed: true }), r({ noCouponsAllowed: false }), r({}), r({ coupon: { offers: ['60% Off'], codes: ['FLASH60'] } }), { status: 'not_listed' }].map(m.codeStatus), ['no', 'yes', 'unknown', 'yes', null]);
+  const offer = { status: 'ok', offers: [{ words: 'x', code: 'XTRA20', percent: 20, worksOn: 'sale items', conditions: [] }] };
+  near(m.priceWithCode(r({ noCouponsAllowed: false }), offer).price, 87.992);
+  assert.equal(m.priceWithCode(r({ noCouponsAllowed: true }), offer), null, 'left out by the store');
+  assert.equal(m.priceWithCode(r({}), offer), null, 'the store does not say');
+  assert.equal(m.priceWithCode(r({ noCouponsAllowed: false, storeListPrice: 109.99 }), offer), null, 'not a sale item');
+  assert.equal(m.priceWithCode(r({ noCouponsAllowed: false }), { status: 'error' }), null);
+  assert.equal(m.priceWithCode(r({ noCouponsAllowed: false }), { status: 'ok', offers: [{ words: 'up to 60% off', conditions: [] }] }), null, 'no exact percent');
+  const flash = { status: 'ok', offers: [{ code: 'FLASH60', percent: 60, worksOn: 'select styles' }, { code: 'FLASH30', percent: 30, worksOn: 'select styles' }] };
+  near(m.priceWithCode(r({ coupon: { offers: ['30% Off'], codes: ['FLASH30'] } }), flash).price, 76.993);
+  assert.equal(m.priceWithCode(r({ noCouponsAllowed: false }), flash), null, 'select styles, and this shoe has no tag');
+});
