@@ -1,0 +1,52 @@
+{
+ "updatedAt":"2026-12-29T10:30:27.216Z",
+ "date":"2026-12-29",
+ "day":1,
+ "key":"356a0ad4",
+ "by":"ai",
+ "model":"global.anthropic.claude-sonnet-4-6",
+ "writtenAt":"2026-12-29T10:30:27.216Z",
+ "points":[
+  {"fact":"f1","text":"Nike classics has 43% of colours on sale now."},
+  {"fact":"f2","text":"Nike newer stands at 31% of colours on sale."},
+  {"fact":"f3","text":"Rivals stands at 27% of colours on sale."},
+  {"fact":"f5","text":"Nike classics now has 87% of sizes in stock."}
+ ],
+ "lines":{
+  "Established":"First signs on 3 Jan, first answer on 11 Jan.",
+  "Newer":"First signs on 3 Jan, first answer on 11 Jan."
+ },
+ "tried":true,
+ "facts":[
+  {"id":"f1","kind":"sale","tone":"none","group":"Established","value":0.432448,"weekly":false,"direction":null,"words":{"name":"Nike classics","value":"43% of colours on sale","move":null,"when":null}},
+  {"id":"f2","kind":"sale","tone":"none","group":"Newer","value":0.310278,"weekly":false,"direction":null,"words":{"name":"Nike newer","value":"31% of colours on sale","move":null,"when":null}},
+  {"id":"f3","kind":"sale","tone":"none","group":"Rivals","value":0.27015,"weekly":false,"direction":null,"words":{"name":"Rivals","value":"27% of colours on sale","move":null,"when":null}},
+  {"id":"f4","kind":"page","tone":"none","family":"aj1mid","value":5,"weekly":false,"direction":null,"words":{"name":"Air Jordan 1 Mid","value":"place 5 on Nike.com's best-seller page","move":null,"when":null}},
+  {"id":"f5","kind":"sizes","tone":"none","group":"Established","value":0.869285,"weekly":false,"direction":null,"words":{"name":"Nike classics","value":"87% of sizes in stock","move":null,"when":null}},
+  {"id":"f6","kind":"sizes","tone":"none","group":"Newer","value":0.795238,"weekly":false,"direction":null,"words":{"name":"Nike newer","value":"80% of sizes in stock","move":null,"when":null}}
+ ],
+ "answers":{
+  "Established":{"answer":"early","line":"First signs on 3 Jan, first answer on 11 Jan.","signs":{"sale":{"tone":null,"points":null},"rivals":{"tone":null,"points":null},"page":{"tone":null,"up":[],"down":[]}}},
+  "Newer":{"answer":"early","line":"First signs on 3 Jan, first answer on 11 Jan.","signs":{"sale":{"tone":null,"points":null},"rivals":{"tone":null,"points":null},"page":{"tone":null,"up":[],"down":[]}}}
+ },
+ "week":{
+  "number":1,
+  "from":"2026-12-29",
+  "to":"2027-01-04",
+  "finished":false
+ },
+ "month":{
+  "number":1,
+  "from":"2026-12-29",
+  "to":"2027-01-25",
+  "finished":false
+ },
+ "calls":{
+  "date":"2026-12-29",
+  "made":1
+ },
+ "copies":{
+  "weeks":[],
+  "months":[]
+ }
+}
