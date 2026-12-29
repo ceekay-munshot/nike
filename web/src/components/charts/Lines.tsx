@@ -21,7 +21,7 @@ export function Lines({ days, series, min, max, ticks, format, height = 280, ups
   const y = upsideDown ? scale(min, max, top, height - bottom) : scale(min, max, height - bottom, top);
   const n = days.length;
   const few = n <= FEW;
-  const every = pickLabels(n, Math.max(2, Math.min(6, Math.floor((width - left) / 74))));
+  const every = pickLabels(n, Math.max(2, Math.min(6, Math.floor((width - left) / 74))), x(1) - x(0));
   const half = (x(1) - x(0)) / 2;
   // every day is cut into zones, one per dot, so the nearest dot always answers. Dots on the same spot answer together.
   const zones = days.flatMap((_, i) => {
@@ -69,7 +69,7 @@ export function Lines({ days, series, min, max, ticks, format, height = 280, ups
               onPointerEnter={(e) => { setLit(s.id); m.onPointerEnter?.(e); }} onFocus={(e) => { setLit(s.id); m.onFocus?.(e); }} onBlur={(e) => { setLit(null); m.onBlur?.(e); }} />;
           })}
         </svg>
-        {growing && few && n < 8 && <div className="pointer-events-none absolute flex items-center" style={{ left: x(n - 1) + (nameRoom > 12 ? 140 : n === 1 && series.length > 2 ? series.length * 11 + 16 : 26), right: 4, top, bottom }}><span className="rounded-lg bg-soft px-3 py-2 text-label text-slate">{growing}</span></div>}
+        {growing && few && n < 8 && width > 230 && <div className="pointer-events-none absolute flex items-center" style={{ left: x(n - 1) + (nameRoom > 12 ? 140 : n === 1 && series.length > 2 ? series.length * 11 + 16 : 26), right: 4, top, bottom }}><span className="rounded-lg bg-soft px-3 py-2 text-label text-slate">{growing}</span></div>}
       </div>
     </Marks>
   );

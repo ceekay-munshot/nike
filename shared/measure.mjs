@@ -1,5 +1,5 @@
 // Every calculation behind the dashboard, in one plain file. No page code, no visits, no guesses.
-// The dashboard uses it today, and the summaries will use the same file, so they can never disagree.
+// The dashboard and the written summaries use the same file, so they can never disagree.
 //
 // How a number is built:
 //   1. One small value per store and family (share of colours on sale) or per store and shoe (share of our 9 sizes in stock).
@@ -13,6 +13,10 @@ export const LEAST_COLOURS = 3; // a store with fewer available colours is left 
 export const STEADY_POINTS = 2; // under 2 points = steady / about the same
 export const FIRST_ARROW_DAY = 6;
 export const WEEKLY_ARROW_DAY = 14;
+export const WEEK_DAYS = 7;
+export const MONTH_DAYS = 28;
+export const LEAST_GOOD_DAYS = 4; // a week needs 4 good days, else "not enough days"
+export const PLACE_STEP = 2; // 2 places on the best-seller page = moved
 
 const DAY = 86400000;
 const stamp = (date) => Date.parse(`${date}T12:00:00Z`);
@@ -101,31 +105,36 @@ export function lineOf(items, dates) {
 
 const shift = (date, days) => new Date(stamp(date) + days * DAY).toISOString().slice(0, 10);
 const inside = (date, [from, to]) => date >= from && date <= to;
+const tidy = (n) => Math.round(n * 1e6) / 1e6; // so that a true 2 points is never read as 1.9999999
+const directionOf = (n, step) => (Math.abs(n) < step ? 'steady' : n > 0 ? 'up' : 'down');
 
-/**
- * Has it moved? Hidden before day 6. Days 6-13: last 3 days minus first 3 days. From day 14: last 7 days minus the 7 before.
- * Each store is compared only with itself, and needs good readings on most days of both periods. No arrow rather than a guess.
- */
-export function changeOf(items, start, today) {
-  const n = dayNumber(start, today);
-  if (n < FIRST_ARROW_DAY) return null;
-  const weekly = n >= WEEKLY_ARROW_DAY;
-  const length = weekly ? 7 : 3;
-  const later = [shift(today, 1 - length), today];
-  const earlier = weekly ? [shift(today, 1 - 2 * length), shift(today, -length)] : [start, shift(start, length - 1)];
-  const need = weekly ? 4 : 2;
+/** Two periods against each other. Each store is compared only with itself and needs `need` good values in both periods. */
+function compare(items, { earlier, later, need, label }) {
   const average = (item, span) => { const v = [...item.values].filter(([d]) => inside(d, span)).map(([, x]) => x); return v.length >= need ? mean(v) : null; };
   const both = items.map((i) => ({ ...i, before: average(i, earlier), after: average(i, later) })).filter((i) => i.before !== null && i.after !== null);
   if (!both.length) return null;
   const change = nestedMean(both, (i) => i.after - i.before);
-  return {
-    change, points: change * 100,
-    direction: Math.abs(change * 100) < STEADY_POINTS ? 'steady' : change > 0 ? 'up' : 'down',
-    label: weekly ? 'last 7 days against the 7 days before' : 'since we started',
-    before: nestedMean(both, (i) => i.before), after: nestedMean(both, (i) => i.after),
-    earlier, later, used: both.map((i) => i.key),
-  };
+  const points = tidy(change * 100);
+  return { change, points, direction: directionOf(points, STEADY_POINTS), label, before: nestedMean(both, (i) => i.before), after: nestedMean(both, (i) => i.after), earlier, later, used: both.map((i) => i.key) };
 }
+
+/** Which days are compared for an arrow. Hidden before day 6. Days 6-13: last 3 days against the first 3. From day 14: last 7 against the 7 before. */
+function arrowPeriods(start, today) {
+  const n = dayNumber(start, today);
+  if (n < FIRST_ARROW_DAY) return null;
+  if (n < WEEKLY_ARROW_DAY) return { earlier: [start, shift(start, 2)], later: [shift(today, -2), today], need: 2, label: 'since we started' };
+  return { earlier: [shift(today, -13), shift(today, -7)], later: [shift(today, -6), today], need: LEAST_GOOD_DAYS, label: 'last 7 days against the 7 days before' };
+}
+/** The same for "since the start": from day 14 the last 7 days against the first 7 days. */
+function startPeriods(start, today) {
+  if (dayNumber(start, today) < WEEKLY_ARROW_DAY) return arrowPeriods(start, today);
+  return { earlier: [start, shift(start, 6)], later: [shift(today, -6), today], need: LEAST_GOOD_DAYS, label: 'last 7 days against the first 7 days' };
+}
+
+/** Has it moved? No arrow rather than a guess. */
+export const changeOf = (items, start, today) => { const p = arrowPeriods(start, today); return p && compare(items, p); };
+/** Has it moved since the start? This is what the three signs use. */
+export const startChange = (items, start, today) => { const p = startPeriods(start, today); return p && compare(items, p); };
 
 /** Everything a card needs about one number: today's value, the parts behind it, and the change. */
 export function numberFor(input) {
@@ -214,4 +223,204 @@ export const fullPriceChange = (c) => (c ? { ...c, change: -c.change, points: -c
 export function priceAt(history, code, store, date) {
   const row = [...(history?.series?.[`${code}|${store}`] || [])].reverse().find(([d, , price]) => d <= date && price !== null);
   return row ? { date: row[0], price: row[2], discount: row[3] } : null;
+}
+
+// --- weeks and months ---------------------------------------------------------------------------
+
+const block = (start, number, length, date) => {
+  const from = shift(start, (number - 1) * length), to = shift(from, length - 1);
+  const last = date < to ? date : to;
+  return { number, from, to, last, day: daysBetween(from, last) + 1, length, finished: date >= to };
+};
+const blocks = (start, date, length) => Array.from({ length: Math.max(0, Math.ceil(dayNumber(start, date) / length)) }, (_, i) => block(start, i + 1, length, date));
+/** Week 1 = days 1 to 7, week 2 = days 8 to 14, and so on. "finished" = its last day is there; until then we say "so far". */
+export const weeksTo = (start, date) => blocks(start, date, WEEK_DAYS);
+/** Month 1 = days 1 to 28, month 2 = days 29 to 56. */
+export const monthsTo = (start, date) => blocks(start, date, MONTH_DAYS);
+export const dateOfDay = (start, n) => shift(start, n - 1);
+
+const weekSpan = (week) => [week.from, week.last];
+/** A week is compared with the week before from day 14 on: that is the first day with two full weeks. */
+const weekPeriods = (week) => ((week.number - 1) * WEEK_DAYS + week.day < WEEKLY_ARROW_DAY ? null : { earlier: [shift(week.from, -WEEK_DAYS), shift(week.from, -1)], later: weekSpan(week), need: LEAST_GOOD_DAYS, label: 'against the week before' });
+
+/** One number for one week: the average of the week per store (or shoe at a store), then the usual averages. */
+export function weekNumber(input, week) {
+  const items = buildItems(input);
+  const parts = items.map((i) => { const v = [...i.values].filter(([d]) => inside(d, weekSpan(week))).map(([, x]) => x); return { key: i.key, path: i.path, family: i.family, store: i.store, shoe: i.shoe, days: v.length, value: mean(v) }; });
+  const used = parts.filter((p) => p.days >= LEAST_GOOD_DAYS);
+  const periods = weekPeriods(week);
+  return { value: nestedMean(used, (p) => p.value), used, leftOut: parts.filter((p) => p.days < LEAST_GOOD_DAYS), change: periods && compare(items, periods) };
+}
+
+/** The shoe on a best-seller page can be a women's version. We show that place, but it never counts in a sign. */
+export const isWomens = (who) => /women/i.test(who || '');
+
+/**
+ * Average place of a family on the Nike.com best-seller page over some days. It is "on the page" when it was there on more
+ * than half of the days we read the page; the average is over the days it was there. With counted = true, days on which the
+ * place came from a women's listing are left out.
+ */
+export function placeOver(rankings, family, [from, to], need = LEAST_GOOD_DAYS, counted = false) {
+  const read = (rankings?.stores?.nike?.days || []).filter((d) => d.status === 'ok' && inside(d.date, [from, to]) && family in d.positions).map((d) => d.positions[family]).filter((p) => !(counted && p.position !== null && isWomens(p.who)));
+  const on = read.filter((p) => p.position !== null);
+  if (read.length < need) return { days: read.length, daysOn: on.length, onPage: null, place: null, womens: false };
+  const onPage = on.length * 2 > read.length;
+  return { days: read.length, daysOn: on.length, onPage, place: onPage ? mean(on.map((p) => p.position)) : null, womens: onPage && on.filter((p) => isWomens(p.who)).length * 2 > on.length };
+}
+/** Did the family move on the page? Up = 2 places better or more, or it entered the page. null = we cannot tell. */
+export function placeChange(rankings, family, periods) {
+  if (!periods) return null;
+  const { earlier, later, need, label } = periods;
+  const a = placeOver(rankings, family, earlier, need, true), b = placeOver(rankings, family, later, need, true);
+  if (a.onPage === null || b.onPage === null) return null;
+  const both = { before: a.place, after: b.place, earlier, later, label };
+  if (!a.onPage && !b.onPage) return { ...both, places: null, direction: 'steady', off: true };
+  if (!a.onPage) return { ...both, places: null, direction: 'up', entered: true };
+  if (!b.onPage) return { ...both, places: null, direction: 'down', left: true };
+  const places = tidy(a.place - b.place); // a smaller number is a better place
+  return { ...both, places, direction: directionOf(places, PLACE_STEP) };
+}
+
+/** Sizes that were sold out and came back in one week. The comparison uses only shoes at stores read well in both weeks. */
+export function sizesBack({ products, history, events, family }, week) {
+  const items = buildItems({ measure: 'sizes', scope: { family }, products, history });
+  const readIn = (i, span) => [...i.read].filter((d) => inside(d, span)).length >= LEAST_GOOD_DAYS;
+  const count = (span, only) => (events?.events || []).filter((e) => e.type === 'restock' && e.family === family && inside(e.date, span) && (!only || only.has(`${e.code}|${e.store}`))).reduce((n, e) => n + (e.sizes?.length || 0), 0);
+  if (!events || !items.some((i) => readIn(i, weekSpan(week)))) return { value: null, change: null };
+  const p = weekPeriods(week);
+  const same = p && new Set(items.filter((i) => readIn(i, p.earlier) && readIn(i, p.later)).map((i) => `${i.shoe}|${i.store}`));
+  const change = same?.size ? { before: count(p.earlier, same), after: count(p.later, same), label: p.label } : null;
+  if (change) { change.sizes = change.after - change.before; change.direction = directionOf(change.sizes, 2); }
+  return { value: count(weekSpan(week)), change };
+}
+
+/** The five weekly numbers of one family. */
+export function weekRow({ products, families, history, events, rankings }, family, week) {
+  const f = products.families.find((x) => x.id === family);
+  const base = { products, families, history, scope: { family } };
+  const onNike = f.brand === 'Nike' || f.brand === 'Jordan';
+  return {
+    family,
+    sale: weekNumber({ ...base, measure: 'sale' }, week),
+    discount: weekNumber({ ...base, measure: 'discount' }, week),
+    sizes: f.familyLevelOnly ? null : weekNumber({ ...base, measure: 'sizes' }, week),
+    back: f.familyLevelOnly ? null : sizesBack({ products, history, events, family }, week),
+    place: onNike ? { ...placeOver(rankings, family, weekSpan(week)), change: placeChange(rankings, family, weekPeriods(week)) } : null,
+  };
+}
+
+/** How many days of a week had at least one good price reading, and which ones. */
+export function goodDays(families, week) {
+  const read = new Set(familyRows(families).filter((r) => r.status === 'ok' && MAIN_STORES.includes(r.store)).map((r) => r.date));
+  return Array.from({ length: week.length }, (_, i) => { const date = shift(week.from, i); return { date, state: date > week.last ? 'later' : read.has(date) ? 'good' : 'missed' }; });
+}
+
+// --- the three signs and the answer -------------------------------------------------------------
+
+/** Fewer colours on sale is good news. */
+const toneOf = (points) => (Math.abs(points) < STEADY_POINTS ? 'steady' : points < 0 ? 'good' : 'bad');
+export const SIGN_NAMES = { sale: 'On sale', rivals: 'Against rivals', page: 'Best-seller page' };
+
+/**
+ * Three signs for one group, always since the start (days 6-13: "so far", with the 3-day comparison).
+ * Each sign has a tone: good, bad, steady, or null when we cannot read it.
+ */
+export function signsFor({ group, products, families, history, rankings, start, date }) {
+  const change = (measure, g) => startChange(buildItems({ measure, scope: { group: g }, products, families, history }), start, date);
+  const sale = change('sale', group), rivals = change('sale', 'Rivals'), sizes = change('sizes', group);
+  const gap = sale && rivals ? tidy(sale.points - rivals.points) : null;
+  const periods = startPeriods(start, date);
+  const moves = groupFamilies(products, group).map((family) => ({ family, change: placeChange(rankings, family, periods), womens: !!periods && placeOver(rankings, family, periods.later, 1).womens }));
+  const known = moves.filter((m) => m.change);
+  const up = known.filter((m) => m.change.direction === 'up').map((m) => m.family), down = known.filter((m) => m.change.direction === 'down').map((m) => m.family);
+  return {
+    sale: { tone: sale ? toneOf(sale.points) : null, points: sale?.points ?? null, change: sale },
+    rivals: { tone: gap === null ? null : toneOf(gap), points: gap, group: sale, rivals },
+    page: { tone: !known.length ? null : up.length > down.length ? 'good' : down.length > up.length ? 'bad' : 'steady', up, down, moves },
+    sizes: { change: sizes }, // shown, but not a sign: fewer sizes can mean buying or less supply
+    label: periods?.label ?? null,
+  };
+}
+
+export const ANSWERS = { early: 'Too early to say', missing: 'Not enough data', better: 'Getting better', worse: 'Getting worse', mixed: 'Mixed', steady: 'Steady' };
+/** The answer comes from these rules only, never from a written text. */
+export function answerOf(signs, day) {
+  if (day < WEEKLY_ARROW_DAY) return 'early';
+  const tones = [signs.sale.tone, signs.rivals.tone, signs.page.tone].filter(Boolean);
+  const good = tones.filter((t) => t === 'good').length, bad = tones.filter((t) => t === 'bad').length;
+  if (tones.length < 2) return 'missing';
+  if (good && bad) return 'mixed';
+  return good >= 2 ? 'better' : bad >= 2 ? 'worse' : 'steady';
+}
+
+/** One family: do "on sale" and the best-seller page say the same? Sizes in stock are shown beside them, not counted. */
+export function familySigns({ family, products, families, history, rankings, start, date }) {
+  const f = products.families.find((x) => x.id === family);
+  const change = (measure) => startChange(buildItems({ measure, scope: { family }, products, families, history }), start, date);
+  const sale = change('sale'), page = placeChange(rankings, family, startPeriods(start, date));
+  const tones = { sale: sale && toneOf(sale.points), page: page && { up: 'good', down: 'bad', steady: 'steady' }[page.direction] };
+  const result = dayNumber(start, date) < WEEKLY_ARROW_DAY ? 'early' : !tones.sale || !tones.page ? 'missing' : tones.sale === tones.page ? 'agree' : 'mixed';
+  const periods = startPeriods(start, date);
+  return { family, sale, page, sizes: f.familyLevelOnly ? null : change('sizes'), tones, result, womens: !!periods && placeOver(rankings, family, periods.later, 1).womens };
+}
+
+/** Share of our shoe readings that worked, per store and day. A day without any visit is 0%. */
+export function readingShares({ products, history, days, stores = MAIN_STORES }) {
+  return stores.map((store) => {
+    const shoes = products.shoes.filter((s) => store !== 'nike' || s.brand === 'Nike' || s.brand === 'Jordan'); // Nike does not sell the rivals
+    const good = new Map();
+    for (const s of shoes) for (const [date, status] of history?.series?.[`${s.code}|${store}`] || []) if (isShelf(status) || status === 'not_listed') good.set(date, (good.get(date) || 0) + 1);
+    return { store, expected: shoes.length, days: days.map((date) => ({ date, good: good.get(date) || 0, share: (good.get(date) || 0) / shoes.length })) };
+  });
+}
+export const LEAST_SHARE = 0.8; // under this the daily run fails and an email goes out
+export const shareTone = (share) => (share >= 0.95 ? 'good' : share >= LEAST_SHARE ? 'part' : 'bad');
+
+/** Day 1 is the first day any of our shoes was listed at any store. */
+export const firstDay = (products, latest) => (products?.shoes || []).flatMap((s) => Object.values(s.stores || {}).map((x) => x.firstListed)).filter(Boolean).sort()[0] ?? latest?.date ?? '';
+
+// --- the facts behind the written points --------------------------------------------------------
+
+/**
+ * Everything the "What changed?" points may talk about, most important first. Only numbers and our own family ids.
+ * A value is the week's average, or today's number while the week has fewer than 4 good days.
+ * A change is against the week before; without two weeks it is the same comparison as the arrows on the other tabs.
+ */
+export function reportFacts({ products, families, history, rankings, events, start, date }) {
+  const week = weeksTo(start, date).at(-1);
+  const base = { products, families, history };
+  const facts = [];
+  const put = (f) => facts.push({ id: `f${facts.length + 1}`, ...f });
+  const number = (measure, scope) => {
+    const w = weekNumber({ ...base, measure, scope }, week), d = numberFor({ ...base, measure, scope, date, start });
+    return { value: w.value ?? d.value, weekly: w.value !== null, change: w.change ?? d.change };
+  };
+  const groups = Object.fromEntries(GROUPS.map((g) => [g, number('sale', { group: g })]));
+  for (const g of GROUPS) if (groups[g].value !== null) put({ kind: 'sale', group: g, ...groups[g], tone: g === 'Rivals' || !groups[g].change ? 'none' : toneOf(groups[g].change.points) });
+
+  // best-seller page: the family that moved most, else the one with the best place
+  const nike = products.families.filter((f) => f.brand === 'Nike' || f.brand === 'Jordan');
+  const pages = nike.map((f) => {
+    const w = placeOver(rankings, f.id, weekSpan(week)), today = placeOver(rankings, f.id, [date, date], 1);
+    const p = w.onPage === null ? today : w;
+    return { family: f.id, value: p.place, weekly: w.onPage !== null, read: p.onPage !== null, womens: p.womens, change: placeChange(rankings, f.id, weekPeriods(week)) ?? placeChange(rankings, f.id, arrowPeriods(start, date)) };
+  }).filter((p) => p.read && !p.womens);
+  const size = (p) => (p.change.places === null ? 100 : Math.abs(p.change.places));
+  const moved = pages.filter((p) => p.change && p.change.direction !== 'steady').sort((a, b) => size(b) - size(a))[0];
+  const page = moved ?? pages.filter((p) => p.value !== null).sort((a, b) => a.value - b.value)[0];
+  if (page) put({ kind: 'page', family: page.family, value: page.value, weekly: page.weekly, change: page.change, tone: { up: 'good', down: 'bad' }[page.change?.direction] ?? (page.change ? 'steady' : 'none') });
+
+  // the family whose share on sale moved most
+  const counted = nike.filter((f) => !f.familyLevelOnly);
+  const mover = counted.map((f) => ({ family: f.id, ...number('sale', { family: f.id }) })).filter((f) => f.change && f.change.direction !== 'steady').sort((a, b) => Math.abs(b.change.points) - Math.abs(a.change.points))[0];
+  if (mover) put({ kind: 'sale', ...mover, tone: toneOf(mover.change.points) });
+
+  for (const g of ['Established', 'Newer']) {
+    const a = groups[g].change, b = groups.Rivals.change;
+    if (a && b && a.label === b.label) { const gap = tidy(a.points - b.points); put({ kind: 'rivals', group: g, value: gap, weekly: groups[g].weekly, change: null, tone: toneOf(gap) }); }
+  }
+  const back = counted.map((f) => sizesBack({ products, history, events, family: f.id }, week).value).filter((v) => v !== null);
+  if (back.length) put({ kind: 'back', value: back.reduce((a, b) => a + b, 0), weekly: true, change: null, tone: 'none' });
+  for (const g of ['Established', 'Newer']) { const n = number('sizes', { group: g }); if (n.value !== null) put({ kind: 'sizes', group: g, ...n, tone: 'none' }); }
+  return { week, day: dayNumber(start, date), facts };
 }

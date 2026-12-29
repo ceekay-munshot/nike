@@ -9,6 +9,7 @@ import { calcFor } from '../lib/calc';
 import { isWomens, longDate, pct } from '../lib/format';
 import { CalcButton } from '../components/CalcSheet';
 import { ChangeArrow } from '../components/Change';
+import { FamilyRows } from '../components/FamilyRows';
 import { FamilyLabel } from '../components/Shoe';
 import { CellBar, SplitBar } from '../components/charts/Bars';
 import { Legend } from '../components/charts/ChartBase';
@@ -68,15 +69,15 @@ export default function BigPicture() {
       <div className="grid gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
         <Card>
           <CardHeader icon={Scale} title="How much sells at full price?" line="Share of colours, average of our main stores" />
-          <Marks label="Full price and on sale by group" className="flex flex-1 flex-col justify-between gap-5 md:flex-row md:gap-4 xl:flex-col xl:gap-5">
+          <Marks label="Full price and on sale by group" className="flex flex-1 flex-col justify-between gap-2 sm:gap-5 md:flex-row md:gap-4 xl:flex-col xl:gap-5">
             {GROUPS.map((g: GroupId) => {
               const v = n.groups[g].value; const c = GROUP[g];
               const shoes = products.families.filter((f) => f.group === g && !f.familyLevelOnly);
               const tip = (full: boolean) => ({ title: c.name, color: c.dark, photo: familyPhoto(products, shoes[0].id), store: 'Average of our main stores', value: v === null ? 'Not enough data' : full ? `${pct(1 - v)} at full price` : `${pct(v)} on sale`, date: longDate(date), meaning: v === null ? undefined : full ? `${Math.round((1 - v) * 100)} of every 100 colours sell at full price.` : `${Math.round(v * 100)} of every 100 colours sell below the original price.` });
               return (
-                <div key={g} className="flex flex-1 flex-col justify-center gap-2.5 rounded-2xl p-3" style={{ background: `${c.color}0f` }}>
+                <div key={g} className="flex flex-1 flex-col justify-center gap-1.5 rounded-2xl p-3 sm:gap-2.5" style={{ background: `${c.color}0f` }}>
                   <div className="flex items-center justify-between gap-2"><span className="flex items-center gap-2 text-title font-bold"><span className="h-3 w-3 rounded-[4px]" style={{ background: c.color }} />{c.name}<CalcButton what={c.name} onClick={() => calc('sale', { group: g }, true)} /></span><ChangeArrow change={fullPriceChange(n.groups[g].change)} good="up" /></div>
-                  <div className="flex gap-1.5">{shoes.slice(0, 5).map((f) => <button key={f.id} type="button" onClick={() => openFamily(f.id)} aria-label={`Open ${f.name}`} title={f.name}><Photo src={familyPhoto(products, f.id)} name={f.name} size={52} className="!bg-white transition hover:brightness-95" /></button>)}</div>
+                  <div className="hidden gap-1.5 sm:flex">{shoes.slice(0, 5).map((f) => <button key={f.id} type="button" onClick={() => openFamily(f.id)} aria-label={`Open ${f.name}`} title={f.name}><Photo src={familyPhoto(products, f.id)} name={f.name} size={52} className="!bg-white transition hover:brightness-95" /></button>)}</div>
                   <div>
                     <div className="mb-1 flex justify-between text-text text-slate"><span><b className="tnum text-title text-ink">{v === null ? '–' : pct(1 - v)}</b> full price</span><span><b className="tnum text-title text-ink">{pct(v)}</b> on sale</span></div>
                     {v !== null && <SplitBar parts={[{ key: 'full', share: 1 - v, color: c.color, tip: tip(true), open: () => calc('sale', { group: g }, true) }, { key: 'sale', share: v, color: c.soft, tip: tip(false), open: () => calc('sale', { group: g }, true) }]} />}
@@ -90,15 +91,9 @@ export default function BigPicture() {
         <Card>
           <CardHeader icon={LayoutList} title="How is each shoe family doing?" line={label ? `Change: ${label}` : 'Click a shoe or a bar to see more'} right={<Legend items={GROUPS.map((g) => ({ label: GROUP[g].name, color: GROUP[g].color }))} />} />
           <Marks label="Shoe families" className="hidden sm:block"><Table label="Shoe families" columns={columns} rows={n.rows} getKey={(r) => r.f.id} minWidth={680} /></Marks>
-          <Marks label="Shoe families" className="space-y-3 sm:hidden">
-            {n.rows.map((r) => (
-              <div key={r.f.id} className="rounded-xl bg-rowB p-3">
-                <div className="flex items-start justify-between gap-2"><FamilyLabel id={r.f.id} line={r.f.familyLevelOnly ? 'Not counted in the group' : undefined} /><ChangeArrow change={r.change} good="up" /></div>
-                {[columns[1], columns[2]].map((c) => <div key={c.key} className="mt-1.5 grid grid-cols-[92px_1fr] items-center gap-2"><span className="text-label text-grey">{c.header}</span>{c.render(r, 0)}</div>)}
-                <div className="mt-1.5 grid grid-cols-[92px_1fr] items-center gap-2"><span className="text-label text-grey">{STORE.nike.name} page</span><span className="justify-self-start">{columns[3].render(r, 0)}</span></div>
-              </div>
-            ))}
-          </Marks>
+          <div className="sm:hidden">
+            <FamilyRows label="Shoe families" right="Full price" rows={n.rows.map((r) => ({ f: r.f, bar: r.sale === null ? null : 1 - r.sale, main: pct(r.sale === null ? null : 1 - r.sale), more: [...[columns[1], columns[2]].map((c) => ({ label: String(c.header), value: c.render(r, 0) })), { label: `${STORE.nike.name} page`, value: columns[3].render(r, 0) }, { label: 'Change', value: <ChangeArrow change={r.change} good="up" /> }] }))} />
+          </div>
         </Card>
       </div>
     </div>

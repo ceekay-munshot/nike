@@ -9,17 +9,30 @@ import { CONFIG } from '../scripts/lib/sizes.mjs';
 const html = (name) => fs.readFileSync(new URL(`./fixtures/dicks-${name}.html`, import.meta.url), 'utf8');
 const shoe = (code) => CONFIG.shoes.find((s) => s.code === code);
 
-test("Dick's: a shoe counts only when the photo name carries its exact code and leads to one colour", () => {
+const never = JSON.parse(fs.readFileSync(new URL('../config/dicks.json', import.meta.url), 'utf8')).neverByStyleNumber;
+
+test("Dick's: a shoe counts when the photo name carries its exact code, or when its style number is on one colour only", () => {
   const page = readDicksPage(html('v5rnr'));
   assert.equal(page.openColour, 'Black/Anth/Grey/Silver');
   assert.equal(page.pictureCode, 'HJ5228004');
   const ours = confirmShoe(page, shoe('HJ5228-004'));
   assert.equal(ours.confirmed, true);
-  // 001 is on the page too and its style number points to one colour, but no photo name carries it: not confirmed.
-  const other = confirmShoe(page, shoe('HJ5228-001'));
-  assert.equal(other.confirmed, false);
-  assert.equal(other.styleNumberColour, 'Black/Anthracite');
-  assert.equal(other.price, undefined);
+  assert.equal(ours.matchedBy, 'photo name');
+  const other = confirmShoe(page, shoe('HJ5228-001'), never);
+  assert.equal(other.confirmed, true);
+  assert.equal(other.matchedBy, 'style number');
+  assert.equal(other.colour, 'Black/Anthracite');
+});
+test("Dick's: HJ5228-104 stays not confirmed, and a picture with another code stops a match by style number", () => {
+  const page = readDicksPage(html('v5rnr'));
+  page.colours.push({ ...page.colours[2], name: 'Black/Metallic Silv/White', styleNumbers: ['HJ5228104'] }); // left out when this page was trimmed
+  assert.equal(confirmShoe(page, shoe('HJ5228-104')).confirmed, true, 'without the exception it would match');
+  const r = confirmShoe(page, shoe('HJ5228-104'), never);
+  assert.equal(r.confirmed, false);
+  assert.match(r.reason, /Black\/Metallic Silver\/White/);
+  const moved = { ...page, openColour: 'Black/Anthracite' }; // the picture says 004, the style number of that colour says 001
+  assert.equal(confirmShoe(moved, shoe('HJ5228-001'), never).confirmed, false);
+  assert.equal(confirmShoe({ ...page, colours: page.colours.map((c) => ({ ...c, styleNumbers: ['HJ5228001'] })) }, shoe('HJ5228-001')).confirmed, false);
 });
 test("Dick's: back-order is not in stock, and there is no price when nothing can be bought", () => {
   const ours = confirmShoe(readDicksPage(html('v5rnr')), shoe('HJ5228-004'));

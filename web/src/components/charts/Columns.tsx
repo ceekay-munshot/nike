@@ -9,7 +9,10 @@ export interface ColumnGroup { label: string[]; bars: ColumnBar[] }
 export function Columns({ groups, height = 300, format, max, stacked = false, everyLabel = 1, label, empty = 'No number' }: { groups: ColumnGroup[]; height?: number; format: (n: number) => string; max?: number; stacked?: boolean; everyLabel?: number; label: string; empty?: string }) {
   const { ref, width } = useSize<HTMLDivElement>();
   const mark = useMark();
-  const lines = Math.max(1, ...groups.map((g) => g.label.length));
+  // Names that do not fit side by side: first drop the second line, then keep only the last word ("Week 9" becomes "9").
+  const room = (width - 50) / Math.max(1, groups.length), long = (k: number) => Math.max(0, ...groups.map((g) => (g.label[k] ?? '').length)) * 6.6;
+  const words = everyLabel > 1 ? groups.map((g) => g.label) : groups.map((g) => (g.label.every((_, k) => long(k) <= room) ? g.label : long(0) <= room ? [g.label[0]] : /\d$/.test(g.label[0]) ? [g.label[0].split(' ').pop()!] : g.label));
+  const lines = Math.max(1, ...words.map((w) => w.length));
   const top = 24, bottom = 10 + lines * 16, left = 44, right = 6;
   const totals = groups.map((g) => (stacked ? g.bars.reduce((s, b) => s + (b.value || 0), 0) : Math.max(0, ...g.bars.map((b) => b.value || 0))));
   const ticks = niceTicks(max ?? Math.max(...totals, 0.0001), 4);
@@ -30,6 +33,7 @@ export function Columns({ groups, height = 300, format, max, stacked = false, ev
             const mid = left + step * (i + 0.5);
             const total = perGroup * bar + (perGroup - 1) * 3;
             let foot = base;
+            const none = !stacked && g.bars.length > 1 && g.bars.every((b) => b.value === null); // one note for the whole group
             return (
               <g key={g.label.join(' ') + i}>
                 {g.bars.map((b, k) => {
@@ -43,11 +47,12 @@ export function Columns({ groups, height = 300, format, max, stacked = false, ev
                     <g key={b.id} {...mark(b.tip, b.open)}>
                       <rect x={stacked ? mid - step / 2 : x - 1.5} y={stacked ? yTop : top - 20} width={stacked ? step : bar + 3} height={stacked ? h : base - top + 20} fill="transparent" />
                       {b.value !== null && <path d={shape(x, bar, Math.min(yTop, yBase - (b.value > 0 ? 2 : 0)), yBase)} fill={b.color} className="anim-bar-v" />}
-                      {!stacked && b.text && bar >= 26 && <text x={x + bar / 2} y={b.value === null ? base - 8 : yTop - 7} textAnchor="middle" className="tnum" fontSize={b.value === null ? 12 : 14} fontWeight={b.value === null ? 400 : 700} fill={b.value === null ? '#5b667a' : '#14213d'}>{b.value === null ? empty : b.text}</text>}
+                      {!stacked && !none && b.text && bar >= 26 && <text x={x + bar / 2} y={b.value === null ? base - 8 : yTop - 7} textAnchor="middle" className="tnum" fontSize={b.value === null ? 12 : 14} fontWeight={b.value === null ? 400 : 700} fill={b.value === null ? '#5b667a' : '#14213d'}>{b.value === null ? empty : b.text}</text>}
                     </g>
                   );
                 })}
-                {(groups.length - 1 - i) % every === 0 && g.label.map((l, k) => <text key={l} x={edge(mid, l) ? width - 1 : mid} y={height - bottom + 20 + k * 16} textAnchor={edge(mid, l) ? 'end' : 'middle'} fontSize={12} fill={k ? '#5b667a' : '#3a465c'} fontWeight={k ? 400 : 500}>{l}</text>)}
+                {none && <text x={mid} y={base - 10} textAnchor="middle" fontSize={12} fill="#5b667a">{empty}</text>}
+                {(groups.length - 1 - i) % every === 0 && words[i].map((l, k) => <text key={l} x={edge(mid, l) ? width - 1 : mid} y={height - bottom + 20 + k * 16} textAnchor={edge(mid, l) ? 'end' : 'middle'} fontSize={12} fill={k ? '#5b667a' : '#3a465c'} fontWeight={k ? 400 : 500}>{l}</text>)}
               </g>
             );
           })}

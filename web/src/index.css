@@ -52,3 +52,24 @@ body {
 [data-mark]:focus-visible { outline: 2px solid #14213d; }
 svg [data-mark]:focus-visible { outline-offset: 0; }
 [data-mark="open"] { cursor: pointer; }
+
+/* Paper. "Save as PDF" makes its own pages (.print-root); a normal print of the page also drops the menu and buttons. */
+@page { size: A4 landscape; margin: 8mm; }
+.print-root { position: absolute; left: -30000px; top: 0; }
+.print-root *, .print-root *::before { animation: none !important; transition: none !important; }
+.sheet { position: relative; overflow: hidden; contain: strict; } /* one solid block, so the printer never splits or shrinks it */
+.sheet-page { position: absolute; left: 0; top: 0; transform-origin: left top; padding-bottom: 2px; }
+.sheet .shadow-card { box-shadow: none; }
+@media print {
+  *, *::before, *::after { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  html { overflow: visible; }
+  body { background: #fff !important; }
+  nav, header, [data-more] { display: none !important; }
+  [data-scroll] { overflow: visible !important; max-height: none !important; }
+  section { break-inside: avoid; }
+  .sheet section { break-inside: auto; }
+  html.printing body > *:not(.print-root) { display: none !important; }
+  html.printing .print-root { position: static; }
+  html.printing .sheet { break-after: page; break-inside: avoid; }
+  html.printing .sheet:last-child { break-after: auto; }
+}

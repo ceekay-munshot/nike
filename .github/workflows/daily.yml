@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'full = read everything, failed = only retry what failed today'
+        description: 'full = read everything, failed = only retry what failed today, report = only write the report again (visits no store)'
         type: choice
-        options: [full, failed]
+        options: [full, failed, report]
         default: full
   push:
     branches: [main]
@@ -23,6 +23,8 @@ on:
       - '!scripts/difficult-stores.mjs'
       - '!scripts/lib/bedrock.mjs'
       - '!scripts/check-bedrock.mjs'
+      - '!scripts/report.mjs'
+      - '!scripts/lib/report-*.mjs'
 
 # Never two runs at the same time, and never stop one half way.
 concurrency:
@@ -35,34 +37,39 @@ permissions:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 32
+    timeout-minutes: 42
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      # The steps below visit stores and save data. "Report only" leaves them out.
       - name: Install the browser
+        if: inputs.mode != 'report'
         run: npx playwright install --with-deps chromium
       - name: Run the tests
         if: github.event_name != 'schedule' # a test problem must not cost us a day of data
         run: npm test
       - name: Visit the five stores
+        if: inputs.mode != 'report'
         run: node scripts/collect.mjs --mode=${{ (github.event.schedule == '43 15 * * *' || inputs.mode == 'failed') && 'failed' || 'full' }}
       - name: Read Dick's (once a day, at most 12 pages and 15 credits)
+        if: inputs.mode != 'report'
         continue-on-error: true # Dick's is an extra. It never costs us the five stores.
         timeout-minutes: 8
         env:
           FIRECRAWL_API_KEY: ${{ secrets.FIRECRAWL_API_KEY }}
         run: node scripts/dicks.mjs
       - name: Save the data to main
+        if: inputs.mode != 'report'
         run: bash scripts/commit-data.sh "node scripts/save.mjs" "Shelf data"
       - name: Keep the proof for 90 days
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: always() && inputs.mode != 'report'
+        uses: actions/upload-artifact@v6
         with:
           name: proof-${{ github.run_id }}-${{ github.run_attempt }}
           path: .run/proof/
@@ -70,13 +77,22 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
       - name: Keep Dick's pages for 14 days
-        if: always()
-        uses: actions/upload-artifact@v4
+        if: always() && inputs.mode != 'report'
+        uses: actions/upload-artifact@v6
         with:
           name: dicks-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: .run/dicks-raw/
           retention-days: 14
           include-hidden-files: true
           if-no-files-found: ignore
+      - name: Write the short report (visits no store, at most 2 AI calls a day)
+        continue-on-error: true # The data is saved already. A problem here never costs us data and never fails the run.
+        timeout-minutes: 8
+        env:
+          BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
+          AWS_REGION: ${{ vars.AWS_REGION }}
+          BEDROCK_MODEL_IDS: ${{ vars.BEDROCK_MODEL_IDS }}
+        run: bash scripts/commit-data.sh "node scripts/report.mjs" "Report"
       - name: Fail loudly if a store gave under 80%
+        if: inputs.mode != 'report'
         run: node scripts/check-health.mjs

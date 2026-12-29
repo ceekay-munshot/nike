@@ -1,6 +1,6 @@
 import { Component, Suspense, lazy, useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { CloudOff, Home, Percent, Ruler, Search, Swords, Trophy, Wrench } from 'lucide-react';
-import { allDays, dayNumber } from '@shared/measure.mjs';
+import { CloudOff, FileText, Home, Percent, Ruler, Search, Swords, Trophy, Wrench } from 'lucide-react';
+import { allDays, dayNumber, firstDay } from '@shared/measure.mjs';
 import { AppContext, type App as AppData } from './lib/app';
 import type { Calc } from './lib/calc';
 import { useFiles } from './lib/data';
@@ -14,6 +14,7 @@ import { Tabs, type TabDef } from './components/ui/Tabs';
 
 const TABS: (TabDef & { page: React.LazyExoticComponent<(p: { route: string[] }) => JSX.Element> })[] = [
   { key: 'big-picture', label: 'Big Picture', icon: Home, page: lazy(() => import('./tabs/BigPicture')) },
+  { key: 'report', label: 'Report', icon: FileText, page: lazy(() => import('./tabs/Report')) },
   { key: 'discounts', label: 'Discounts', icon: Percent, page: lazy(() => import('./tabs/Discounts')) },
   { key: 'sizes', label: 'Sizes & Stock', icon: Ruler, page: lazy(() => import('./tabs/Sizes')) },
   { key: 'nike-vs-rivals', label: 'Nike vs Rivals', icon: Swords, page: lazy(() => import('./tabs/Rivals')) },
@@ -37,8 +38,7 @@ export function App() {
   const { products, latest, health } = data;
   const [panel, setPanel] = useState<Open>(null);
   const [calc, setCalc] = useState<Calc | null>(null);
-  // Day 1 is the first day any of our shoes was listed at any store.
-  const start = useMemo(() => (products?.shoes ?? []).flatMap((s) => Object.values(s.stores ?? {}).map((x) => x.firstListed)).filter((d): d is string => !!d).sort()[0] ?? latest?.date ?? '', [products, latest]);
+  const start = useMemo(() => firstDay(products, latest) || latest?.date || '', [products, latest]);
   const date = latest?.date ?? health?.date ?? '';
   const openShoe = useCallback((id: string) => setPanel({ kind: 'shoe', id }), []);
   const openFamily = useCallback((id: string) => setPanel({ kind: 'family', id }), []);

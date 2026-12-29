@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react';
+import { ScrollBox } from './ScrollBox';
 
 export interface Column<Row> { key: string; header: ReactNode; align?: 'left' | 'right' | 'center'; width?: number | string; sort?: (r: Row) => number | string | null; render: (r: Row, i: number) => ReactNode; plain?: boolean }
 
@@ -18,7 +19,7 @@ export function Table<Row>({ columns, rows, getKey, start, maxHeight, minWidth, 
   }, [rows, sort, columns]);
   const pad = tight ? 'px-1 py-1' : 'px-3 py-2';
   return (
-    <div className="thin-scroll min-h-0 overflow-auto rounded-xl border border-black/[0.06]" style={{ maxHeight }} tabIndex={-1}>
+    <ScrollBox maxHeight={maxHeight} className="rounded-xl border border-black/[0.06]">
       <table className="w-full border-separate border-spacing-0 text-text" style={{ minWidth }} aria-label={label}>
         <thead className="sticky top-0 z-20">
           <tr>
@@ -28,7 +29,7 @@ export function Table<Row>({ columns, rows, getKey, start, maxHeight, minWidth, 
                 <th key={c.key} scope="col" aria-sort={on ? (sort!.dir === 1 ? 'ascending' : 'descending') : undefined} style={{ width: c.width }} className={`${i === 0 ? 'px-3 sticky left-0 z-10' : tight ? 'px-1' : 'px-3'} bg-navy py-2.5 text-label font-semibold text-white ${ALIGN[c.align ?? 'left']}`}>
                   {c.sort ? (
                     <button type="button" onClick={() => setSort(on ? { key: c.key, dir: sort!.dir === 1 ? -1 : 1 } : { key: c.key, dir: 1 })} className="inline-flex items-center gap-1 rounded outline-white">
-                      {c.header}{on ? (sort!.dir === 1 ? <ArrowUp size={13} /> : <ArrowDown size={13} />) : <ArrowUpDown size={13} className="opacity-60" />}
+                      {c.header}{on ? (sort!.dir === 1 ? <ArrowUp size={13} /> : <ArrowDown size={13} />) : <ArrowUpDown size={13} className="opacity-60 print:hidden" />}
                     </button>
                   ) : c.header}
                 </th>
@@ -44,6 +45,6 @@ export function Table<Row>({ columns, rows, getKey, start, maxHeight, minWidth, 
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollBox>
   );
 }

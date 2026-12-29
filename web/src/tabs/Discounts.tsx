@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { useMemo } from 'react';
 import { CalendarDays, Grid3x3, LineChart, Store, Tags } from 'lucide-react';
 import { BANDS, bandOf, buildItems, dicksShare, familyRows, lineOf, numberFor, type DicksRow, type FamilyRow } from '@shared/measure.mjs';
 import type { Family, Shoe } from '../types';
@@ -7,7 +7,7 @@ import { BAND, GROUP, STORE } from '../lib/brand';
 import { familyPhoto, growing, useApp } from '../lib/app';
 import { calcFor } from '../lib/calc';
 import { longDate, pct, shortDate } from '../lib/format';
-import { useChoice, useSub } from '../lib/state';
+import { useChoice, usePhone, useSub } from '../lib/state';
 import { CalcButton } from '../components/CalcSheet';
 import { GroupFilter, groupLegend, inGroup, useGroup } from '../components/Filters';
 import { FamilyLabel, PriceCell, ShoeLabel } from '../components/Shoe';
@@ -18,6 +18,7 @@ import { Lines } from '../components/charts/Lines';
 import { Card, CardHeader, Empty, Loading } from '../components/ui/Card';
 import { FilterRow, Segmented } from '../components/ui/Controls';
 import { Photo } from '../components/ui/Photo';
+import { ScrollBox } from '../components/ui/ScrollBox';
 import { Table, type Column } from '../components/ui/Table';
 import { SubTabs } from '../components/ui/Tabs';
 
@@ -127,6 +128,7 @@ function OverTime() {
   const mark = useMark();
   const list = products.families.filter((f) => inGroup(group, f.group));
   const lines = useMemo(() => new Map(products.families.map((f) => [f.id, lineOf(buildItems({ measure: 'sale', scope: { family: f.id }, products, families: data.families }), days)])), [products, data.families, days]);
+  const small = usePhone();
   if (loading) return <Loading />;
   const today = (f: Family) => numberFor({ measure: 'sale', scope: { family: f.id }, products, families: data.families, date, start }).value;
   const tipOf = (f: Family, i: number) => { const v = lines.get(f.id)!.points[i].value; return { title: f.name, color: GROUP[f.group].dark, photo: familyPhoto(products, f.id), store: 'Average of our main stores', value: v === null ? 'No number' : `${pct(v)} on sale`, date: longDate(days[i]), meaning: v === null ? 'At least one store could not be read, so we leave a gap.' : `${Math.round(v * 100)} of every 100 colours are below the original price.` }; };
@@ -137,18 +139,25 @@ function OverTime() {
       <Card>
         <CardHeader icon={view === 'lines' ? LineChart : CalendarDays} title="Are more colours going on sale?" line="Share of colours on sale, each day, same stores every day" right={<Legend items={groupLegend(list)} />} />
         {view === 'lines' ? (
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {list.map((f) => (
-              <div key={f.id} className="min-w-0 rounded-xl border border-line bg-rowB p-3">
-                <div className="mb-1 flex items-center justify-between gap-2"><FamilyLabel id={f.id} size={36} /><span className="flex items-center gap-1.5"><span className="tnum text-title font-bold">{pct(today(f))}</span><CalcButton what={f.name} onClick={() => openCalc(calcFor({ measure: 'sale', scope: { family: f.id }, products, families: data.families, latest, date, start }))} /></span></div>
-                <Lines label={`${f.name}: share on sale`} days={days} height={132} min={0} max={1} ticks={[0, 0.5, 1]} format={(n) => pct(n)} growing={growing(day)} series={[{ id: f.id, label: f.name, color: GROUP[f.group].color, dark: GROUP[f.group].dark, values: lines.get(f.id)!.points.map((p) => p.value), tip: (i) => tipOf(f, i), open: () => openFamily(f.id) }]} />
-              </div>
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-4">
+              {list.map((f) => {
+                const number = <span className="flex shrink-0 items-center gap-1.5"><span className="tnum text-title font-bold">{pct(today(f))}</span><CalcButton what={f.name} onClick={() => openCalc(calcFor({ measure: 'sale', scope: { family: f.id }, products, families: data.families, latest, date, start }))} /></span>;
+                return (
+                  <div key={f.id} className="flex min-w-0 flex-col rounded-xl border border-line bg-rowB p-2 sm:p-3">
+                    {small ? <><button type="button" onClick={() => openFamily(f.id)} className="flex min-h-[32px] items-center gap-1.5 text-left text-label font-semibold text-ink"><Photo src={familyPhoto(products, f.id)} name={f.name} size={28} />{f.name}</button><div className="mb-0.5 mt-1">{number}</div></>
+                      : <div className="mb-1 flex items-center justify-between gap-2"><FamilyLabel id={f.id} size={36} />{number}</div>}
+                    <div className="mt-auto"><Lines label={`${f.name}: share on sale`} days={days} height={small ? 104 : 132} min={0} max={1} ticks={[0, 0.5, 1]} format={(n) => pct(n)} growing={growing(day)} series={[{ id: f.id, label: f.name, color: GROUP[f.group].color, dark: GROUP[f.group].dark, values: lines.get(f.id)!.points.map((p) => p.value), tip: (i) => tipOf(f, i), open: () => openFamily(f.id) }]} /></div>
+                  </div>
+                );
+              })}
+            </div>
+            {small && days.length < 8 && <p className="mt-2 text-label text-grey">{growing(day, 'chart')}.</p>}
+          </>
         ) : (
-          <NewestFirst><Marks label="Share on sale by day" className="w-max min-w-full">
+          <ScrollBox newestFirst className="pb-1"><Marks label="Share on sale by day" className="w-max min-w-full">
             <table className="border-separate border-spacing-[3px]">
-              <thead><tr><th className="sticky left-0 z-10 bg-white" />{days.map((d, i) => <th key={d} className="h-6 p-0 text-left text-label font-medium text-grey" style={{ minWidth: wide }}>{i % Math.max(1, Math.ceil(days.length / 6)) === 0 ? <span className="block w-0 whitespace-nowrap">{shortDate(d)}</span> : null}</th>)}</tr></thead>
+              <thead><tr><th className="sticky left-0 z-10 bg-white" />{days.map((d, i) => <th key={d} data-newest={i === days.length - 1 || undefined} className="h-6 p-0 text-left text-label font-medium text-grey" style={{ minWidth: wide }}>{i % Math.max(1, Math.ceil(days.length / 6)) === 0 ? <span className="block w-0 whitespace-nowrap">{shortDate(d)}</span> : null}</th>)}</tr></thead>
               <tbody>{list.map((f) => (
                 <tr key={f.id}><th scope="row" className="sticky left-0 z-10 bg-white pr-2 text-left font-normal"><FamilyLabel id={f.id} size={36} compact /></th>
                   {lines.get(f.id)!.points.map((p, i) => (
@@ -158,7 +167,7 @@ function OverTime() {
                 </tr>))}
               </tbody>
             </table>
-          </Marks></NewestFirst>
+          </Marks></ScrollBox>
         )}
         {view === 'calendar' && (
             <p className="mt-2 text-label text-grey">Darker means more on sale. A dashed box is a day without a full reading.{days.length < 8 ? ` ${growing(day, 'grid')}.` : ''}</p>
@@ -166,12 +175,6 @@ function OverTime() {
       </Card>
     </>
   );
-}
-/** Scrolls sideways on small screens and starts at the newest day. */
-function NewestFirst({ children }: { children: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
-  useEffect(() => { if (box.current) box.current.scrollLeft = box.current.scrollWidth; }, []);
-  return <div ref={box} className="thin-scroll overflow-x-auto pb-1">{children}</div>;
 }
 /** Mixes a colour with white. */
 function tint(hex: string, part: number) { const c = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return `rgb(${c.map((x) => Math.round(255 - (255 - x) * part)).join(',')})`; }

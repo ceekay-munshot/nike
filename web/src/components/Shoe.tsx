@@ -8,12 +8,12 @@ import { Marks, useMark, type Tip } from './charts/Hover';
 import { Photo } from './ui/Photo';
 
 /** Photo and name of one of our 20 shoes. A click opens its details. */
-export function ShoeLabel({ shoe, size = 40, compact = false }: { shoe: Shoe; size?: number; compact?: boolean }) {
+export function ShoeLabel({ shoe, size = 40, compact = false, note }: { shoe: Shoe; size?: number; compact?: boolean; note?: string }) {
   const { openShoe } = useApp();
   return (
     <button type="button" onClick={() => openShoe(shoe.code)} className={`group flex items-center gap-2 text-left sm:gap-3 ${compact ? 'w-[132px] sm:w-[236px]' : ''}`}>
       <Photo src={shoe.image} name={shoe.name} size={size} />
-      <span className="min-w-0"><span className="block text-text font-semibold text-ink group-hover:text-brand group-hover:underline">{shoe.name}</span><span className="block text-label text-grey">{soft(shoe.colour || shoe.code)}</span></span>
+      <span className="min-w-0"><span className="block text-text font-semibold text-ink group-hover:text-brand group-hover:underline">{shoe.name}</span><span className="block text-label text-grey">{soft(shoe.colour || shoe.code)}</span>{note && <span className="block text-label text-grey">{note}</span>}</span>
     </button>
   );
 }
@@ -118,10 +118,11 @@ export function PricesByStore({ shoe, dicks }: { shoe: Shoe; dicks?: Dicks | nul
     </Marks>
   );
 }
-export function dicksWords(d?: { confirmed: boolean; status: string; price?: number | null; backOrder?: string[]; priceInCart?: boolean }) {
+export function dicksWords(d?: { confirmed: boolean; status: string; price?: number | null; backOrder?: string[]; priceInCart?: boolean; matchedBy?: string }) {
   if (!d || d.status === 'not_read') return 'not read today';
   if (!d.confirmed) return 'this shoe is not confirmed on their page';
-  if (d.status === 'in_stock') return `${money(d.price)}${d.priceInCart ? ', price shown only in the cart' : ''}`;
-  if (d.status === 'sold_out') return d.backOrder?.length ? `none of our 9 sizes in stock now, ${d.backOrder.length} on back-order` : 'sold out';
-  return 'stock not shown on their page';
+  const how = d.matchedBy === 'style number' ? ', matched by style number' : '';
+  if (d.status === 'in_stock') return `${money(d.price)}${d.priceInCart ? ', price shown only in the cart' : ''}${how}`;
+  if (d.status === 'sold_out') return `${d.backOrder?.length ? `none of our 9 sizes in stock now, ${d.backOrder.length} on back-order` : 'sold out'}${how}`;
+  return `stock not shown on their page${how}`;
 }

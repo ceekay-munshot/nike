@@ -20,5 +20,4 @@ export const offText = (discount: number | null | undefined) => {
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 /** Lets a long colour name such as "Black/Black/University Red" go to the next line after a slash. */
 export const soft = (s: string) => s.replace(/\//g, '/\u200b');
-/** "Men's Shoes" etc. on the best-seller page. */
-export const isWomens = (who?: string) => /women/i.test(who || '');
+export { isWomens } from '@shared/measure.mjs';

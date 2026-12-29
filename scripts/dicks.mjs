@@ -37,7 +37,7 @@ export async function readDicks({ pages = config.pages, limits = config, open, s
       columns: ['colour', 'price', 'original', 'inStock', 'backOrder', 'storeOnly', 'notShown', 'styleNumber'],
       colours: page.colours.map((c) => [c.name, c.price, c.original, c.inStock, c.backOrder, c.storeOnly, c.notShown, c.styleNumbers.join(' ')]),
     };
-    for (const s of shoes.filter((x) => x.family === p.family)) out.shoes[s.code] = { ...confirmShoe(page, s), readAt, url: p.url.split('?')[0] };
+    for (const s of shoes.filter((x) => x.family === p.family)) out.shoes[s.code] = { ...confirmShoe(page, s, config.neverByStyleNumber), readAt, url: p.url.split('?')[0] };
   }
   return out;
 }

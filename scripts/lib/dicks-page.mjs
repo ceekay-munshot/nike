@@ -1,7 +1,8 @@
 // Reads one Dick's page. One page holds every colour of one shoe model.
 //  - only "InStock" counts as buyable online; back-order and in-store-only are kept apart;
 //  - the page gives stock for the first 150 size lines only: the rest is "stock not shown", never sold out;
-//  - a colour is ours only when the picture names of the open colour carry our exact style code.
+//  - a colour is ours only when the picture names of the open colour carry our exact style code, or when the store's own
+//    style number is ours on one single colour of the page (approved by the owner). One number on many colours proves nothing.
 import { SIZES } from './sizes.mjs';
 
 const attr = (list, name) => (list || []).find((a) => a.name === name)?.value ?? null;
@@ -42,17 +43,23 @@ export function readDicksPage(html) {
   return { status: 'ok', colours: list, openColour: open.length === 1 ? open[0].name : null, pictureCode: codes.length === 1 ? codes[0] : null };
 }
 
-/** Our shoe on the page: only when picture names carry our exact code and lead to one clear colour. */
-export function confirmShoe(page, shoe) {
+/**
+ * Our shoe on the page: when picture names carry our exact code and lead to one clear colour, else when the store's own style
+ * number is ours on exactly one colour. `never` lists codes that stay "not confirmed" by style number, with the reason.
+ */
+export function confirmShoe(page, shoe, never = {}) {
   if (page.status !== 'ok') return null;
   const code = flat(shoe.code);
   const byNumber = page.colours.filter((c) => c.styleNumbers.includes(code));
-  // Kept for later, never shown as a reading: the store's own style-number field points to one colour.
   const styleNumberColour = byNumber.length === 1 ? byNumber[0].name : null;
   const colour = page.pictureCode && flat(page.pictureCode) === code ? page.colours.find((c) => c.name === page.openColour) : null;
-  if (!colour) return { code: shoe.code, confirmed: false, styleNumberColour };
-  if (styleNumberColour && styleNumberColour !== colour.name) return { code: shoe.code, confirmed: false, styleNumberColour, reason: 'The picture and the style number point to different colours.' };
-  return { code: shoe.code, confirmed: true, styleNumberColour, ...shelf(colour, shoe) };
+  if (colour && styleNumberColour && styleNumberColour !== colour.name) return { code: shoe.code, confirmed: false, styleNumberColour, reason: 'The picture and the style number point to different colours.' };
+  if (colour) return { code: shoe.code, confirmed: true, matchedBy: 'photo name', styleNumberColour, ...shelf(colour, shoe) };
+  if (!styleNumberColour) return { code: shoe.code, confirmed: false, styleNumberColour };
+  if (never[shoe.code]) return { code: shoe.code, confirmed: false, styleNumberColour, reason: never[shoe.code] };
+  // the open colour's own picture carries another code: then the two do not agree and we do not guess
+  if (page.pictureCode && page.openColour === styleNumberColour) return { code: shoe.code, confirmed: false, styleNumberColour, reason: 'The picture of this colour carries another style code.' };
+  return { code: shoe.code, confirmed: true, matchedBy: 'style number', styleNumberColour, ...shelf(byNumber[0], shoe) };
 }
 
 export function shelf(colour, shoe) {

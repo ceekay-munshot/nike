@@ -1,5 +1,8 @@
 {
   "about": "Dick's Sporting Goods, read once a day through Firecrawl (approved by the owner). One page per family, opened on one of our own shoes where we know its colour name. Dick's is shown separately and is never part of an average or a trend. The two addresses we are least sure of come last, so that a refusal there does not cost us the others.",
+  "neverByStyleNumber": {
+    "HJ5228-104": "Dick's calls this colour Black/Metallic Silver/White. Ours is White/Vast Grey/College Grey/Black."
+  },
   "mostPages": 12,
   "mostCredits": 15,
   "mostRefusals": 2,

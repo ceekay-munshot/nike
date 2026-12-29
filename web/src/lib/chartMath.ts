@@ -9,12 +9,12 @@ export function niceTicks(max: number, count = 4): number[] {
   return out;
 }
 export const scale = (d0: number, d1: number, r0: number, r1: number) => (v: number) => r0 + ((v - d0) / (d1 - d0 || 1)) * (r1 - r0);
-/** Few date labels: at most `most`, evenly spread, always with the newest day. */
-export function pickLabels(n: number, most: number): number[] {
+/** Few date labels: at most `most`, evenly spread, always with the newest day, and never closer than `room` pixels. */
+export function pickLabels(n: number, most: number, dayWidth = Infinity, room = 56): number[] {
   if (n <= 0) return [];
-  if (most <= 3 && n > most) return [0, n - 1];
-  if (n <= most) return Array.from({ length: n }, (_, i) => i);
-  const step = Math.ceil((n - 1) / (most - 1));
+  const apart = Math.max(1, Math.ceil(room / dayWidth));
+  if (most <= 3 && n > most) return n - 1 >= apart ? [0, n - 1] : [n - 1];
+  const step = Math.max(n <= most ? 1 : Math.ceil((n - 1) / (most - 1)), apart);
   const out: number[] = [];
   for (let i = n - 1; i >= 0; i -= step) out.unshift(i);
   return out;

@@ -13,7 +13,7 @@ export const STORE: Record<string, { name: string; color: string; dark: string }
   champs: { name: 'Champs Sports', color: '#00b894', dark: '#007a62' },
   shoepalace: { name: 'Shoe Palace', color: '#f2a600', dark: '#8a5c00' },
   dtlr: { name: 'DTLR', color: '#ee7fac', dark: '#a8346a' },
-  dicks: { name: "Dick's", color: '#008a17', dark: '#006b12' },
+  dicks: { name: "Dick's", color: '#75829a', dark: '#4a566b' }, // neutral on purpose: a coloured bar here could look like good or bad news
 };
 export const BAND: Record<string, { bg: string; ink: string }> = {
   full: { bg: '#e8f7ee', ink: '#14213d' }, d10: { bg: '#fff0c2', ink: '#14213d' }, d20: { bg: '#ffd36b', ink: '#14213d' },

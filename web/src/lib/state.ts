@@ -37,3 +37,9 @@ export function useSub<T extends string>(tab: string, route: string[], keys: rea
   useEffect(() => { if (now !== last) setLast(now); }, [now, last, setLast]);
   return [now, useCallback((k: T) => { setLast(k); go([tab, k]); }, [tab, go, setLast])];
 }
+
+// --- narrow screens
+const narrow = typeof window.matchMedia === 'function' ? window.matchMedia('(max-width: 639px)') : null;
+const onWidth = (l: () => void) => { narrow?.addEventListener('change', l); return () => narrow?.removeEventListener('change', l); };
+/** True on a phone-sized screen. Only for layouts that CSS alone cannot make. */
+export const usePhone = () => useSyncExternalStore(onWidth, () => !!narrow?.matches);

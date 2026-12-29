@@ -23,10 +23,18 @@ export const bedrockConfigured = (env) => !!bedrockConfig(env).key;
 
 const REASONS = { max_tokens: 'the answer was cut off', refusal: 'the model refused', content_filtered: 'the answer was filtered', guardrail_intervened: 'a safety rule stopped the answer', model_context_window_exceeded: 'the question was too long' };
 
+/** The short reason Bedrock gives for a refusal. The logs are public, so keys, account numbers and addresses are taken out. */
+export function shortReason(body, key = '') {
+  let text = '';
+  try { const d = JSON.parse(body); text = String(d.message || d.Message || d.__type || ''); } catch { /* no readable reason */ }
+  if (key) text = text.split(key).join('[hidden]');
+  text = text.replace(/arn:\S+/gi, '[hidden]').replace(/https?:\/\/\S+/gi, '[link]').replace(/\b\d{12}\b/g, '[hidden]').replace(/[A-Za-z0-9+/=_-]{40,}/g, '[hidden]').replace(/\s+/g, ' ').trim();
+  return text.length > 200 ? `${text.slice(0, 200)}...` : text;
+}
+
 /** Turns one web answer into { text } or { problem, again }. "again" = worth another try with the same model. */
-export function readAnswer(status, body) {
-  if (status === 429 || status >= 500) return { problem: `HTTP ${status}`, again: true };
-  if (status < 200 || status >= 300) return { problem: `HTTP ${status}` };
+export function readAnswer(status, body, key) {
+  if (status < 200 || status >= 300) { const why = shortReason(body, key); return { problem: `HTTP ${status}${why ? `: ${why}` : ''}`, again: status === 429 || status >= 500 }; }
   let data;
   try { data = JSON.parse(body); } catch { return { problem: 'the answer could not be read' }; }
   const usage = data.usage || null;
@@ -37,7 +45,7 @@ export function readAnswer(status, body) {
 
 /**
  * Asks the models in order until one gives a complete answer.
- * Returns { text, modelId, usage, tried } or throws an Error with `tried` ([{ modelId, problem }]).
+ * Returns { text, modelId, usage, tried } or throws an Error with `tried` ([{ modelId, problem }]) and `answered` (a model did answer, but not completely).
  */
 export async function converse({ system, user, maxTokens = LEAST_TOKENS, retries = 4, timeoutMs = 300000 }, { env = process.env, fetchImpl = fetch, wait = pause } = {}) {
   const { key, region, models } = bedrockConfig(env);
@@ -49,7 +57,7 @@ export async function converse({ system, user, maxTokens = LEAST_TOKENS, retries
   });
   const tried = [];
   for (const modelId of models) {
-    let problem = 'no answer';
+    let problem = 'no answer', answered = false;
     for (let attempt = 0; attempt < retries; attempt++) {
       let answer;
       try {
@@ -57,18 +65,19 @@ export async function converse({ system, user, maxTokens = LEAST_TOKENS, retries
           method: 'POST', body: payload, signal: AbortSignal.timeout(timeoutMs),
           headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json', accept: 'application/json' },
         });
-        answer = readAnswer(res.status, await res.text());
+        answer = readAnswer(res.status, await res.text(), key);
       } catch (e) {
         answer = { problem: e.name === 'TimeoutError' ? 'too slow' : 'connection problem', again: true };
       }
       if (answer.text) return { text: answer.text, modelId, usage: answer.usage, tried };
       problem = answer.problem;
+      answered ||= !!answer.usage; // it did answer, but we cannot use it (for example cut off)
       if (!answer.again) break;
       if (attempt < retries - 1) await wait(2000 * 2 ** attempt);
     }
-    tried.push({ modelId, problem });
+    tried.push({ modelId, problem, answered });
   }
-  throw Object.assign(new Error(`No model gave a complete answer. ${tried.map((t) => `${t.modelId}: ${t.problem}`).join('; ')}.`), { tried });
+  throw Object.assign(new Error(`No model gave a complete answer. ${tried.map((t) => `${t.modelId}: ${t.problem}`).join('; ')}.`), { tried, answered: tried.some((t) => t.answered) });
 }
 
 /** Takes the JSON object out of an answer, also when it is wrapped in ```json marks or a sentence. */

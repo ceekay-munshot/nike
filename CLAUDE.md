@@ -6,7 +6,7 @@ We answer by reading public store pages once a day for 8-12 weeks (first day: 29
 **We do not measure unit sales and must never claim to.** We see prices, sizes on the shelf, colours listed, and positions on
 "best seller" pages. Foot Locker pages carry labels such as "306 purchased in the last 7 days": we do not collect them.
 
-The owner is not technical. Talk in simple English. Prompt 1 = the data engine (done), Prompt 2 = the dashboard (done), Prompt 3 = summaries and final checks.
+The owner is not technical. Talk in simple English. All three parts are done: 1 the data engine, 2 the dashboard, 3 the Report tab with short texts.
 
 ## Rules that must not be broken
 - No invented, sample or filled-in numbers anywhere, in data, pages or texts. (Test fixtures are trimmed real pages and stay in `test/`.)
@@ -20,8 +20,10 @@ The owner is not technical. Talk in simple English. Prompt 1 = the data engine (
 - Old saved copies (`past.json`) are not our readings. Always label them "old saved copy" and never join them to the daily lines.
 - US Eastern dates everywhere.
 - Dick's started later than the five main stores: it is shown apart and is never in an average, a trend or the 95 expected readings.
-- No calculation outside `shared/measure.mjs`. The dashboard and Prompt 3 must give the same numbers.
-- Secrets are GitHub Actions secrets only: never in the website, in files or in logs. There is no AI text on the dashboard yet.
+- No calculation outside `shared/measure.mjs`. The dashboard, the report texts and the PDF must give the same numbers.
+- Secrets are GitHub Actions secrets only: never in the website, in files or in logs.
+- The answers ("Getting better", "Mixed" ...) come from fixed rules in `shared/measure.mjs`, never from AI. AI writes only the points in "What changed?" and one line under each month answer, and our code checks them.
+- Never write a client name, a person's name or a meeting in the repo or on the site.
 
 ## Meaning of the numbers
 | Word | Meaning |
@@ -72,8 +74,9 @@ Tested by hand on 29 Dec 2026, and all five answer GitHub's machines with our ho
 **Dick's** (`scripts/dicks.mjs`, `scripts/lib/dicks-page.mjs`, addresses in `config/dicks.json`), a separate sixth store since 29 Dec 2026, approved by the owner.
 - Once a day through Firecrawl: v2, rawHtml, basic proxy, never stealth or enhanced. At most 12 pages and 15 credits a day, stop after 2 refusals. One page per family. If it fails, the daily run still passes.
 - Only `InStock` counts as buyable online. `BackOrder` and `InStoreOnly` are saved apart. A colour without an original price has "sale unknown", never a guess.
-- One of our shoes counts only if a picture name holds our exact style code and leads to one clear colour. Otherwise "not confirmed". On day 1 only HJ5228-004 was confirmed.
-- TRAP: the page also has a style number per colour, but it can be wrong: all 14 Gazelle colours carry JI2061. We do not use it as proof (the owner may decide otherwise).
+- One of our shoes counts if a picture name holds our exact style code and leads to one clear colour, or (owner's decision, 29 Dec 2026) if Dick's own style number for it is on exactly one colour of the page. The second kind is labelled "matched by style number" (`matchedBy`). Everything else is "not confirmed".
+- Exception in `config/dicks.json` > `neverByStyleNumber`: HJ5228-104 stays "not confirmed", because Dick's calls that colour Black/Metallic Silver/White and ours is White/Vast Grey/College Grey/Black.
+- TRAP: a style number can be wrong. All 14 Gazelle colours carry JI2061, so a number on more than one colour is never proof. If a picture says another code, the picture wins.
 - On day 1 the pages for `af1` and `nb1906r` answered code 500. The daily run tries them again each day.
 
 **Stores that refused** (JD Sports, Finish Line, Hibbett): tested once on 29 Dec 2026, "not available". Short result in `health.json` > `otherStores`, details in `data/difficult-stores.json`.
@@ -96,6 +99,8 @@ A `sizes` pattern has 9 characters for US 8 to 12: `1` in stock, `0` sold out, `
 | `rankings.json` | `stores.nike` and `stores.footlocker` > `days[]` > `positions[family]` = position (or `null` + "not on first page"), code, title, who, onDiscount, and `outOf` |
 | `health.json` | per store: ok, lastGoodAt, expected, received, familiesExpected, familiesReceived, message. Also `lastRun`, `otherStores`, `dicks` (kept apart from the stores) |
 | `dicks.json` | Dick's only: `rows[]` as in `columns` (one per family and day), `readings[CODE]` (confirmed or not, status, sizes, price, backOrder), `reasons`, `urls` |
+| `report.json` | the texts of the Report tab: `points[]` (text + the fact it is about), `lines`, `facts[]`, `answers`, `by` (`ai` or `rules`), `model`, `key` (which facts it was written for), `calls` of the day, `copies` (which weeks and months are saved) |
+| `reports/week-01.json`, `reports/month-1.json` | the copy of a finished week or month. Written once, never changed again |
 | `past.json` | old saved copies: `failed`, `copies[]` is empty. Topic closed |
 | `days/YYYY-MM-DD.json` | everything of one day. **This is the source.** All other files are rebuilt from the day files each time |
 
@@ -106,13 +111,16 @@ A family's best-seller position can come from a women's listing: check `who`.
 1. `scripts/collect.mjs` visits the stores at the same time, one page at a time each, and writes `.run/` (one store failing does not stop the others).
 2. `scripts/commit-data.sh` runs `scripts/save.mjs` on top of the newest main, commits and pushes; if someone else pushed first it starts again. No force push.
 3. Proof (trimmed product data) goes to a GitHub artifact kept 90 days, never to `/public`.
-4. `scripts/check-health.mjs` runs last and fails the run if a store got under 80%, so the owner gets an email. The data is already saved by then.
+4. `scripts/report.mjs` writes the report texts in its own step (`continue-on-error`), after the data is on main. It can never cost data or fail the run.
+5. `scripts/check-health.mjs` runs last and fails the run if a store got under 80%, so the owner gets an email. The data is already saved by then.
 
-- `daily.yml`: 11:17 UTC full, 15:43 UTC only what failed, a manual button, and a push to scripts or config.
+- `daily.yml`: 11:17 UTC full, 15:43 UTC only what failed, a manual button (full, failed, or **report** = only write the texts again, visits no store), and a push to scripts or config (not `report.mjs`, `lib/report-*.mjs` or `lib/bedrock.mjs`).
 - `past-prices.yml`, `difficult-stores.yml`: manual, one time only. Do not run them again without the owner's yes.
-- `check-bedrock.yml`: manual. Sends one tiny question with `scripts/lib/bedrock.mjs` and says OK or FAIL. The client is ready for Prompt 3 (key only in a header, no temperature, at least 8000 output tokens, a cut-off answer is a failure).
-- Secrets: `FIRECRAWL_API_KEY` (Dick's), `BEDROCK_API_KEY` (Prompt 3; missing on 29 Dec 2026, so the check said FAIL). The five main stores need none.
-- Changes in `web/`, `shared/`, `test/` or `public/` do not start a store visit. Changes in `scripts/` or `config/` do.
+- `check-bedrock.yml`: manual. Sends one tiny question with `scripts/lib/bedrock.mjs` and says OK or FAIL, with the short reason when a model is refused (`shortReason` hides the key, account numbers and links). Key only in a header, no temperature, at least 8000 output tokens, a cut-off answer is a failure.
+- Secrets: `FIRECRAWL_API_KEY` (Dick's), `BEDROCK_API_KEY` (report texts; on 29 Dec 2026 the first model in the list was refused with code 400 and the second answered). The five main stores need none.
+- Changes in `web/`, `shared/`, `test/` or `public/` do not start a store visit. Changes in `scripts/` or `config/` do: push them together, once.
+- The building blocks from GitHub are the first versions on Node 24: checkout v5, setup-node v5, upload-artifact v6.
+- If a run fails, GitHub writes to the account that last changed the schedule in `daily.yml` (scheduled runs) or that started the run (button, push), if that person has Actions emails on.
 
 Practice run that leaves the published data alone; it may refresh `config/handles.json` (cloud sessions also need `NODE_USE_ENV_PROXY=1`):
 ```bash
@@ -139,9 +147,25 @@ Cloudflare builds `/web` and serves `/dist` (`wrangler.jsonc`). `/public/data` i
 - Arrows: none before day 6. Day 6 to 13: last 3 days minus first 3 ("since we started"). From day 14: last 7 minus the 7 before. Under 2 points = "steady". Only stores read well on both sides. Rather no arrow than a guess.
 - Check, 29 Dec 2026: on sale 43 / 31 / 27 (classics, newer, rivals); sizes AF1 97, Dunk 69, P-6000 84, V5 RNR 75.
 
-**Where things are**: `web/src/tabs/` one file per tab, `components/charts/` (hover box, bars, columns, lines), `components/ui/` (card, table, dropdown, panel, photo), `CalcSheet.tsx` + `lib/calc.ts` (the "How is this worked out?" window), `lib/brand.ts` (all colours), `lib/state.ts` (page address and remembered choices), `lib/data.ts` (loads only the files a tab needs, a missing file never breaks the page).
+**Weeks, signs and answers** (also in `shared/measure.mjs`; wording in `shared/report.mjs`):
+- Week 1 = 29 Dec to 4 Jan, and so on. Month 1 = days 1 to 28. A week needs 4 good days per store, else "Not enough days". Unfinished = "so far". Week against week from day 14 (11 Jan).
+- Change since the start (`startChange`): from day 14 the last 7 days against the first 7, same stores only. Days 6 to 13: the 3-day comparison, "so far".
+- Three signs per Nike group: on sale (2 points fewer = good), against rivals (group change minus rivals' change), best-seller page (more families 2 places up than down = good). "On the page" = there on more than half of the days read. A women's listing is shown, not counted. Air Jordan 1 Mid and High are not counted.
+- Answer: 2+ good and none bad = Getting better; 2+ bad and none good = Getting worse; both = Mixed; else Steady; under 2 readable signs = Not enough data; before day 14 = Too early to say.
+- Sizes in stock are shown but are never a sign: fewer sizes can mean buying or less supply.
+- "Do the signs agree?" is for the 7 Nike families only, because rivals are not on Nike.com: Agree = on sale and best-seller page say the same.
 
-**Design rules**: only font Rubik and only 4 sizes (24, 16, 14, 12). Group colours and store colours never on one chart. Never colour alone. Titles are short questions. No scatter, bubble, radar, gauge, pie, donut, 3D or double scale. Every mark has a hover box that works by mouse, tap and keyboard and stays on the screen. No sub-tab longer than about 1.5 screens at 1440 x 900.
+**The texts** (`shared/report.mjs` fixed sentences, `scripts/lib/report-check.mjs` the check, `scripts/lib/report-writer.mjs` the steps):
+- Fixed sentences are always made first. Then one AI call with only our list of facts: no store text. The AI writes placeholders such as `{f1}` and `{f1.move}`; our code puts in every name, number and movement word, and sets the colour.
+- Refused: a digit or number word, an unknown placeholder, a movement word of its own, more than 16 words, a reason, a claim about sales or demand, a judgement, a missing movement. One more try, then the fixed sentences. At most 2 calls a day, no call when the facts did not change.
+- The page uses `report.json` only when its `key` fits the numbers on the page. Otherwise it shows the fixed sentences itself.
+
+**Save as PDF** (`components/report/Print.tsx`): builds the three Report views on hidden A4 landscape sheets, scales each to one page, then opens the print window.
+
+**Where things are**: `web/src/tabs/` one file per tab, `components/report/` the Report views, `components/FamilyRows.tsx` the short rows on a phone, `components/ui/ScrollBox.tsx` the fade and "9 more below", `components/charts/` (hover box, bars, columns, lines), `components/ui/` (card, table, dropdown, panel, photo), `CalcSheet.tsx` + `lib/calc.ts` (the "How is this worked out?" window), `lib/brand.ts` (all colours), `lib/state.ts` (page address and remembered choices), `lib/data.ts` (loads only the files a tab needs, a missing file never breaks the page).
+
+**Design rules**: only font Rubik and only 4 sizes (24, 16, 14, 12). Group colours and store colours never on one chart. Never colour alone. Titles are short questions. No scatter, bubble, radar, gauge, pie, donut, 3D or double scale. Every mark has a hover box that works by mouse, tap and keyboard and stays on the screen. No sub-tab longer than about 1.5 screens at 1440 x 900. On a phone Big Picture and Over time stay under about 2,000 px.
+Dick's has a neutral grey-blue. Green and red mean good and bad for Nike, always with an icon or word; a rival's change is never coloured good or bad.
 Plain words only: "On sale", "Full price", "Sizes in stock", "Sold out", "Back in stock", "Place on best-seller page".
 
 **Test data** (for example 30 days) belongs in a temporary folder. Never in `/public`, never committed.

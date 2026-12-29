@@ -16,6 +16,7 @@ import { Columns } from '../components/charts/Columns';
 import { Lines } from '../components/charts/Lines';
 import { Card, CardHeader, Loading } from '../components/ui/Card';
 import { FilterRow, Segmented } from '../components/ui/Controls';
+import { ScrollBox } from '../components/ui/ScrollBox';
 
 const QUESTION: Record<Measure, string> = { sale: 'Who has more colours on sale?', discount: 'Who gives bigger discounts?', sizes: 'Who has more sizes in stock?' };
 const LINE: Record<Measure, string> = { sale: 'Share of colours on sale today', discount: 'Average discount over all colours today', sizes: 'Share of our 9 sizes in stock today' };
@@ -53,7 +54,7 @@ export default function Rivals() {
           {level === 'groups' ? <>
             <Columns label={LINE[measure]} height={330} max={measure === 'sizes' ? 1 : undefined} format={(n) => pct(n)} groups={groups.map((x) => ({ label: [GROUP[x.g].name], bars: [{ id: x.g, value: x.value, color: GROUP[x.g].color, text: pct(x.value), tip: tip(GROUP[x.g].name, x.g, lead(x.g), x.value, date), open: () => calc({ group: x.g }) }] }))} />
             <div className="mt-3 grid grid-cols-3 gap-2 pl-[44px]">{groups.map((x) => <div key={x.g} className="flex flex-wrap items-center justify-center gap-1.5"><ChangeArrow change={x.change} good={better} /><CalcButton what={GROUP[x.g].name} onClick={() => calc({ group: x.g })} /></div>)}</div>
-          </> : <div className="thin-scroll overflow-x-auto"><div className="min-w-[880px] xl:min-w-0"><Columns label={LINE[measure]} height={340} max={measure === 'sizes' ? 1 : undefined} format={(n) => pct(n)} groups={families.map(({ f, value }) => ({ label: split(f.name), bars: [{ id: f.id, value, color: GROUP[f.group].color, text: pct(value), tip: tip(f.name, f.group, familyPhoto(products, f.id), value, date), open: () => openFamily(f.id) }] }))} /></div>{measure !== 'sizes' && <p className="mt-2 text-label text-grey">Air Jordan 1 Mid and High are shown, but do not count in the group.</p>}</div>}
+          </> : <ScrollBox><div className="min-w-[880px] xl:min-w-0"><Columns label={LINE[measure]} height={340} max={measure === 'sizes' ? 1 : undefined} format={(n) => pct(n)} groups={families.map(({ f, value }) => ({ label: split(f.name), bars: [{ id: f.id, value, color: GROUP[f.group].color, text: pct(value), tip: tip(f.name, f.group, familyPhoto(products, f.id), value, date), open: () => openFamily(f.id) }] }))} /></div>{measure !== 'sizes' && <p className="mt-2 text-label text-grey">Air Jordan 1 Mid and High are shown, but do not count in the group.</p>}</ScrollBox>}
         </Card>
         <Card>
           <CardHeader icon={LineChart} title="Is the gap getting smaller?" line={`${MEASURE[measure].name}, each day, same stores every day`} />

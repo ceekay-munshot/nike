@@ -18,14 +18,15 @@ export function buildDicks({ days, shoes, now }) {
   const f = Object.values(last?.dicks.families || {});
   const ok = f.filter((x) => x.status === 'ok');
   const confirmed = Object.values(readings).filter((r) => r.confirmed).length;
+  const by = (how) => Object.values(readings).filter((r) => r.confirmed && (r.matchedBy || 'photo name') === how).length;
   const lastGoodAt = withDicks.flatMap((d) => Object.values(d.dicks.families).filter((x) => x.status === 'ok').map((x) => x.readAt)).sort().at(-1) || null;
   const message = !last ? `${NAME} has not been read yet.`
     : !isToday ? `${NAME} was not read today. The last reading is from ${last.date}.`
-      : `${NAME} answered for ${ok.length} of ${f.length} family pages, and ${confirmed} of our ${shoes.length} shoes could be confirmed by its photo name.`;
+      : `${NAME} answered for ${ok.length} of ${f.length} family pages, and ${confirmed} of our ${shoes.length} shoes could be confirmed${confirmed ? ` (${by('photo name')} by photo name, ${by('style number')} by style number)` : ''}.`;
   return {
     file: {
       updatedAt: now, name: NAME, startedOn: withDicks[0]?.date || null, date: last?.date || null,
-      note: 'Shown separately. Never part of an average or a trend. available = at least one size can be bought online now. Back-order and in-store-only are counted apart. A shoe is filled in only when a photo name on the page carries its exact style code.',
+      note: 'Shown separately. Never part of an average or a trend. available = at least one size can be bought online now. Back-order and in-store-only are counted apart. A shoe is filled in only when a photo name on the page carries its exact style code, or when the store\'s own style number is ours on exactly one colour of the page (matchedBy).',
       columns: ['date', 'family', 'status', 'listed', 'available', 'onSale', 'saleUnknown', 'backOrderOnly', 'storeOnly', 'stockNotShown'],
       rows,
       urls: Object.fromEntries(Object.entries(last?.dicks.families || {}).map(([k, x]) => [k, x.url.split('?')[0]])),

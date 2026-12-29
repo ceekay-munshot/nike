@@ -86,3 +86,97 @@ test('price on a day: a sold-out or failed day shows the last known price, never
   assert.deepEqual(m.priceAt(history, 'X', 'nike', D(4)), { date: D(4), price: 70, discount: 0.3 });
   assert.equal(m.priceAt(history, 'X', 'dtlr', D(4)), null);
 });
+
+// --- weeks, signs and answers ---
+const S = m.dateOfDay;
+const many = (days, f) => Array.from({ length: days }, (_, i) => i + 1).flatMap(f);
+const rank = (list) => ({ stores: { nike: { days: list.map(([d, positions, status = 'ok']) => ({ date: D(d), status, positions })) } } });
+const at = (position, who = "Men's Shoes") => ({ position, who });
+const all = { families: [{ id: 'af1', group: 'Established', brand: 'Nike' }, { id: 'dunk', group: 'Established', brand: 'Nike' }, { id: 'aj1mid', group: 'Established', brand: 'Jordan', familyLevelOnly: true }, { id: 'p6000', group: 'Newer', brand: 'Nike' }, { id: 'samba', group: 'Rivals', brand: 'adidas' }], shoes: [{ code: 'A', family: 'af1', brand: 'Nike' }, { code: 'Z', family: 'samba', brand: 'adidas' }] };
+const last = (list) => list[list.length - 1];
+
+test('weeks and months: 29 Dec to 4 Jan is week 1, 5 to 11 Jan is week 2, month 1 is days 1 to 28', () => {
+  const start = '2026-12-29';
+  assert.deepEqual(m.weeksTo(start, '2027-01-07').map((w) => [w.number, w.from, w.to, w.day, w.finished]), [[1, '2026-12-29', '2027-01-04', 7, true], [2, '2027-01-05', '2027-01-11', 3, false]]);
+  assert.equal(last(m.weeksTo(start, '2027-01-11')).finished, true);
+  assert.deepEqual(m.monthsTo(start, '2027-01-26').map((w) => [w.number, w.from, w.to, w.finished]), [[1, '2026-12-29', '2027-01-25', true], [2, '2027-01-26', '2027-02-22', false]]);
+  assert.equal(S(start, 14), '2027-01-11');
+});
+test('a week needs 4 good days, and a store with fewer is left out', () => {
+  const rows = many(7, (d) => [row(d, 'af1', 'nike', 10, 5), row(d, 'af1', 'champs', 10, 1, d <= 4 ? 'blocked' : 'ok')]);
+  const input = { measure: 'sale', scope: { family: 'af1' }, products: all, families: { columns, rows } };
+  assert.equal(m.weekNumber(input, last(m.weeksTo(D(1), D(3)))).value, null);
+  const w = m.weekNumber(input, last(m.weeksTo(D(1), D(7))));
+  near(w.value, 0.5); assert.equal(w.used.length, 1); assert.equal(w.leftOut[0].days, 3);
+});
+test('week against week: nothing before day 14, then the same stores only', () => {
+  const rows = many(16, (d) => [row(d, 'af1', 'nike', 100, d <= 7 ? 50 : 40), ...(d > 7 ? [row(d, 'af1', 'dtlr', 100, 90)] : [])]);
+  const week = (today, n = 2) => m.weekNumber({ measure: 'sale', scope: { family: 'af1' }, products: all, families: { columns, rows } }, m.weeksTo(D(1), D(today))[n - 1]);
+  assert.equal(week(13).change, null);
+  near(week(14).change.points, -10); assert.equal(week(14).change.used.length, 1);
+  assert.equal(week(16, 1).change, null); // week 1 has no week before
+  assert.equal(week(16, 3).change, null); // 2 days are not enough
+});
+test('a true change of 2 points counts as moved, 1.9 does not', () => {
+  const change = (a, b) => { const rows = many(14, (d) => [row(d, 'af1', 'nike', 1000, d <= 7 ? a : b)]); return m.startChange(m.buildItems({ measure: 'sale', scope: { family: 'af1' }, products: all, families: { columns, rows } }), D(1), D(14)).direction; };
+  assert.equal(change(420, 400), 'down'); assert.equal(change(420, 401), 'steady'); assert.equal(change(290, 310), 'up');
+});
+test('change since the start: day 6 to 13 as before, from day 14 the last 7 days against the first 7', () => {
+  const rows = many(30, (d) => [row(d, 'af1', 'nike', 100, d <= 7 ? 50 : d <= 23 ? 45 : 30)]);
+  const items = m.buildItems({ measure: 'sale', scope: { family: 'af1' }, products: all, families: { columns, rows } });
+  assert.equal(m.startChange(items, D(1), D(5)), null);
+  assert.equal(m.startChange(items, D(1), D(13)).label, 'since we started');
+  near(m.startChange(items, D(1), D(30)).points, -20);
+  near(m.changeOf(items, D(1), D(23)).points, 0);
+});
+test('best-seller page: moved by 2 places, entered, left, off the page, and women\'s listings never count', () => {
+  const w = (a, b, days = 14) => m.placeChange(rank(many(days, (d) => [[d, { af1: d <= 7 ? a : b }]])), 'af1', { earlier: [D(1), D(7)], later: [D(8), D(14)], need: 4, label: 'x' });
+  assert.equal(w(at(9), at(7)).direction, 'up'); assert.equal(w(at(9), at(8)).direction, 'steady'); assert.equal(w(at(7), at(9)).direction, 'down');
+  assert.equal(w(at(null), at(20)).entered, true); assert.equal(w(at(20), at(null)).left, true);
+  assert.equal(w(at(null), at(null)).direction, 'steady');
+  assert.equal(w(at(20, "Women's Shoes"), at(4)), null);
+  assert.equal(w(at(9), at(7), 9), null); // the page was read on 2 days only in the second period
+  const over = m.placeOver(rank([[1, { af1: at(4) }], [2, { af1: at(6) }], [3, { af1: at(8) }], [4, { af1: at(null) }], [5, {}, 'blocked']]), 'af1', [D(1), D(7)]);
+  assert.deepEqual([over.days, over.daysOn, over.place], [4, 3, 6]);
+  assert.equal(m.placeOver(rank(many(4, (d) => [[d, { af1: at(5, "Women's Shoes") }]])), 'af1', [D(1), D(7)]).womens, true);
+});
+test('sizes that came back are counted per week, and compared for shoes read well in both weeks', () => {
+  const history = { series: { 'A|nike': many(14, (d) => [[D(d), 'in_stock', 1, 0, '111111111']]), 'A|champs': many(14, (d) => [[D(d), d < 8 ? 'blocked' : 'in_stock', 1, 0, d < 8 ? null : '111111111']]) } };
+  const e = (d, store, sizes) => ({ date: D(d), type: 'restock', family: 'af1', code: 'A', store, sizes });
+  const events = { events: [e(2, 'nike', ['8']), e(9, 'nike', ['8', '9', '10']), e(10, 'champs', ['8', '9', '10', '11']), { ...e(9, 'nike', ['12']), type: 'sold_out' }] };
+  const r = m.sizesBack({ products: all, history, events, family: 'af1' }, m.weeksTo(D(1), D(14))[1]);
+  assert.equal(r.value, 7); assert.equal(r.change.sizes, 2); assert.equal(r.change.direction, 'up');
+  assert.equal(m.sizesBack({ products: all, history, events, family: 'af1' }, m.weeksTo(D(1), D(3))[0]).value, null);
+});
+const world = (days, sale, places) => ({ products: all, history: { series: {} }, families: { columns, rows: many(days, (d) => ['af1', 'dunk', 'p6000', 'samba'].map((f) => row(d, f, 'nike', 100, sale(f, d)))) }, rankings: rank(many(days, (d) => [[d, places(d)]])), start: D(1), date: D(days) });
+const signs = (group, w) => { const s = m.signsFor({ group, ...w }); return [s.sale.tone, s.rivals.tone, s.page.tone, m.answerOf(s, m.dayNumber(w.start, w.date))]; };
+test('three signs: on sale, against rivals, best-seller page', () => {
+  const calm = () => ({ af1: at(5), dunk: at(9), p6000: at(12) });
+  // sales end for everyone: classics 10 points fewer, rivals 10 points fewer -> good, but level with rivals
+  assert.deepEqual(signs('Established', world(14, (f, d) => (d <= 7 ? 50 : 40), calm)), ['good', 'steady', 'steady', 'steady']);
+  // classics fall by 10, rivals by 2 -> better than rivals too
+  assert.deepEqual(signs('Established', world(14, (f, d) => (d <= 7 ? 50 : f === 'samba' ? 48 : 40), calm)), ['good', 'good', 'steady', 'better']);
+  assert.deepEqual(signs('Established', world(14, (f, d) => (d <= 7 ? 50 : f === 'samba' ? 50 : 60), calm)), ['bad', 'bad', 'steady', 'worse']);
+  assert.deepEqual(signs('Newer', world(14, (f, d) => (d <= 7 ? 50 : f === 'samba' ? 50 : 40), (d) => ({ p6000: at(d <= 7 ? 10 : 14) }))), ['good', 'good', 'bad', 'mixed']);
+  // one family up and one down cancel out
+  assert.equal(signs('Established', world(14, () => 50, (d) => ({ af1: at(d <= 7 ? 9 : 4), dunk: at(d <= 7 ? 4 : 9) })))[2], 'steady');
+});
+test('the answer: too early before day 14, not enough data with fewer than 2 signs', () => {
+  const calm = () => ({ af1: at(5) });
+  assert.deepEqual(signs('Established', world(5, () => 50, calm)), [null, null, null, 'early']);
+  assert.deepEqual(signs('Established', world(13, (f, d) => (d <= 7 ? 50 : 40), calm)).slice(0, 1).concat(signs('Established', world(13, () => 50, calm))[3]), ['good', 'early']);
+  const s = (a, b, c) => m.answerOf({ sale: { tone: a }, rivals: { tone: b }, page: { tone: c } }, 14);
+  assert.deepEqual([s('good', null, null), s('good', 'good', null), s('good', 'steady', 'steady'), s('good', 'bad', 'steady'), s('bad', 'bad', 'steady'), s('good', 'good', 'bad'), s('steady', 'steady', null)], ['missing', 'better', 'steady', 'mixed', 'worse', 'mixed', 'steady']);
+});
+test('per family: agree only when both say the same, too early before day 14', () => {
+  const w = world(14, (f, d) => (d <= 7 ? 50 : 40), (d) => ({ af1: at(d <= 7 ? 9 : 4), dunk: at(5), p6000: at(3, "Women's Shoes") }));
+  const r = (family, x = w) => m.familySigns({ family, ...x }).result;
+  assert.deepEqual([r('af1'), r('dunk'), r('p6000')], ['agree', 'mixed', 'missing']);
+  assert.equal(r('af1', { ...w, date: D(13) }), 'early');
+});
+test('readings that worked: rivals are not expected at Nike, a missed day is 0%', () => {
+  const history = { series: { 'A|nike': [[D(1), 'in_stock', 1, 0, '1']], 'Z|nike': [[D(1), 'not_listed', null, null, null]], 'A|dtlr': [[D(1), 'sold_out', null, null, '0']], 'Z|dtlr': [[D(1), 'blocked', null, null, null]] } };
+  const r = m.readingShares({ products: all, history, days: [D(1), D(2)], stores: ['nike', 'dtlr'] });
+  assert.deepEqual(r.map((s) => [s.expected, ...s.days.map((d) => d.share)]), [[1, 1, 0], [2, 0.5, 0]]);
+  assert.deepEqual([1, 0.95, 0.9, 0.8, 0.79, 0].map(m.shareTone), ['good', 'good', 'part', 'part', 'bad', 'bad']);
+});

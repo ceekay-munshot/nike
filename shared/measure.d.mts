@@ -41,3 +41,46 @@ export interface DicksRow { date: string; family: string; status: string; listed
 export function dicksShare(row?: DicksRow): { value: number | null; known?: number; reason?: string };
 export function fullPriceChange(c: Change | null): Change | null;
 export function priceAt(history: History | null | undefined, code: string, store: string, date: string): { date: string; price: number; discount: number | null } | null;
+import type { Events, Latest } from '../web/src/types';
+export const WEEK_DAYS: number;
+export const MONTH_DAYS: number;
+export const LEAST_GOOD_DAYS: number;
+export const PLACE_STEP: number;
+export const LEAST_SHARE: number;
+export interface Block { number: number; from: string; to: string; last: string; day: number; length: number; finished: boolean }
+export interface WeekPart { key: string; path: string[]; family: string; store: string; shoe: string | null; days: number; value: number | null }
+export interface WeekNumber { value: number | null; used: WeekPart[]; leftOut: WeekPart[]; change: Change | null }
+export interface PlaceOver { days: number; daysOn: number; onPage: boolean | null; place: number | null; womens: boolean }
+export interface PlaceChange { before: number | null; after: number | null; earlier: [string, string]; later: [string, string]; label: string; places: number | null; direction: 'up' | 'down' | 'steady'; entered?: boolean; left?: boolean; off?: boolean }
+export interface BackChange { before: number; after: number; sizes: number; direction: 'up' | 'down' | 'steady'; label: string }
+export interface WeekRow { family: string; sale: WeekNumber; discount: WeekNumber; sizes: WeekNumber | null; back: { value: number | null; change: BackChange | null } | null; place: (PlaceOver & { change: PlaceChange | null }) | null }
+export interface ReportFiles { products: Products; families?: Families | null; history?: History | null; events?: Events | null; rankings?: Rankings | null }
+export type Tone = 'good' | 'bad' | 'steady';
+export interface Signs {
+  sale: { tone: Tone | null; points: number | null; change: Change | null };
+  rivals: { tone: Tone | null; points: number | null; group: Change | null; rivals: Change | null };
+  page: { tone: Tone | null; up: string[]; down: string[]; moves: { family: string; change: PlaceChange | null; womens: boolean }[] };
+  sizes: { change: Change | null };
+  label: string | null;
+}
+export type Answer = 'early' | 'missing' | 'better' | 'worse' | 'mixed' | 'steady';
+export const SIGN_NAMES: Record<'sale' | 'rivals' | 'page', string>;
+export const ANSWERS: Record<Answer, string>;
+export function startChange(items: Item[], start: string, today: string): Change | null;
+export function weeksTo(start: string, date: string): Block[];
+export function monthsTo(start: string, date: string): Block[];
+export function dateOfDay(start: string, n: number): string;
+export function weekNumber(input: Omit<NumberInput, 'date' | 'start'>, week: Block): WeekNumber;
+export function isWomens(who?: string): boolean;
+export function placeOver(rankings: Rankings | null | undefined, family: string, span: [string, string], need?: number, counted?: boolean): PlaceOver;
+export function weekRow(files: ReportFiles, family: string, week: Block): WeekRow;
+export function goodDays(families: Families | null | undefined, week: Block): { date: string; state: 'good' | 'missed' | 'later' }[];
+export function signsFor(input: ReportFiles & { group: string; start: string; date: string }): Signs;
+export function answerOf(signs: Signs, day: number): Answer;
+export interface FamilySigns { family: string; sale: Change | null; page: PlaceChange | null; sizes: Change | null; tones: { sale: Tone | null; page: Tone | null }; result: 'early' | 'missing' | 'agree' | 'mixed'; womens: boolean }
+export function familySigns(input: ReportFiles & { family: string; start: string; date: string }): FamilySigns;
+export function readingShares(input: { products: Products; history?: History | null; days: string[]; stores?: string[] }): { store: string; expected: number; days: { date: string; good: number; share: number }[] }[];
+export function shareTone(share: number): 'good' | 'part' | 'bad';
+export function firstDay(products?: Products | null, latest?: Latest | null): string;
+export interface Fact { id: string; kind: 'sale' | 'page' | 'rivals' | 'back' | 'sizes'; group?: 'Established' | 'Newer' | 'Rivals'; family?: string; value: number | null; weekly: boolean; change: (Partial<Change> & Partial<PlaceChange> & { direction: 'up' | 'down' | 'steady'; label: string }) | null; tone: Tone | 'none' }
+export function reportFacts(input: ReportFiles & { start: string; date: string }): { week: Block; day: number; facts: Fact[] };

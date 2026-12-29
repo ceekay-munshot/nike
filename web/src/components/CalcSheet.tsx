@@ -8,7 +8,7 @@ import { useDialog } from './ui/Panel';
 export function CalcButton({ onClick, light = false, what }: { onClick: () => void; light?: boolean; what: string }) {
   return (
     <button type="button" onClick={(e) => { e.stopPropagation(); onClick(); }} title="How is this worked out?" aria-label={`How is this worked out? ${what}`}
-      className={`inline-grid h-6 w-6 shrink-0 place-items-center rounded-md align-middle transition ${light ? 'bg-white/20 text-white outline-white hover:bg-white/40' : 'bg-brand/10 text-brand hover:bg-brand/20'}`}><Calculator size={14} strokeWidth={2.3} /></button>
+      className={`inline-grid h-6 w-6 shrink-0 print:hidden place-items-center rounded-md align-middle transition ${light ? 'bg-white/20 text-white outline-white hover:bg-white/40' : 'bg-brand/10 text-brand hover:bg-brand/20'}`}><Calculator size={14} strokeWidth={2.3} /></button>
   );
 }
 
