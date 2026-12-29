@@ -1,29 +1,30 @@
 {
- "updatedAt":"2026-12-29T10:34:11.241Z",
+ "updatedAt":"2026-12-29T12:00:52.540Z",
  "date":"2026-12-29",
  "day":1,
- "key":"4a7d9572",
- "by":"ai",
- "model":"global.anthropic.claude-sonnet-4-6",
- "writtenAt":"2026-12-29T10:34:11.241Z",
+ "key":"e86cdb24",
+ "by":"rules",
+ "model":null,
+ "writtenAt":"2026-12-29T12:00:52.540Z",
  "points":[
   {"fact":"f1","text":"Nike classics: 43% of colours on sale today."},
   {"fact":"f2","text":"Nike newer: 31% of colours on sale today."},
-  {"fact":"f4","text":"Air Jordan 1 Mid: place 5 on Nike.com's best-seller page today."},
-  {"fact":"f5","text":"Nike classics: 87% of sizes in stock today."}
+  {"fact":"f3","text":"Rivals: 27% of colours on sale today."},
+  {"fact":"f4","text":"Air Jordan 1 Mid: place 5 on Nike.com's best-seller page today."}
  ],
  "lines":{
   "Established":"First signs on 3 Jan, first answer on 11 Jan.",
   "Newer":"First signs on 3 Jan, first answer on 11 Jan."
  },
- "tried":true,
+ "tried":false,
  "facts":[
   {"id":"f1","kind":"sale","tone":"none","group":"Established","value":0.432448,"weekly":false,"direction":null,"words":{"name":"Nike classics","value":"43% of colours on sale","move":null,"when":null}},
   {"id":"f2","kind":"sale","tone":"none","group":"Newer","value":0.310278,"weekly":false,"direction":null,"words":{"name":"Nike newer","value":"31% of colours on sale","move":null,"when":null}},
   {"id":"f3","kind":"sale","tone":"none","group":"Rivals","value":0.27015,"weekly":false,"direction":null,"words":{"name":"Rivals","value":"27% of colours on sale","move":null,"when":null}},
   {"id":"f4","kind":"page","tone":"none","family":"aj1mid","value":5,"weekly":false,"direction":null,"words":{"name":"Air Jordan 1 Mid","value":"place 5 on Nike.com's best-seller page","move":null,"when":null}},
   {"id":"f5","kind":"sizes","tone":"none","group":"Established","value":0.869285,"weekly":false,"direction":null,"words":{"name":"Nike classics","value":"87% of sizes in stock","move":null,"when":null}},
-  {"id":"f6","kind":"sizes","tone":"none","group":"Newer","value":0.795238,"weekly":false,"direction":null,"words":{"name":"Nike newer","value":"80% of sizes in stock","move":null,"when":null}}
+  {"id":"f6","kind":"sizes","tone":"none","group":"Newer","value":0.795238,"weekly":false,"direction":null,"words":{"name":"Nike newer","value":"80% of sizes in stock","move":null,"when":null}},
+  {"id":"f7","kind":"label","tone":"none","family":"af1","value":1989,"weekly":false,"direction":null,"words":{"name":"Air Force 1 White/White","value":"1,989 bought in 7 days, Foot Locker's own label","move":null,"when":null}}
  ],
  "answers":{
   "Established":{"answer":"early","line":"First signs on 3 Jan, first answer on 11 Jan.","signs":{"sale":{"tone":null,"points":null},"rivals":{"tone":null,"points":null},"page":{"tone":null,"up":[],"down":[]}}},
