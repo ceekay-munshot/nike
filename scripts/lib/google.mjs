@@ -88,17 +88,18 @@ export function cleanLink(link) {
 }
 
 /**
- * Which products of the first list are worth opening, best first. The title must have the model words and must not be for kids or women.
- * Order: our style code in the title, then one of our two stores as the seller, then several sellers, then the rest. A colour word is only a bonus.
+ * Which products of a list are worth opening, best first. The title must have the model words and must not be for kids or women.
+ * Order: sold by one of our two stores, then several sellers. Our style code in the title and the colour words are only a bonus.
+ * A product with one other seller is never opened: on 29 Dec 2026 all ten of those held only that seller (Poshmark, eBay ...).
  */
 export function choose(results, stores, shoe, colour) {
   const model = words(modelOf(shoe)).filter((w) => w !== '07'), tones = [...new Set(words(colour))];
   const heights = ['high', 'mid'].filter((w) => !words(shoe.name).includes(w));
   const fits = (t) => (model.every((w) => words(t).includes(w)) || flat(t).includes(model.join(''))) && !has(t, [...KIDS, ...WOMEN, ...heights]);
-  const isOurs = (r) => stores.some((s) => String(r.source ?? '').trim().toLowerCase() === s.name.toLowerCase());
-  return results.map((r, i) => ({ r, i, ours: isOurs(r), tier: flat(r.title).includes(flat(shoe.code)) ? 0 : isOurs(r) ? 1 : r.multiple_sources ? 2 : 3, tones: tones.filter((w) => words(r.title).includes(w)).length }))
-    .filter(({ r }) => r.immersive_product_page_token && fits(r.title)).sort((a, b) => a.tier - b.tier || b.tones - a.tones || a.i - b.i);
+  return results.map((r, i) => ({ r, i, ours: soldByUs(r, stores), code: flat(r.title).includes(flat(shoe.code)), tones: tones.filter((w) => words(r.title).includes(w)).length }))
+    .filter(({ r, ours }) => r.immersive_product_page_token && (ours || r.multiple_sources) && fits(r.title)).sort((a, b) => b.ours - a.ours || b.code - a.code || b.tones - a.tones || a.i - b.i);
 }
+const soldByUs = (r, stores) => stores.some((s) => String(r.source ?? '').trim().toLowerCase() === s.name.toLowerCase());
 
 /** What we may still ask today. days: the day files, with day.google.searches. */
 export function budgetFor(days, date, plan) {
@@ -108,42 +109,47 @@ export function budgetFor(days, date, plan) {
 }
 
 /**
- * Reads one shoe with one search, then opens one product, or two when the first has no sure price of our stores.
- * Returns { prices, answer } or { problem, answer }. answer = what Google really said, for data/google-trial.json.
+ * The two questions for one shoe. Never with the style code: Google then answers with resellers who write codes in their titles.
+ * The second one names our stores, so "not available" also means: not even when we ask for them by name.
+ */
+export const questionsFor = (shoe, colour, stores) => {
+  const name = `${shoe.brand} Men's ${modelOf(shoe).replace(new RegExp(`^${shoe.brand} `, 'i'), '')}`;
+  return [`${name} ${[...new Set(String(colour ?? '').split('/'))].slice(0, 3).join(' ')}`.trim(), `${name} ${stores.map((s) => s.name).join(' ')}`];
+};
+/**
+ * Reads one shoe: one question and one product, and once more with the second question when there is no sure price of our stores yet.
+ * At most 4 searches. Returns { prices, answer } or { problem, answer }. answer = what Google really said, for data/google-trial.json.
  */
 export async function readShoe(shoe, colour, stores, ask) {
-  const answer = { asked: `${shoe.brand} ${modelOf(shoe).replace(new RegExp(`^${shoe.brand} `, 'i'), '')} ${shoe.code}`, products: [], opened: [] };
-  const none = (reason) => Object.fromEntries(stores.map((s) => [s.id, { reason }]));
-  const first = await ask({ engine: 'google_shopping', q: answer.asked, gl: 'us', hl: 'en', location: 'United States' });
-  if (first.empty) return { prices: none('Google shows no offer'), answer };
-  if (!first.json) return { problem: first.problem || 'Google service: no answer.', answer };
-  const results = [first.json.shopping_results, ...(first.json.categorized_shopping_results || []).map((c) => c.shopping_results)].filter(Array.isArray).flat();
-  answer.products = results.slice(0, 10).map((r) => ({ title: r.title ?? null, seller: r.source ?? null, price: r.extracted_price ?? r.price ?? null, severalSellers: !!r.multiple_sources }));
-  answer.productsInAll = results.length;
-  if (!results.length || !results.some((r) => r.title && r.source)) return { problem: `Google service: the product list looks different now. It holds: ${Object.keys(first.json).join(', ')}.`, answer };
-  const list = choose(results, stores, shoe, colour);
-  if (!list.length) return { prices: none('no product with this model in the title'), answer };
-
-  let prices = null;
-  for (let n = 0; n < 2; n++) {
-    // the second product: one that our two stores sell themselves, if there is one left
-    const pick = n === 0 ? list[0] : list.slice(1).find((x) => x.ours) ?? list[1];
-    if (!pick) break;
+  const answer = { questions: [], opened: [] }, seen = new Set();
+  let prices = null, listed = false;
+  for (const asked of questionsFor(shoe, colour, stores)) {
+    const first = await ask({ engine: 'google_shopping', q: asked, gl: 'us', hl: 'en', location: 'United States' });
+    if (first.empty) { answer.questions.push({ asked, productsInAll: 0 }); continue; }
+    if (!first.json) { if (prices) break; return { problem: first.problem || 'Google service: no answer.', answer }; }
+    const results = [first.json.shopping_results, ...(first.json.categorized_shopping_results || []).map((c) => c.shopping_results)].filter(Array.isArray).flat();
+    if (!results.some((r) => r.title && r.source)) { if (prices) break; return { problem: `Google service: the product list looks different now. It holds: ${Object.keys(first.json).join(', ')}.`, answer }; }
+    const short = (r) => ({ title: r.title ?? null, seller: r.source ?? null, price: r.extracted_price ?? r.price ?? null, severalSellers: !!r.multiple_sources });
+    answer.questions.push({ asked, productsInAll: results.length, products: results.slice(0, 10).map(short), soldByOurStores: results.map((r, i) => ({ place: i + 1, ...short(r) })).filter((x) => soldByUs({ source: x.seller }, stores)) });
+    listed = true;
+    const pick = choose(results, stores, shoe, colour).find((x) => !seen.has(`${x.r.title}|${x.r.source}`));
+    if (!pick) continue;
+    seen.add(`${pick.r.title}|${pick.r.source}`);
     const got = await ask({ engine: 'google_immersive_product', page_token: pick.r.immersive_product_page_token, more_stores: 'true' });
     const offers = got.json?.product_results?.stores;
     if (!Array.isArray(offers) || !offers.some((o) => o.name && o.link)) {
       if (prices) break; // the first product was read well, so its answer stands
       return { problem: got.json ? `Google service: the list of sellers looks different now. It holds: ${Object.keys(got.json.product_results ?? got.json).join(', ')}.` : got.problem || 'Google service: no list of sellers.', answer };
     }
-    const why = (o) => { const s = stores.find((x) => x.name.toLowerCase() === String(o.name ?? '').trim().toLowerCase()); if (!s) return { ok: false, reason: 'another seller' }; return judge(o, s, shoe, colour); };
-    answer.opened.push({ title: pick.r.title, seller: pick.r.source ?? null, chosenBecause: ['our style code is in the title', 'sold by one of our two stores', 'several sellers', 'nothing better in the list'][pick.tier], moreSellersOnNextPage: !!got.json.product_results.stores_next_page_token,
+    const why = (o) => { const s = stores.find((x) => x.name.toLowerCase() === String(o.name ?? '').trim().toLowerCase()); return s ? judge(o, s, shoe, colour) : { ok: false, reason: 'another seller' }; };
+    answer.opened.push({ title: pick.r.title, seller: pick.r.source ?? null, chosenBecause: pick.ours ? 'sold by one of our two stores' : 'several sellers', moreSellersOnNextPage: !!got.json.product_results.stores_next_page_token,
       sellers: offers.map((o) => { const j = why(o); return { seller: o.name ?? null, title: o.title ?? null, link: cleanLink(o.link), price: o.extracted_price ?? null, accepted: j.ok, why: j.ok ? j.matchedBy : j.reason }; }) });
     const now = Object.fromEntries(stores.map((s) => [s.id, priceFrom(offers, s, shoe, colour)]));
     // a refused offer says more than "not in the list", so the clearer reason stays
     prices = prices ? Object.fromEntries(stores.map((s) => [s.id, now[s.id].price || prices[s.id].reason === 'not in the list of sellers' ? now[s.id] : prices[s.id]])) : now;
     if (stores.some((s) => prices[s.id].price)) break;
   }
-  return { prices, answer };
+  return { prices: prices ?? Object.fromEntries(stores.map((s) => [s.id, { reason: listed ? 'no product of this store and none with several sellers' : 'Google shows no offer' }])), answer };
 }
 
 /** One trends search: { weeks: [{ from, values: { af1: 80 } }], tooFew: ['v5rnr'] }. */
@@ -166,8 +172,9 @@ export function joinTrends(one, two) {
 
 const lastWith = (days, date, has) => [...days].reverse().find((d) => d.date <= date && has(d.google || {}));
 
-/** The rules of the trial. Raise it when they change: the trial then runs once more. 1 = the first rules, which asked for the colour in the title. */
-export const TRIAL_VERSION = 2;
+/** The rules of the trial. Raise it when they change: the trial then runs once more. 1 = the first rules, which asked for the colour in the title.
+ * 2 = asked with the style code: Google answered with resellers, so no list with several sellers was opened. 3 = asks with model and colour, then with the store names. */
+export const TRIAL_VERSION = 3;
 const trialOf = (days, date) => lastWith(days, date, (g) => g.trial?.done && g.trial.version === TRIAL_VERSION)?.google.trial || null;
 /** A trial that broke off half way goes on with the shoes that are still missing. */
 const halfTrial = (days, date) => lastWith(days, date, (g) => g.trial && !g.trial.done && g.trial.version === TRIAL_VERSION)?.google.trial || null;
@@ -226,7 +233,7 @@ export async function visitGoogle({ days, date, shoes, colours, config, key, now
     const half = halfTrial(days, date), before = out.searches, spent = half?.searches || 0, mine = { ...half?.shoes }, answers = {};
     let broken = null;
     for (const code of config.trial.codes.filter((c) => !mine[c])) {
-      if (stop || left < 2 || spent + out.searches - before + 3 > config.trial.mostSearches) { broken ??= stop || 'Our own limit of searches was reached.'; break; }
+      if (stop || left < 2 || spent + out.searches - before + 4 > config.trial.mostSearches) { broken ??= stop || 'Our own limit of searches was reached.'; break; }
       const r = await readShoe(shoes.find((s) => s.code === code), colours[code], config.stores, search);
       answers[code] = { ...r.answer, ...(r.problem ? { problem: r.problem } : { result: r.prices }) };
       if (r.problem) { broken = r.problem; continue; }
@@ -234,7 +241,7 @@ export async function visitGoogle({ days, date, shoes, colours, config, key, now
       log(`Trial ${code}: ${config.stores.map((s) => `${s.name} ${r.prices[s.id].price ? `$${r.prices[s.id].price}` : r.prices[s.id].reason}`).join(' | ')}`);
     }
     const all = config.trial.codes.every((c) => mine[c]);
-    if (all && !half && !Object.values(answers).some((x) => x.opened.length)) broken = 'Google gave no list of sellers for any shoe.';
+    if (all && !half && !Object.values(answers).some((x) => x.questions.some((q) => q.productsInAll))) broken = 'Google showed no product for any shoe.';
     const sure = Object.fromEntries(config.stores.map((s) => [s.id, Object.values(mine).filter((p) => p[s.id].price).length]));
     trial = { version: TRIAL_VERSION, done: all && !broken, date, searches: spent + out.searches - before, sure, of: config.trial.codes.length, shoes: all && broken ? {} : mine, ...(broken && { reason: broken }) };
     out.trial = trial;

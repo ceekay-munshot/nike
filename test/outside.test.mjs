@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { codeIn, offerOf, percentForCode, readOffers } from '../scripts/lib/offers-page.mjs';
 import { readRelease, resultsReleases, visitResults } from '../scripts/lib/nike-results.mjs';
-import { TRIAL_VERSION, askSerpApi, budgetFor, choose, cleanLink, codeInAddress, googleDue, joinTrends, matchOf, mergeGoogle, priceFrom, readShoe, readTrends, visitGoogle } from '../scripts/lib/google.mjs';
+import { TRIAL_VERSION, askSerpApi, budgetFor, choose, cleanLink, codeInAddress, googleDue, joinTrends, questionsFor, matchOf, mergeGoogle, priceFrom, readShoe, readTrends, visitGoogle } from '../scripts/lib/google.mjs';
 import { buildOutside, mergeOutside } from '../scripts/lib/outside-build.mjs';
 import { CONFIG } from '../scripts/lib/sizes.mjs';
 import { fixture, shoe } from './helpers.mjs';
@@ -114,28 +114,33 @@ test('Google: which product is opened first, and a second one only when the firs
   const v5 = shoe('HJ5228-104');
   const r = (title, source, more) => ({ title, source, immersive_product_page_token: title, extracted_price: 95, ...more });
   const list = [r('Nike Pegasus 41', 'JD Sports'), r("Women's Nike V5 RNR", 'JD Sports'), r('Nike V5 RNR Toddler', 'JD Sports'), r('Nike V5 RNR', 'Shop X'), r('Nike V5 RNR Shoes', 'Shop Y', { multiple_sources: true }), r("Men's Nike V5 RNR Casual", 'Finish Line'), r('Nike V5 RNR HJ5228-104', 'Shop Z')];
-  assert.deepEqual(choose(list, [jd, fl], v5, V5).map((x) => x.r.source), ['Shop Z', 'Finish Line', 'Shop Y', 'Shop X']);
+  assert.deepEqual(choose(list, [jd, fl], v5, V5).map((x) => x.r.source), ['Finish Line', 'Shop Y'], 'our stores first, then several sellers; one other seller is never opened, also with our code in the title');
+  assert.deepEqual(questionsFor(v5, V5, [jd, fl]), ["Nike Men's V5 RNR White Vast Grey College Grey", "Nike Men's V5 RNR JD Sports Finish Line"]);
+  assert.deepEqual(questionsFor(shoe('B75806'), '', [jd])[0], "adidas Men's Samba OG");
   const go = async (sellersOf) => { const asked = []; const out = await readShoe(v5, V5, [jd, fl], async (p) => { asked.push(p.page_token || p.q); return { json: p.q ? { shopping_results: list } : { product_results: { stores: sellersOf(p.page_token) } } }; }); return { asked, ...out }; };
   const sold = (code, price = 66) => [{ name: 'JD Sports', title: "Men's Nike V5 RNR Casual Shoes", link: `https://www.jdsports.com/pdp/v5/prod1/${code}`, extracted_price: price }, { name: 'Shop X', title: 'Nike V5 RNR', link: 'https://shop.example.test/', extracted_price: 50 }];
   const one = await go(() => sold('HJ5228/104'));
   assert.deepEqual([one.asked.length, one.prices.jdsports.price, one.prices.finishline.reason], [2, 66, 'not in the list of sellers']);
   assert.deepEqual(one.answer.opened[0].sellers.map((s) => [s.seller, s.accepted, s.why]), [['JD Sports', true, 'style code in the page address'], ['Shop X', false, 'another seller']]);
-  const two = await go((t) => (t.includes('HJ5228-104') ? sold('HJ5228/001') : [{ name: 'Finish Line', title: 'V5', link: 'https://www.finishline.com/pdp/a/prod1/HJ5228/104', extracted_price: 71 }]));
-  assert.deepEqual([two.asked.length, two.asked[2], two.prices.finishline.price], [3, "Men's Nike V5 RNR Casual", 71]);
+  const two = await go((t) => (t.includes('Casual') ? sold('HJ5228/001') : [{ name: 'Finish Line', title: 'V5', link: 'https://www.finishline.com/pdp/a/prod1/HJ5228/104', extracted_price: 71 }]));
+  assert.deepEqual([two.asked.length, two.asked[1], two.asked[3], two.prices.finishline.price], [4, "Men's Nike V5 RNR Casual", 'Nike V5 RNR Shoes', 71]);
+  assert.deepEqual(two.answer.questions[0].soldByOurStores.map((x) => [x.place, x.seller]), [[1, 'JD Sports'], [2, 'JD Sports'], [3, 'JD Sports'], [6, 'Finish Line']]);
   assert.match(two.prices.jdsports.reason, /another code: HJ5228-001/, 'the clear reason of the first product stays');
   const never = await go(() => [{ name: 'Shop X', title: 'Nike V5 RNR', link: 'https://shop.example.test/', extracted_price: 50 }]);
-  assert.deepEqual([never.asked.length, never.prices.jdsports.reason], [3, 'not in the list of sellers']);
+  assert.deepEqual([never.asked.length, never.prices.jdsports.reason], [4, 'not in the list of sellers']);
 });
 test('Google trial: final only when readable, once for each version, inside 20 searches, and the key is never saved', async () => {
   const today = '2026-12-29', codes = config.trial.codes;
-  const title = (code) => shoe(code).name, code = (q) => codes.find((c) => q.includes(c)) ?? q.split(' ').at(-1);
+  const colours = Object.fromEntries(CONFIG.shoes.map((s) => [s.code, s.code])); // pretend colours, so each first question is different
+  let current = null; // the second question names the stores, for the same shoe
   const world = (sells) => async (p) => {
     if (p.engine === 'google_trends') return { json: { interest_over_time: { timeline_data: [{ timestamp: '1766275200', values: p.q.split(',').map((query) => ({ query, extracted_value: 50 })) }] } } };
-    if (p.engine === 'google_shopping') return { json: { shopping_results: [{ title: title(CONFIG.shoes.find((s) => s.code === code(p.q)).code), source: 'Shop X', multiple_sources: true, immersive_product_page_token: code(p.q), serpapi_immersive_product_api: 'https://serpapi.com/x?api_key=SECRET-KEY' }] } };
+    if (p.engine === 'google_shopping') current = CONFIG.shoes.find((s) => p.q.includes(s.code))?.code ?? current;
+    if (p.engine === 'google_shopping') return { json: { shopping_results: [{ title: shoe(current).name, source: `Shop ${p.q}`, multiple_sources: true, immersive_product_page_token: current, serpapi_immersive_product_api: 'https://serpapi.com/x?api_key=SECRET-KEY' }] } };
     return sells(p.page_token);
   };
   const list = (c, ok) => ({ json: { product_results: { stores: [{ name: 'Shop X', title: 'x', link: 'https://shop.example.test/', extracted_price: 1 }, ...(ok ? [{ name: 'JD Sports', title: 'x', link: `https://www.jdsports.com/pdp/a/prod1/${c.replace('-', '/')}`, extracted_price: 60 }] : [])] } } });
-  const go = (sells, days = []) => visitGoogle({ days, date: today, shoes: CONFIG.shoes, colours: {}, config, key: 'SECRET-KEY', ask: world(sells) });
+  const go = (sells, days = []) => visitGoogle({ days, date: today, shoes: CONFIG.shoes, colours, config, key: 'SECRET-KEY', ask: world(sells) });
 
   const good = await go((c) => list(c, true));
   assert.deepEqual([good.trial.done, good.trial.version, good.trial.sure], [true, TRIAL_VERSION, { jdsports: 5, finishline: 0 }]);
@@ -148,6 +153,7 @@ test('Google trial: final only when readable, once for each version, inside 20 s
 
   const none = await go((c) => list(c, false));
   assert.deepEqual([none.trial.done, none.trial.sure, none.prices], [true, { jdsports: 0, finishline: 0 }, undefined], 'no JD Sports in any list: not available, from readable answers');
+  assert.equal(none.trial.searches, 20, 'two questions and two products for each of the 5 shoes');
 
   const broken = await go((c) => (c === codes[2] ? { json: { other: 1 } } : list(c, true)));
   assert.deepEqual([broken.trial.done, Object.keys(broken.trial.shoes).length, broken.prices], [false, 4, undefined], 'an answer that looks different is no result');
