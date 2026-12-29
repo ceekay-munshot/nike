@@ -5,7 +5,7 @@ import { mergeGoogle } from './google.mjs';
 export const LABEL_STORES = ['footlocker', 'champs'];
 export const TWICE = ['CW2288-111', 'CD6404-107', 'IQ5495-005']; // opened twice, once, to see if a label stays the same
 export const ALARM_DAYS = 3; // the alarm goes off after 3 bad days in a row
-const labelRead = (r) => ['ok', 'not_shown', 'not_listed'].includes(r?.status);
+export const labelRead = (r) => ['ok', 'not_shown', 'not_listed'].includes(r?.status);
 
 /** Adds .run/outside.json to its day. A good reading is never replaced. Doing it twice changes nothing. */
 export function mergeOutside(day, more) {

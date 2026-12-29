@@ -14,7 +14,8 @@ import { visitLabels } from './lib/shopper-labels.mjs';
 import { visitOffer } from './lib/offers-page.mjs';
 import { RESULTS_SITE, visitResults } from './lib/nike-results.mjs';
 import { visitGoogle } from './lib/google.mjs';
-import { LABEL_STORES, TWICE } from './lib/outside-build.mjs';
+import { LABEL_STORES, TWICE, labelRead } from './lib/outside-build.mjs';
+import { labelsMissing, offersMissing } from './lib/day-plan.mjs';
 
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7).split(',');
 const wanted = (part) => !only || only.includes(part);
@@ -31,14 +32,13 @@ const part = async (name, job) => {
 };
 save();
 
-const done = (r) => ['ok', 'not_shown', 'not_listed'].includes(r?.status);
 await Promise.all([
   part('labels', async () => {
     out.labels = { rows: {} };
     const everTwice = days.some((d) => d.labels?.again);
     await Promise.all(STORES.filter((s) => LABEL_STORES.includes(s.id)).map(async (store) => {
       const row = (s) => today.labels?.rows?.[`${s.code}|${store.id}`];
-      const missing = ALL_SHOES.filter((s) => !done(row(s)));
+      const missing = labelsMissing(today, store.id);
       // A second try starts with a shoe that had a label today, to find a visit that is shown labels. Its first reading stays.
       const guide = missing.length ? ALL_SHOES.find((s) => row(s)?.status === 'ok') : null;
       const shoes = guide ? [guide, ...missing] : missing;
@@ -48,14 +48,14 @@ await Promise.all([
       Object.assign(out.labels.rows, got.rows);
       if (again.length) out.labels.again = { ...out.labels.again, ...got.again };
       const n = (k) => Object.values(got.rows).filter((r) => r[k]).length;
-      console.log(`${store.name} labels: ${shoes.length} pages, ${n('bought')} with "bought in 7 days", ${n('cart')} with "added to cart in 24 hours", ${Object.values(got.rows).filter((r) => !done(r)).length} failed.`);
+      console.log(`${store.name} labels: ${shoes.length} pages, ${n('bought')} with "bought in 7 days", ${n('cart')} with "added to cart in 24 hours", ${Object.values(got.rows).filter((r) => !labelRead(r)).length} failed.`);
       saveProof('labels', store.id, got);
       save();
     }));
   }),
   part('offers', async () => {
     out.offers = {};
-    await Promise.all(STORES.filter((s) => today.offers?.[s.id]?.status !== 'ok').map(async (store) => {
+    await Promise.all(offersMissing(today).map(async (store) => {
       const o = await visitOffer(store, new Visitor(store));
       out.offers[store.id] = o;
       console.log(`${store.name} offer: ${o.status === 'ok' ? o.offers[0]?.words ?? 'no general offer' : o.reason}`);
@@ -70,8 +70,8 @@ await Promise.all([
   part('google', async () => {
     const products = readJson(path.join(DATA, 'products.json'), { shoes: [], extra: [] });
     const colours = Object.fromEntries([...products.shoes, ...(products.extra || [])].map((s) => [s.code, s.colour]));
-    const got = await visitGoogle({ days, date, shoes: ALL_SHOES, colours, config: readJson(path.join(ROOT, 'config/google.json')), key: process.env.SERPAPI_KEY, log: (t) => console.log(t) });
-    if (got) out.google = got;
+    const got = await visitGoogle({ days, date, shoes: ALL_SHOES, colours, config: readJson(path.join(ROOT, 'config/google.json')), key: process.env.SERPAPI_KEY, log: (t) => console.log(t), progress: (g) => { out.google = g; save(); } });
+    if (got) { const { answers, ...google } = got; out.google = google; if (answers) out.googleTrial = answers; }
     console.log(!got ? 'Google: nothing due today.' : got.connected ? `Google: ${got.searches} searches.` : 'Google: not connected (no key).');
   }),
 ]);

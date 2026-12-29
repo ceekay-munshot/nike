@@ -81,7 +81,7 @@ Tested by hand on 29 Dec 2026, and all five answer GitHub's machines with our ho
 
 **Dick's** (`scripts/dicks.mjs`, `scripts/lib/dicks-page.mjs`, addresses in `config/dicks.json`), a separate sixth store since 29 Dec 2026, approved by the owner.
 - Once a day through Firecrawl: v2, rawHtml, basic proxy, never stealth or enhanced. At most 14 pages and 15 credits a day, stop after 2 refusals per run. One page per family, plus one list page. If it fails, the daily run still passes.
-- A family that failed gets one more try in the 15:43 run (`scripts/lib/dicks-plan.mjs`). The next day one of yesterday's failed families goes first, in turn, and the others go last, so two refusals can never cost the pages that work.
+- A family that failed gets one more try in a later run of the same day (`scripts/lib/dicks-plan.mjs`). The next day one of yesterday's failed families goes first, in turn, and the others go last, so two refusals can never cost the pages that work.
 - "Top Seller" badge: from the list page in `config/dicks.json` > `badges`. The badge belongs to a whole shoe page with all its colours, not to one colour. A place is saved only if the page itself says it is sorted by Top Sellers (it is sorted by "Most Relevant", so there is none).
 - Tested once on 29 Dec 2026 and not used: the other list page (no badge), another Air Force 1 and another Dunk Low address (one colour each, none of our shoes). See `tested` in the config.
 - Only `InStock` counts as buyable online. `BackOrder` and `InStoreOnly` are saved apart. A colour without an original price has "sale unknown", never a guess.
@@ -109,9 +109,12 @@ They feed no number. Do not test again without the owner's yes, and never open t
 **Nike's official results** (`scripts/lib/nike-results.mjs`): the list on investors.nike.com, once a week. Our own sum must agree with the printed percentage, else nothing new is saved, the old numbers stay and the page shows a warning. Nike publishes no sales per shoe: say so.
 
 **Google** (`scripts/lib/google.mjs`, `config/google.json`): JD Sports and Finish Line prices as shown on Google, and Google searches, through SerpApi. Needs the GitHub secret `SERPAPI_KEY`; without it nothing is asked and the site says "Not connected".
-- First a trial: 5 shoes, at most 12 searches. A store that gives fewer than 3 sure prices is "Not available" and is not read further. At most 50 searches a week and 220 a month, counted in the day files. `plan`: `small` = once a week, `big` = daily on the 1,000-search plan.
-- A price counts only from the exact seller, with a link to its own website and our style code (or model and colour). Prices only: no sizes, no stock, never in an average.
-- Not yet tried with a real key. Its tests use small answers written after SerpApi's public description: check the first real run by hand.
+- First a trial: 5 shoes, at most 20 searches. A store that gives fewer than 3 sure prices is "Not available" and is not read further. At most 50 searches a week and 220 a month, counted in the day files, and at most 2 tries a day. `plan`: `small` = once a week, `big` = daily on the 1,000-search plan.
+- The trial is final only when all its answers could be read. Its rules have a version (`TRIAL_VERSION`): raise it when they change, then it runs once more. What Google really answered is kept in `data/google-trial.json` (first 10 titles, the opened store lists, and why each price was accepted or refused). "Not available" must be explained by that file.
+- Step 1, which product to open (`choose`): the title needs the model words and no kids', women's or other height. Order: our style code in the title, one of our two stores as the seller, several sellers, the rest. Shop titles rarely hold a code or a colour, so these are only a bonus. A second product is opened only if the first gives no sure price.
+- Step 2, which price counts (`judge`): strict. Seller exactly JD Sports or Finish Line, link to jdsports.com or finishline.com. The code in the page address (`/HJ5228/001` or `styleId=HJ5228&colorId=001`) must be ours, and it wins over the title. No code in the address: the title needs our code, or the model and every colour word. Else "not sure".
+- Prices only: no sizes, no stock, never in an average. Links are saved without tracking words, and never a link of the search service, because that can hold the key.
+- Google searches: two questions with Air Force 1 in both, so they can be put on one scale. A name that is missing in the answer = not readable, never 0.
 
 `health.json` > `outside` shows these sources. The alarm there goes off only after 3 bad days in a row.
 
@@ -128,7 +131,7 @@ A `sizes` pattern has 9 characters for US 8 to 12: `1` in stock, `0` sold out, `
 | `families.json` | `rows[]` as in `columns`: date, family, store, status, listed, available, onDiscount, averageDiscount (colours on discount only), averageDiscountAllColours, partial. Also `partialNotes`, `sources`, `newColours` |
 | `styles.json` | every style code ever seen, with firstSeen, firstStore, justIn, atStart |
 | `rankings.json` | `stores.nike` and `stores.footlocker` > `days[]` > `positions[family]` = position (or `null` + "not on first page"), code, title, who, onDiscount, and `outOf` |
-| `health.json` | per store: ok, lastGoodAt, expected, received, familiesExpected, familiesReceived, message. Also `lastRun`, `otherStores`, `dicks` (kept apart from the stores) |
+| `health.json` | per store: ok, lastGoodAt, expected, received, familiesExpected, familiesReceived, message. Also `lastRun`, `fullReading` (the day's full reading: when, and started by timer or button), `otherStores`, `dicks` (kept apart from the stores) |
 | `dicks.json` | Dick's only: `rows[]` as in `columns` (one per family and day), `readings[CODE]` (confirmed or not, status, sizes, price, backOrder), `reasons`, `urls`, `topSellers` (families and shoes with the badge, by day) |
 | `labels.json` | the shopper labels: `rows[]` as in `columns` (date, code, store, status, bought, cart, doubtful), `latest` with the exact words, `twice` |
 | `coupons.json` | today's offers per store: words, code, percent, worksOn, conditions, `personal` (only a count) |
@@ -143,6 +146,16 @@ Families: af1, dunk, aj1low, aj1mid, aj1high, p6000, v5rnr, samba, gazelle, nb53
 A family's best-seller position can come from a women's listing: check `who`.
 
 ## How it runs
+GitHub starts timed runs many hours late, so there are five starts (05:17, 08:17, 11:17, 14:17, 17:17 UTC) and **no step looks at which timer it was**.
+`scripts/plan.mjs` (rules in `scripts/lib/day-plan.mjs`) is the first step. It uses only the real time and the saved data, needs no `npm ci`, and says in the log how late the start was:
+- A timer before 10:00 UTC stops at once. Exception: between midnight UTC and midnight in New York it is still the US day before. Such a run is late, not early, and follows the next rules for that US day.
+- No full reading of today (US Eastern) yet: read everything. Full reading there: only what is missing or failed. Nothing missing: end quietly, no store visit, no commit.
+- A push reads only gaps and never counts as the full reading. The button "full" always reads everything. A full run in which no reading worked does not count.
+- The limits are per day, not per run: Dick's 14 pages, 15 credits and one more try; 2 AI answers; Google searches. A used-up limit is not a gap.
+- The texts are written only after the day's full reading, so a push cannot use up the 2 AI answers. Before that the page shows the fixed sentences.
+- GitHub keeps one waiting run. A newer one replaces it, which is harmless, because each run decides from the saved data.
+
+Steps of a run that has something to do:
 1. `scripts/collect.mjs` visits the stores at the same time, one page at a time each, and writes `.run/` (one store failing does not stop the others).
 2. `scripts/commit-data.sh` runs `scripts/save.mjs` on top of the newest main, commits and pushes; if someone else pushed first it starts again. No force push.
 3. Proof (trimmed product data) goes to a GitHub artifact kept 90 days, never to `/public`.
@@ -150,10 +163,10 @@ A family's best-seller position can come from a women's listing: check `who`.
 5. `scripts/report.mjs` writes the report texts in its own step (`continue-on-error`), after the data is on main. It can never cost data or fail the run.
 6. `scripts/check-health.mjs` runs last and fails the run if a store got under 80%, so the owner gets an email. The data is already saved by then.
 
-- `daily.yml`: 11:17 UTC full, 15:43 UTC only what failed, a manual button (full, failed, or **report** = only write the texts again, visits no store), and a push to scripts or config (not `report.mjs`, `lib/report-*.mjs` or `lib/bedrock.mjs`).
+- `daily.yml`: the five timers, a manual button (full, failed, or **report** = only write the texts again, visits no store), and a push to scripts or config (not `report.mjs`, `lib/report-*.mjs` or `lib/bedrock.mjs`).
 - `past-prices.yml`, `difficult-stores.yml`: manual, one time only. Do not run them again without the owner's yes.
 - `check-bedrock.yml`: manual. Sends one tiny question with `scripts/lib/bedrock.mjs` and says OK or FAIL, with the short reason when a model is refused (`shortReason` hides the key, account numbers and links). Key only in a header, no temperature, at least 8000 output tokens, a cut-off answer is a failure.
-- Secrets: `FIRECRAWL_API_KEY` (Dick's), `SERPAPI_KEY` (Google, not there yet), `BEDROCK_API_KEY` (report texts; on 29 Dec 2026 the first model in the list was refused with code 400 and the second answered). The five main stores need none.
+- Secrets: `FIRECRAWL_API_KEY` (Dick's), `SERPAPI_KEY` (Google, added on 29 Dec 2026), `BEDROCK_API_KEY` (report texts; on 29 Dec 2026 the first model in the list was refused with code 400 and the second answered). The five main stores need none.
 - Changes in `web/`, `shared/`, `test/` or `public/` do not start a store visit. Changes in `scripts/` or `config/` do: push them together, once.
 - The building blocks from GitHub are the first versions on Node 24: checkout v5, setup-node v5, upload-artifact v6.
 - If a run fails, GitHub writes to the account that last changed the schedule in `daily.yml` (scheduled runs) or that started the run (button, push), if that person has Actions emails on.

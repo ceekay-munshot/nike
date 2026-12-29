@@ -4,13 +4,13 @@
 //   --mode=failed   read only what is missing or failed today (and new facts for good readings, see FACTS in lib/reading.mjs)
 //   --stores=a,b    only these stores
 import fs from 'node:fs';
-import { ALL_SHOES, CONFIG } from './lib/sizes.mjs';
+import { CONFIG } from './lib/sizes.mjs';
 import { STORES } from '../config/stores.mjs';
 import { FAMILIES } from '../config/families.mjs';
-import { familiesAt } from './lib/families-at.mjs';
+import { storeJob } from './lib/day-plan.mjs';
 import { easternDate } from './lib/dates.mjs';
 import { Visitor } from './lib/visit.mjs';
-import { isGood, missesFacts, plainReading } from './lib/reading.mjs';
+import { isGood, plainReading } from './lib/reading.mjs';
 import { RUN_DIR } from './lib/proof.mjs';
 import { readDay } from './lib/files.mjs';
 
@@ -21,15 +21,7 @@ const date = easternDate(startedAt);
 const today = readDay(date);
 const handles = JSON.parse(fs.readFileSync(new URL('../config/handles.json', import.meta.url), 'utf8'));
 
-const jobFor = (store) => {
-  const all = mode === 'full';
-  return {
-    allShoes: CONFIG.shoes, familyList: FAMILIES, handles: handles[store] || {},
-    shoes: ALL_SHOES.filter((s) => { const r = today?.readings?.[`${s.code}|${store}`]; return all || !isGood(r) || missesFacts(r, store); }),
-    families: familiesAt(store).filter((f) => all || today?.families?.[`${f}|${store}`]?.status !== 'ok'),
-    rankings: ['nike', 'footlocker'].includes(store) && (all || today?.rankings?.[store]?.status !== 'ok'),
-  };
-};
+const jobFor = (store) => ({ allShoes: CONFIG.shoes, familyList: FAMILIES, handles: handles[store] || {}, ...storeJob(store, today, mode === 'full') });
 
 const chosen = STORES.filter((s) => !args.stores || args.stores.split(',').includes(s.id));
 const results = await Promise.all(chosen.map(async (store) => {

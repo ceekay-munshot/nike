@@ -48,6 +48,11 @@ const outside = apart('outside.json');
 if (outside) {
   const day = days.find((d) => d.date === outside.date);
   if (day) mergeOutside(day, outside);
+  // what Google answered in the trial, kept once and apart from the website; a trial that broke off half way is filled up
+  if (outside.googleTrial) {
+    const file = path.join(ROOT, 'data/google-trial.json'), old = readJson(file), more = outside.googleTrial;
+    fs.writeFileSync(file, `${JSON.stringify({ ...more, shoes: { ...(old?.version === more.version && old.shoes), ...more.shoes } }, null, 1)}\n`);
+  }
 }
 const now = run?.finishedAt || days.at(-1)?.runs.at(-1)?.finishedAt || new Date().toISOString();
 const { today, ...files } = buildAll({
