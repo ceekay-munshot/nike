@@ -1,10 +1,10 @@
 {
- "updatedAt":"2026-12-29T07:54:25.826Z",
+ "updatedAt":"2026-12-29T07:56:37.981Z",
  "date":"2026-12-29",
  "lastRun":{
-  "startedAt":"2026-12-29T07:53:42.126Z",
-  "finishedAt":"2026-12-29T07:54:25.826Z",
-  "mode":"full",
+  "startedAt":"2026-12-29T07:56:37.977Z",
+  "finishedAt":"2026-12-29T07:56:37.981Z",
+  "mode":"failed",
   "trigger":"workflow_dispatch"
  },
  "stores":{
