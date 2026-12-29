@@ -1,0 +1,28 @@
+name: Probe (temporary)
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/probe.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Which keys exist (yes/no only)
+        env:
+          FC: ${{ secrets.FIRECRAWL_API_KEY != '' }}
+          SERP: ${{ secrets.SERPAPI_KEY != '' }}
+        run: |
+          echo "FIRECRAWL_API_KEY present: $FC"
+          echo "SERPAPI_KEY present: $SERP"
+      - name: One visit per store
+        run: |
+          UA="shelf-price-reader/1.0"
+          for u in "https://www.nike.com/t/x/CW2288-111" "https://www.footlocker.com/product/~/W2288111.html" "https://www.champssports.com/product/~/W2288111.html" "https://www.shoepalace.com/products/nike-cw2288-111-air-force-1-07-le-mens-lifestyle-shoes-white.js" "https://www.dtlr.com/products/nike-af1-low-cw2288-111.js"; do
+            curl -gsL -A "$UA" --max-time 40 -o page.txt -w "%{http_code} %{size_download} $u\n" "$u" || echo "failed $u"
+            grep -oE '__NEXT_DATA__|STATE_FROM_SERVER|"compare_at_price"' page.txt | sort | uniq -c | head -3
+            sleep 1
+          done
