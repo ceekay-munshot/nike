@@ -1,12 +1,12 @@
 {
- "updatedAt":"2026-12-29T12:34:14.156Z",
- "date":"2026-12-29",
+ "updatedAt":"2026-12-30T12:51:13.480Z",
+ "date":"2026-12-30",
  "note":"Today's general offer in the store's own words. Offers that need an email, a text sign-up or a personal account are left out. Shelf prices and discounts never change because of a code.",
  "offers":{
-  "nike":{"status":"ok","url":"https://www.nike.com/promo-code","readAt":"2026-12-29T11:58:40.053Z","offers":[],"personalOffers":true},
-  "footlocker":{"status":"ok","url":"https://www.footlocker.com/","readAt":"2026-12-29T11:58:39.582Z","offers":[{"words":"Up to 60% Off. Start the new year with more styles from top brands for less. Exclusions apply","conditions":["Exclusions apply"]},{"words":"Up to 60% off","conditions":[]}],"personalOffers":true},
-  "champs":{"status":"ok","url":"https://www.champssports.com/","readAt":"2026-12-29T11:58:39.695Z","offers":[{"words":"Shop up to 60% off, plus 20% off sale items with code XTRA20! Act quick before you miss it. Exclusions apply","code":"XTRA20","percent":20,"worksOn":"sale items","conditions":["Exclusions apply"]},{"words":"BIG DEALS: UP TO 60% OFF + EXTRA 20%","conditions":[]}]},
-  "shoepalace":{"status":"ok","url":"https://www.shoepalace.com/pages/flash-sale","readAt":"2026-12-29T11:58:39.709Z","offers":[{"words":"60% off sale, use code FLASH60, shop now. Select styles available.","code":"FLASH60","percent":60,"worksOn":"select styles","conditions":["Select styles available"]},{"words":"50% off, use code FLASH50, shop now. Select styles, terms apply.","code":"FLASH50","percent":50,"worksOn":"select styles","conditions":["Select styles","terms apply"]},{"words":"40% OFF, use code FLASH40, shop now. Select styles available.","code":"FLASH40","percent":40,"worksOn":"select styles","conditions":["Select styles available"]},{"words":"30% off, use code FLASH30, shop now, select styles.","code":"FLASH30","percent":30,"worksOn":"select styles","conditions":["select styles"]},{"words":"25% OFF, use code FLASH25, shop now, select styles, terms apply.","code":"FLASH25","percent":25,"worksOn":"select styles","conditions":["select styles","terms apply"]},{"words":"35% OFF, USE CODE FLASH35, SHOP NOW","code":"FLASH35","percent":35,"worksOn":null,"conditions":[]}]},
-  "dtlr":{"status":"ok","url":"https://www.dtlr.com/","readAt":"2026-12-29T11:58:40.045Z","offers":[{"words":"WINTER SAVINGS UP TO 60% OFF | SHOP NOW","conditions":[]},{"words":"Free Shipping Orders Over $75 | Exclusions Apply","conditions":["Orders Over $75","Exclusions Apply"]}]}
+  "nike":{"status":"not_read","lastGood":{"date":"2026-12-29","words":null}},
+  "footlocker":{"status":"not_read","lastGood":{"date":"2026-12-29","words":"Up to 60% Off. Start the new year with more styles from top brands for less. Exclusions apply"}},
+  "champs":{"status":"not_read","lastGood":{"date":"2026-12-29","words":"Shop up to 60% off, plus 20% off sale items with code XTRA20! Act quick before you miss it. Exclusions apply"}},
+  "shoepalace":{"status":"not_read","lastGood":{"date":"2026-12-29","words":"60% off sale, use code FLASH60, shop now. Select styles available."}},
+  "dtlr":{"status":"not_read","lastGood":{"date":"2026-12-29","words":"WINTER SAVINGS UP TO 60% OFF | SHOP NOW"}}
  }
 }

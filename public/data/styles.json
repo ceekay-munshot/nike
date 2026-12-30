@@ -1,5 +1,5 @@
 {
- "updatedAt":"2026-12-29T12:34:14.156Z",
+ "updatedAt":"2026-12-30T12:51:13.480Z",
  "note":"Every style code we have seen in the families, with the first date we saw it. atStart = 1: it was already there when we started, so it is not a launch we caught.",
  "columns":[
   "code",
@@ -810,6 +810,22 @@
   ["DZ5485-160","Jordan Air Jordan 1 Retro High OG 'Artisanal Red'","aj1high","2026-12-29","dtlr",0,1],
   ["DZ5485-130","Jordan Air Jordan 1 Retro High OG 'Green Glow'","aj1high","2026-12-29","dtlr",0,1],
   ["DZ5485-042","Jordan Air Jordan 1 Retro High OG 'Royal Reimagined'","aj1high","2026-12-29","dtlr",0,1],
-  ["U19063EN","New Balance 1906R","nb1906r","2026-12-29","dtlr",0,1]
+  ["U19063EN","New Balance 1906R","nb1906r","2026-12-29","dtlr",0,1],
+  ["IM4415-200","Nike Dunk Low Retro","dunk","2026-12-30","nike",0,0],
+  ["IR3564-400","Nike Dunk Low Retro","dunk","2026-12-30","nike",1,0],
+  ["IV492001","Nike Kobe Air Force 1 Protro - Men's","af1","2026-12-30","footlocker",1,0],
+  ["IM414300","Nike Dunk Low Retro - Men's","dunk","2026-12-30","footlocker",0,0],
+  ["B6752100","Nike Dunk Low Retro SE - Men's","dunk","2026-12-30","footlocker",0,0],
+  ["R2004100","Nike P-6000 - Men's","p6000","2026-12-30","footlocker",0,0],
+  ["KZ9012","adidas Originals Samba - Men's","samba","2026-12-30","footlocker",0,0],
+  ["KK3273","adidas Originals Samba - Men's","samba","2026-12-30","footlocker",0,0],
+  ["KK2371","adidas Originals Samba - Men's","samba","2026-12-30","footlocker",0,0],
+  ["KK2372","adidas Originals Samba - Men's","samba","2026-12-30","footlocker",0,0],
+  ["IH68271","adidas Samba Argentina - Men's","samba","2026-12-30","footlocker",0,0],
+  ["IH6000","adidas Originals Samba - Men's","samba","2026-12-30","footlocker",0,0],
+  ["KJ2396","adidas Originals Samba - Men's","samba","2026-12-30","footlocker",0,0],
+  ["U530COC","New Balance 530 - Men's","nb530","2026-12-30","footlocker",0,0],
+  ["JA7694-100","Air Force 1 '07 LV8 Mens Lifestyle Shoes (White/Chile Red/Hyper Royal)","af1","2026-12-30","shoepalace",0,0],
+  ["IR2059-600","Air Jordan 1 Mid SE Lunar New Year Mens Lifestyle Shoes (Varsity Red/White/Gum Medium Brown/Metallic Gold)","aj1mid","2026-12-30","shoepalace",0,0]
  ]
 }
