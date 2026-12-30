@@ -1,11 +1,9 @@
 {
- "updatedAt":"2026-12-30T12:55:00.076Z",
+ "updatedAt":"2026-12-30T16:04:12.783Z",
  "date":"2026-12-30",
  "day":2,
  "key":"add3184a",
  "by":"ai",
- "model":"global.anthropic.claude-sonnet-4-6",
- "writtenAt":"2026-12-30T12:55:00.076Z",
  "points":[
   {"fact":"f1","text":"Nike classics: 43% of colours on sale today."},
   {"fact":"f2","text":"Nike newer: 31% of colours on sale today."},
@@ -16,6 +14,8 @@
   "Established":"First signs on 3 Jan, first answer on 11 Jan.",
   "Newer":"First signs on 3 Jan, first answer on 11 Jan."
  },
+ "model":"global.anthropic.claude-sonnet-4-6",
+ "writtenAt":"2026-12-30T12:55:00.076Z",
  "tried":true,
  "facts":[
   {"id":"f1","kind":"sale","tone":"none","group":"Established","value":0.426303,"weekly":false,"direction":null,"words":{"name":"Nike classics","value":"43% of colours on sale","move":null,"when":null}},
