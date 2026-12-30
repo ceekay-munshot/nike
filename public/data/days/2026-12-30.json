@@ -1,7 +1,8 @@
 {
  "date":"2026-12-30",
  "runs":[
-  {"startedAt":"2026-12-30T12:50:18.051Z","finishedAt":"2026-12-30T12:51:13.480Z","mode":"full","trigger":"schedule","good":110}
+  {"startedAt":"2026-12-30T12:50:18.051Z","finishedAt":"2026-12-30T12:51:13.480Z","mode":"full","trigger":"schedule","good":110},
+  {"startedAt":"2026-12-30T16:04:08.097Z","finishedAt":"2026-12-30T16:04:08.104Z","mode":"failed","trigger":"schedule","good":0}
  ],
  "readings":{
   "CW2288-111|nike":{"code":"CW2288-111","store":"nike","status":"in_stock","readAt":"2026-12-30T12:50:23.799Z","url":"https://www.nike.com/t/air-force-1-07-mens-shoes-DZejrQoC/CW2288-111","rules":2,"price":115,"discount":0,"sizesIn":["8","8.5","9","9.5","10","10.5","11","11.5","12"],"sizesOut":[],"facts":2,"stockLevels":{"8":"HIGH","9":"HIGH","10":"HIGH","11":"HIGH","12":"HIGH","8.5":"HIGH","9.5":"HIGH","10.5":"HIGH","11.5":"HIGH"},"otherSizesIn":["6","6.5","7","7.5","12.5","13","14","15","18"],"storeListPrice":115,"colour":"White/White","nikeTags":["BEST_SELLER"],"nikeSaleState":"BUYABLE_BUY","noCouponsAllowed":false,"listedByNike":"2020-12-12","image":"https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e6da41fa-1be4-4ce5-b89c-22be4f1f02d4/AIR+FORCE+1+%2707.png","buttonCheck":"matches"},

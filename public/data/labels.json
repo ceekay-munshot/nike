@@ -1,5 +1,5 @@
 {
- "updatedAt":"2026-12-30T12:51:13.480Z",
+ "updatedAt":"2026-12-30T16:04:08.104Z",
  "startedOn":"2026-12-29",
  "date":"2026-12-30",
  "note":"The store's own labels, such as \"purchased in the last 7 days\". Not sales, and never added up. No label means the store shows none; it is not zero. doubtful: 1 = the bought number, 2 = the cart number, 3 = both: number and words did not agree.",
