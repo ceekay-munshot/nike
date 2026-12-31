@@ -1,5 +1,5 @@
 {
- "updatedAt":"2026-12-31T16:24:00.207Z",
+ "updatedAt":"2026-12-31T18:49:47.306Z",
  "events":[
   {"id":"2026-12-30T12:50:24.007Z|footlocker|FJ4146-002|sold_out|some_sizes","date":"2026-12-30","at":"2026-12-30T12:50:24.007Z","type":"sold_out","store":"footlocker","code":"FJ4146-002","family":"af1","name":"Air Force 1 '07","scope":"some_sizes","sizes":["8.5"],"since":"2026-12-29","url":"https://www.footlocker.com/product/~/F4146002.html"},
   {"id":"2026-12-30T12:50:25.790Z|champs|DD1391-100|sold_out|some_sizes","date":"2026-12-30","at":"2026-12-30T12:50:25.790Z","type":"sold_out","store":"champs","code":"DD1391-100","family":"dunk","name":"Dunk Low","scope":"some_sizes","sizes":["11.5"],"since":"2026-12-29","url":"https://www.champssports.com/product/~/D1391100.html"},
