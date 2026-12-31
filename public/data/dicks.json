@@ -2,7 +2,7 @@
  "updatedAt":"2026-12-31T13:06:25.986Z",
  "name":"Dick's Sporting Goods",
  "startedOn":"2026-12-29",
- "date":"2026-12-30",
+ "date":"2026-12-31",
  "note":"Shown separately. Never part of an average or a trend. available = at least one size can be bought online now. Back-order and in-store-only are counted apart. A shoe is filled in only when a photo name on the page carries its exact style code, or when the store's own style number is ours on exactly one colour of the page (matchedBy).",
  "columns":[
   "date",
@@ -34,21 +34,37 @@
   ["2026-12-30","gazelle","ok",15,13,9,0,0,2,0],
   ["2026-12-30","nb530","ok",13,9,4,0,3,1,0],
   ["2026-12-30","dunk","ok",43,19,11,0,1,2,21],
-  ["2026-12-30","af1","ok",25,17,5,0,5,1,2]
+  ["2026-12-30","af1","ok",25,17,5,0,5,1,2],
+  ["2026-12-31","nb1906r","ok",19,15,14,1,0,4,0],
+  ["2026-12-31","af1","blocked",null,null,null,null,null,null,null],
+  ["2026-12-31","p6000","blocked",null,null,null,null,null,null,null],
+  ["2026-12-31","v5rnr","not_read",null,null,null,null,null,null,null],
+  ["2026-12-31","aj1low","not_read",null,null,null,null,null,null,null],
+  ["2026-12-31","samba","not_read",null,null,null,null,null,null,null],
+  ["2026-12-31","gazelle","not_read",null,null,null,null,null,null,null],
+  ["2026-12-31","nb530","not_read",null,null,null,null,null,null,null],
+  ["2026-12-31","dunk","not_read",null,null,null,null,null,null,null]
  ],
  "urls":{
   "nb1906r":"https://www.dickssportinggoods.com/p/new-balance-1906r-shoes-25newmcasu1906rblcmae/25newmcasu1906rblcmae",
+  "af1":"https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs",
   "p6000":"https://www.dickssportinggoods.com/p/nike-mens-p-6000-shoes-23nikmnkp6000xxxxmns/23nikmnkp6000xxxxmns",
   "v5rnr":"https://www.dickssportinggoods.com/p/nike-mens-v5-rnr-shoes-24nikmv5rnrblknthmns/24nikmv5rnrblknthmns",
   "aj1low":"https://www.dickssportinggoods.com/p/air-jordan-1-low-shoes-20nikmrjrdn1lwwhtnke/20nikmrjrdn1lwwhtnke",
   "samba":"https://www.dickssportinggoods.com/p/adidas-samba-og-shoes-23adiasmbgwhtblkwmns/23adiasmbgwhtblkwmns",
   "gazelle":"https://www.dickssportinggoods.com/p/adidas-mens-gazelle-indoor-shoes-24adimgzllndrblgmmns/24adimgzllndrblgmmns",
   "nb530":"https://www.dickssportinggoods.com/p/new-balance-530-shoes-23nwbw530whtgrnxxftw/23nwbw530whtgrnxxftw",
-  "dunk":"https://www.dickssportinggoods.com/p/nike-mens-dunk-low-shoes-24nikmdnklwrtrvrkmns/24nikmdnklwrtrvrkmns",
-  "af1":"https://www.dickssportinggoods.com/p/nike-mens-air-force-1-07-shoes-16nikmrfrc1grywhtlfs/16nikmrfrc1grywhtlfs"
+  "dunk":"https://www.dickssportinggoods.com/p/nike-mens-dunk-low-shoes-24nikmdnklwrtrvrkmns/24nikmdnklwrtrvrkmns"
  },
  "reasons":{
-  "nb1906r":"The page could not be opened (code 500)."
+  "af1":"The page could not be opened (code 500).",
+  "p6000":"The page could not be opened (code 500).",
+  "v5rnr":"Dick's refused twice in this run, so we stopped asking.",
+  "aj1low":"Dick's refused twice in this run, so we stopped asking.",
+  "samba":"Dick's refused twice in this run, so we stopped asking.",
+  "gazelle":"Dick's refused twice in this run, so we stopped asking.",
+  "nb530":"Dick's refused twice in this run, so we stopped asking.",
+  "dunk":"Dick's refused twice in this run, so we stopped asking."
  },
  "readings":{
   "CW2288-111":{"confirmed":false,"status":"not_read","stale":true,"lastGood":{"date":"2026-12-30","status":"stock_not_shown","price":null,"sizes":"?????????"}},
@@ -70,19 +86,16 @@
   "B75807":{"confirmed":false,"status":"not_read","stale":true,"lastGood":{"date":"2026-12-30","status":"stock_not_shown","price":null,"sizes":"?????????"}},
   "JQ8385":{"confirmed":false,"status":"not_read","stale":true},
   "MR530SG":{"confirmed":false,"status":"not_read","stale":true},
-  "M1906RER":{"confirmed":false,"status":"not_read","stale":true}
+  "M1906RER":{"date":"2026-12-31","matchedBy":"style number","colour":"Silver/White","status":"in_stock","price":123.97,"discount":0.2002,"sizes":"1---11111","backOrder":[],"storeOnly":[],"readAt":"2026-12-31T13:06:36.952Z","url":"https://www.dickssportinggoods.com/p/new-balance-1906r-shoes-25newmcasu1906rblcmae/25newmcasu1906rblcmae","confirmed":true,"stale":false}
  },
  "topSellers":{
-  "date":"2026-12-30",
-  "status":"ok",
+  "date":"2026-12-31",
+  "status":"not_read",
   "url":"https://www.dickssportinggoods.com/f/mens-casual-athletic-sneakers-4285-202104",
-  "readAt":"2026-12-30T12:52:34.671Z",
-  "sortedBy":"Most Relevant",
-  "shown":48,
-  "total":645,
-  "families":["aj1low"],
-  "shoes":["553558-047","553558-303","553558-048"],
+  "reason":"Dick's refused twice in this run, so we stopped asking.",
+  "families":[],
+  "shoes":[],
   "positions":{},
-  "days":[{"date":"2026-12-29","status":"ok","families":["aj1low"]},{"date":"2026-12-30","status":"ok","families":["aj1low"]}]
+  "days":[{"date":"2026-12-29","status":"ok","families":["aj1low"]},{"date":"2026-12-30","status":"ok","families":["aj1low"]},{"date":"2026-12-31","status":"not_read","families":[]}]
  }
 }

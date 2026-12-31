@@ -3,10 +3,10 @@
  "date":"2026-12-31",
  "note":"Today's general offer in the store's own words. Offers that need an email, a text sign-up or a personal account are left out. Shelf prices and discounts never change because of a code.",
  "offers":{
-  "nike":{"status":"not_read","lastGood":{"date":"2026-12-30","words":null}},
-  "footlocker":{"status":"not_read","lastGood":{"date":"2026-12-30","words":"Up to 60% Off. Start the new year with more styles from top brands for less. Exclusions apply"}},
-  "champs":{"status":"not_read","lastGood":{"date":"2026-12-30","words":"KICK OFF 2027 WITH BIG DEALS. Jump on up to 60% off thousands of styles from top brands for a limited time!"}},
-  "shoepalace":{"status":"not_read","lastGood":{"date":"2026-12-30","words":"Shop now, 25% off, use code FLASH25. Exclusions apply."}},
-  "dtlr":{"status":"not_read","lastGood":{"date":"2026-12-30","words":"WINTER SAVINGS UP TO 60% OFF | SHOP NOW"}}
+  "nike":{"status":"ok","url":"https://www.nike.com/promo-code","readAt":"2026-12-31T13:06:44.467Z","offers":[],"personalOffers":true},
+  "footlocker":{"status":"ok","url":"https://www.footlocker.com/","readAt":"2026-12-31T13:06:44.629Z","offers":[{"words":"Up to 60% Off. Start the new year with more styles from top brands for less. Exclusions apply","conditions":["Exclusions apply"]},{"words":"Up to 60% off","conditions":[]}],"personalOffers":true},
+  "champs":{"status":"ok","url":"https://www.champssports.com/","readAt":"2026-12-31T13:06:44.385Z","offers":[{"words":"KICK OFF 2027 WITH BIG DEALS. Jump on up to 60% off thousands of styles from top brands for a limited time!","conditions":[]},{"words":"BIG DEALS: UP TO 60% OFF","conditions":[]}]},
+  "shoepalace":{"status":"ok","url":"https://www.shoepalace.com/pages/flash-sale","readAt":"2026-12-31T13:06:44.567Z","offers":[{"words":"Shop now, 25% off, use code FLASH25. Exclusions apply.","code":"FLASH25","percent":25,"worksOn":null,"conditions":["Exclusions apply"]}]},
+  "dtlr":{"status":"ok","url":"https://www.dtlr.com/","readAt":"2026-12-31T13:06:44.759Z","offers":[{"words":"WINTER SAVINGS UP TO 60% OFF | SHOP NOW","conditions":[]},{"words":"Free Shipping Orders Over $75 | Exclusions Apply","conditions":["Orders Over $75","Exclusions Apply"]}]}
  }
 }
