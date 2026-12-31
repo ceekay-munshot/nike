@@ -1,5 +1,5 @@
 {
- "updatedAt":"2026-12-30T16:04:08.104Z",
+ "updatedAt":"2026-12-31T13:06:25.986Z",
  "note":"Every style code we have seen in the families, with the first date we saw it. atStart = 1: it was already there when we started, so it is not a launch we caught.",
  "columns":[
   "code",
@@ -826,6 +826,8 @@
   ["KJ2396","adidas Originals Samba - Men's","samba","2026-12-30","footlocker",0,0],
   ["U530COC","New Balance 530 - Men's","nb530","2026-12-30","footlocker",0,0],
   ["JA7694-100","Air Force 1 '07 LV8 Mens Lifestyle Shoes (White/Chile Red/Hyper Royal)","af1","2026-12-30","shoepalace",0,0],
-  ["IR2059-600","Air Jordan 1 Mid SE Lunar New Year Mens Lifestyle Shoes (Varsity Red/White/Gum Medium Brown/Metallic Gold)","aj1mid","2026-12-30","shoepalace",0,0]
+  ["IR2059-600","Air Jordan 1 Mid SE Lunar New Year Mens Lifestyle Shoes (Varsity Red/White/Gum Medium Brown/Metallic Gold)","aj1mid","2026-12-30","shoepalace",0,0],
+  ["IO7835-100","Nike V5 RNR","v5rnr","2026-12-31","nike",1,0],
+  ["R2059600","Jordan AJ 1 Mid SE - Men's","aj1mid","2026-12-31","footlocker",1,0]
  ]
 }
