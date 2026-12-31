@@ -35,14 +35,14 @@
   "separate":true,
   "ok":true,
   "readToday":true,
-  "lastGoodAt":"2026-12-31T13:06:36.952Z",
+  "lastGoodAt":"2026-12-31T16:25:28.774Z",
   "familiesExpected":9,
-  "familiesReceived":1,
-  "shoesConfirmed":1,
-  "pages":3,
-  "credits":3,
-  "refusals":2,
-  "message":"Dick's Sporting Goods answered for 1 of 9 family pages, and 1 of our 20 shoes could be confirmed (0 by photo name, 1 by style number)."
+  "familiesReceived":8,
+  "shoesConfirmed":11,
+  "pages":12,
+  "credits":12,
+  "refusals":3,
+  "message":"Dick's Sporting Goods answered for 8 of 9 family pages, and 11 of our 20 shoes could be confirmed (4 by photo name, 7 by style number)."
  },
  "outside":{
   "labels":{"name":"Shopper labels","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-31T13:09:09.165Z","message":"44 of 44 shoe pages answered. 14 show a label today.","received":44,"expected":44},
