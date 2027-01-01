@@ -1,5 +1,5 @@
 {
- "updatedAt":"2026-12-31T18:49:47.306Z",
+ "updatedAt":"2027-01-01T13:40:10.760Z",
  "note":"Every style code we have seen in the families, with the first date we saw it. atStart = 1: it was already there when we started, so it is not a launch we caught.",
  "columns":[
   "code",
@@ -828,6 +828,13 @@
   ["JA7694-100","Air Force 1 '07 LV8 Mens Lifestyle Shoes (White/Chile Red/Hyper Royal)","af1","2026-12-30","shoepalace",0,0],
   ["IR2059-600","Air Jordan 1 Mid SE Lunar New Year Mens Lifestyle Shoes (Varsity Red/White/Gum Medium Brown/Metallic Gold)","aj1mid","2026-12-30","shoepalace",0,0],
   ["IO7835-100","Nike V5 RNR","v5rnr","2026-12-31","nike",1,0],
-  ["R2059600","Jordan AJ 1 Mid SE - Men's","aj1mid","2026-12-31","footlocker",1,0]
+  ["R2059600","Jordan AJ 1 Mid SE - Men's","aj1mid","2026-12-31","footlocker",1,0],
+  ["IO1875-200","Nike Air Force 1 Mid '07 GORE-TEX Vibram","af1","2027-01-01","nike",1,0],
+  ["54724136","Jordan AJ 1 Mid - Men's","aj1mid","2027-01-01","footlocker",0,0],
+  ["IE3100","adidas Originals Samba ADV - Men's","samba","2027-01-01","footlocker",0,0],
+  ["LA1093","adidas Samba Classics Turf - Men's","samba","2027-01-01","footlocker",1,0],
+  ["LA1095","adidas Samba Classics Turf - Men's","samba","2027-01-01","footlocker",1,0],
+  ["LA1092","adidas Samba Classics Turf - Men's","samba","2027-01-01","footlocker",1,0],
+  ["HQ2010-005","Jordan Air Jordan 1 Low SE","aj1low","2027-01-01","dtlr",0,0]
  ]
 }

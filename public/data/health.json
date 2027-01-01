@@ -1,26 +1,26 @@
 {
- "updatedAt":"2026-12-31T18:49:47.306Z",
- "date":"2026-12-31",
+ "updatedAt":"2027-01-01T13:40:10.760Z",
+ "date":"2027-01-01",
  "lastRun":{
-  "startedAt":"2026-12-31T18:49:47.302Z",
-  "finishedAt":"2026-12-31T18:49:47.306Z",
-  "mode":"failed",
+  "startedAt":"2027-01-01T13:39:14.564Z",
+  "finishedAt":"2027-01-01T13:40:10.760Z",
+  "mode":"full",
   "trigger":"schedule",
-  "good":0
+  "good":110
  },
  "fullReading":{
-  "startedAt":"2026-12-31T13:05:26.446Z",
-  "finishedAt":"2026-12-31T13:06:25.986Z",
+  "startedAt":"2027-01-01T13:39:14.564Z",
+  "finishedAt":"2027-01-01T13:40:10.760Z",
   "mode":"full",
   "trigger":"schedule",
   "good":110
  },
  "stores":{
-  "nike":{"name":"Nike.com","ok":true,"lastGoodAt":"2026-12-31T13:06:03.152Z","expected":15,"received":15,"familiesExpected":7,"familiesReceived":7,"extraExpected":2,"extraReceived":2,"rankings":"ok","message":"All good. Nike.com answered for all 15 shoes. It lists 13 of them."},
-  "footlocker":{"name":"Foot Locker","ok":true,"lastGoodAt":"2026-12-31T13:06:04.103Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"rankings":"ok","message":"All good. Foot Locker answered for all 20 shoes. It lists 19 of them."},
-  "champs":{"name":"Champs Sports","ok":true,"lastGoodAt":"2026-12-31T13:06:05.004Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"message":"All good. Champs Sports answered for all 20 shoes. It lists 19 of them."},
-  "shoepalace":{"name":"Shoe Palace","ok":true,"lastGoodAt":"2026-12-31T13:05:53.943Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"message":"All good. Shoe Palace answered for all 20 shoes. It lists 18 of them."},
-  "dtlr":{"name":"DTLR","ok":true,"lastGoodAt":"2026-12-31T13:05:51.685Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"message":"All good. DTLR answered for all 20 shoes. It lists 14 of them."}
+  "nike":{"name":"Nike.com","ok":true,"lastGoodAt":"2027-01-01T13:39:43.443Z","expected":15,"received":15,"familiesExpected":7,"familiesReceived":7,"extraExpected":2,"extraReceived":2,"rankings":"ok","message":"All good. Nike.com answered for all 15 shoes. It lists 13 of them."},
+  "footlocker":{"name":"Foot Locker","ok":true,"lastGoodAt":"2027-01-01T13:39:48.889Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"rankings":"ok","message":"All good. Foot Locker answered for all 20 shoes. It lists 19 of them."},
+  "champs":{"name":"Champs Sports","ok":true,"lastGoodAt":"2027-01-01T13:39:48.769Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"message":"All good. Champs Sports answered for all 20 shoes. It lists 19 of them."},
+  "shoepalace":{"name":"Shoe Palace","ok":true,"lastGoodAt":"2027-01-01T13:39:42.231Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"message":"All good. Shoe Palace answered for all 20 shoes. It lists 18 of them."},
+  "dtlr":{"name":"DTLR","ok":true,"lastGoodAt":"2027-01-01T13:39:41.162Z","expected":20,"received":20,"familiesExpected":11,"familiesReceived":11,"extraExpected":2,"extraReceived":2,"message":"All good. DTLR answered for all 20 shoes. It lists 14 of them."}
  },
  "otherStores":{
   "status":"tested",
@@ -33,21 +33,21 @@
  "dicks":{
   "name":"Dick's Sporting Goods",
   "separate":true,
-  "ok":true,
-  "readToday":true,
+  "ok":false,
+  "readToday":false,
   "lastGoodAt":"2026-12-31T16:25:28.774Z",
   "familiesExpected":9,
   "familiesReceived":8,
-  "shoesConfirmed":11,
+  "shoesConfirmed":0,
   "pages":13,
   "credits":13,
   "refusals":4,
-  "message":"Dick's Sporting Goods answered for 8 of 9 family pages, and 11 of our 20 shoes could be confirmed (4 by photo name, 7 by style number)."
+  "message":"Dick's Sporting Goods was not read today. The last reading is from 2026-12-31."
  },
  "outside":{
-  "labels":{"name":"Shopper labels","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-31T13:09:09.165Z","message":"44 of 44 shoe pages answered. 14 show a label today.","received":44,"expected":44},
-  "offers":{"name":"Store offers","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-31T13:06:44.759Z","message":"5 of 5 offer pages answered.","received":5,"expected":5},
+  "labels":{"name":"Shopper labels","ok":false,"badDays":1,"alarm":false,"lastGoodAt":"2026-12-31T13:09:09.165Z","message":"Not read today.","received":0,"expected":0},
+  "offers":{"name":"Store offers","ok":false,"badDays":1,"alarm":false,"lastGoodAt":"2026-12-31T13:06:44.759Z","message":"Not read today.","received":0,"expected":5},
   "results":{"name":"Nike's official results","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-29T11:58:38.211Z","message":"Newest: 3 months to 30 Nov 2026. Looked at once a week."},
-  "google":{"name":"Google prices and searches","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-31T13:06:43.132Z","message":"17 searches in the last 7 days, 17 this month.","connected":true}
+  "google":{"name":"Google prices and searches","ok":true,"badDays":0,"alarm":false,"lastGoodAt":"2026-12-31T13:06:43.132Z","message":"17 searches in the last 7 days, 0 this month.","connected":true}
  }
 }

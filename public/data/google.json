@@ -1,5 +1,5 @@
 {
- "updatedAt":"2026-12-31T18:49:47.306Z",
+ "updatedAt":"2027-01-01T13:40:10.760Z",
  "connected":true,
  "note":"Prices of JD Sports and Finish Line as Google Shopping shows them. No sizes and no stock. Shown apart, never in an average or a trend.",
  "stores":[
@@ -18,7 +18,7 @@
  "prices":{},
  "searches":{
   "week":17,
-  "month":17,
+  "month":0,
   "mostPerWeek":50,
   "mostPerMonth":220
  },
