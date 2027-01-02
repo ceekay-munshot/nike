@@ -1,5 +1,5 @@
 {
- "updatedAt":"2027-01-01T13:40:10.760Z",
+ "updatedAt":"2027-01-02T12:16:56.435Z",
  "note":"Every style code we have seen in the families, with the first date we saw it. atStart = 1: it was already there when we started, so it is not a launch we caught.",
  "columns":[
   "code",
@@ -835,6 +835,12 @@
   ["LA1093","adidas Samba Classics Turf - Men's","samba","2027-01-01","footlocker",1,0],
   ["LA1095","adidas Samba Classics Turf - Men's","samba","2027-01-01","footlocker",1,0],
   ["LA1092","adidas Samba Classics Turf - Men's","samba","2027-01-01","footlocker",1,0],
-  ["HQ2010-005","Jordan Air Jordan 1 Low SE","aj1low","2027-01-01","dtlr",0,0]
+  ["HQ2010-005","Jordan Air Jordan 1 Low SE","aj1low","2027-01-01","dtlr",0,0],
+  ["IR5702-400","Nike Dunk Low Premium","dunk","2027-01-02","nike",1,0],
+  ["JA5721-001","Nike Dunk Low Premium","dunk","2027-01-02","nike",1,0],
+  ["Q8426200","Jordan AJ 1 Mid - Men's","aj1mid","2027-01-02","footlocker",0,0],
+  ["V4091006","Jordan Air Jordan 1 Mid SE - Men's","aj1mid","2027-01-02","footlocker",0,0],
+  ["KZ6207","adidas Originals Samba - Men's","samba","2027-01-02","footlocker",0,0],
+  ["ID2054","adidas Originals Samba - Men's","samba","2027-01-02","champs",0,0]
  ]
 }
